@@ -276,6 +276,8 @@ add(tbox(60, 1.0, 40.1, 1.2), MRm.yard, HR + 10, 0, -19.95, world, { cast: false
 add(tbox(60, 1.0, 3.2, 1.2), MRm.road, HR + 10, -0.02, 3.6, world, { cast: false });      // asphalt road (front)
 for (let i = 0; i < 14; i++) add(tbox(1.2, 0.02, 0.12, 1), MRm.line, HR - 26 + i * 4, 0.49, 3.6, world, { cast: false });
 add(tbox(60, 1.06, 2.0, 1.2), MRm.side, HR + 10, 0.03, 1.1, world, { cast: false });       // sidewalk in front of the fence
+add(tbox(60, 1.06, 2.0, 1.2), MRm.side, HR + 10, 0.03, 6.2, world, { cast: false }); // trotoar seberang (delman)
+add(tbox(60, 1.0, 14, 1.2), MRm.yard, HR + 10, 0, 14.2, world, { cast: false });
 // house
 add(tbox(9, 3.4, 0.3, 1.5), MRm.wall, HR, 2.2, -4.2, world).receiveShadow = false;
 for (const sd of [-1, 1]) add(tbox(0.3, 3.4, 3, 1.5), MRm.wall, HR + sd * 4.35, 2.2, -2.85, world);

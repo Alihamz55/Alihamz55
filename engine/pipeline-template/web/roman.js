@@ -140,6 +140,11 @@ export const OUTFITS = {
   asepRompi: { tunic: "#8a5a32", skin: "#d9a07a", hair: "#2a1a10", arms: "#f4f1ea", legs: "#6a5a48", pants: "#6a5a48", koko: true },
   jali: { tunic: "#3a6fd0", skin: "#c99067", hair: "#1a120c", arms: "#3a6fd0", legs: "#2b2f3a", pants: "#2b2f3a", zipJacket: true, bedhead: true, chain: "#c9cfd6" },
   ucupHijau: { tunic: "#2f8a4a", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#3a4a6a", pants: "#3a4a6a", bedhead: true },
+  asepMinggu: { tunic: "#f8f8f4", skin: "#d9a07a", hair: "#2a1a10", arms: "#f8f8f4", legs: "#d9a07a", pants: "#2a4a8a", cap: "#d8a830", tie: "#d8322f" },
+  darmanKokoMinggu: { tunic: "#e8dcc0", skin: "#dca27a", hair: "#4e4844", arms: "#e8dcc0", legs: "#3a3a40", pants: "#3a3a40", koko: true, peci: true, moustache: "#3a2a20" },
+  darmanKokoMasker: { tunic: "#e8dcc0", skin: "#dca27a", hair: "#4e4844", arms: "#e8dcc0", legs: "#3a3a40", pants: "#3a3a40", koko: true, peci: true, moustache: "#3a2a20", masker: "#bfe3ff" },
+  kusir: { tunic: "#6a4a2a", skin: "#c99067", hair: "#c8c4bb", arms: "#6a4a2a", legs: "#2b2f3a", pants: "#2b2f3a", stripes: "#3a2a18", peci: true, peciCol: "#5a3a1a", moustache: "#e8e0d0" },
+  kusirMasker: { tunic: "#6a4a2a", skin: "#c99067", hair: "#c8c4bb", arms: "#6a4a2a", legs: "#2b2f3a", pants: "#2b2f3a", stripes: "#3a2a18", peci: true, peciCol: "#5a3a1a", moustache: "#e8e0d0", masker: "#bfe3ff" },
   asepNgapel: { tunic: "#1d3a6a", skin: "#d9a07a", hair: "#1a120c", arms: "#1d3a6a", legs: "#2b2f3a", pants: "#2b2f3a", batik: "#e2b04a", slick: true },
   ucupJomblo: { tunic: "#1a1d22", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#3a4a6a", pants: "#3a4a6a", sash: "#7a4a2a", bedhead: true },
   ibuDaster: { tunic: "#3a8fd5", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#3a8fd5", bun: true, glasses: true, kebaya: "#ffffff" },
@@ -492,6 +497,9 @@ export const romanFront = (p, key, opts = {}) => {
   }
   if (O.faceMask) { const mp = blobPts(cx + 3 * u * facing, hc + 0.08 * H.b, { ...H, a: H.a * 0.8, b: H.b * 0.74, seed: seed + 3 }); p.poly(mp, O.faceMask, 0); for (const [dx, dy] of [[-0.35, 0.1], [0.4, 0.25], [0.05, 0.5]]) p.dot(cx + dx * H.a, hc + dy * H.b, 3 * u, "#a8d890"); }
   faceFront(p, cx, hc, W, expr, facing, look, lid, helmet, skin, O.beard ? O.beard : O.moustache, !!O.stout);
+  if (O.masker) { const mx = cx + 4 * u * facing; p.stroke([[mx - 0.62 * H.a, hc + 0.28 * H.b], [cx - 0.98 * H.a, hc + 0.05 * H.b]], 2.5 * u, "#e8eef4"); p.stroke([[mx + 0.62 * H.a, hc + 0.28 * H.b], [cx + 0.98 * H.a, hc + 0.05 * H.b]], 2.5 * u, "#e8eef4");
+    p.poly(rrect(mx - 0.62 * H.a, hc + 0.2 * H.b, mx + 0.62 * H.a, hc + 0.78 * H.b, 14 * u), O.masker, 2.2 * u);
+    for (const dy of [0.38, 0.52, 0.66]) p.stroke([[mx - 0.5 * H.a, hc + dy * H.b], [mx + 0.5 * H.a, hc + dy * H.b]], 1.6 * u, "#8ab8d8"); }
   if (O.ikat) { p.band([[cx - 1.0 * H.a, hc - 0.55 * H.b], [cx + 1.0 * H.a, hc - 0.55 * H.b]], "#d8322f", 7 * u, 1.4 * u); p.band([[cx - 1.0 * H.a, hc - 0.42 * H.b], [cx + 1.0 * H.a, hc - 0.42 * H.b]], "#f4f1ea", 6 * u, 1.4 * u); }
   if (opts.medal) { p.stroke([[cx - 14 * u, chin + 4 * u], [cx, chin + 40 * u], [cx + 14 * u, chin + 4 * u]], 3 * u, "#d8322f"); p.ell(cx, chin + 50 * u, 12 * u, 12 * u, "#b8bec6", 2.4 * u); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; p.dot(cx + Math.cos(a) * 12 * u, chin + 50 * u + Math.sin(a) * 12 * u, 2.2 * u, "#8a9098"); } }
   if (O.bun) { p.ell(cx, hc - 1.02 * H.b, 0.42 * H.a, 0.3 * H.b, O.hair, ow * 0.7); if (O.crown) for (let i = -3; i <= 3; i++) p.dot(cx + i * 0.2 * H.a, hc - 0.92 * H.b - Math.cos(i / 3) * 0.12 * H.b, 4.5 * u, "#e2b04a"); }
