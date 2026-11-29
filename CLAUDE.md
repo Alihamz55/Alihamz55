@@ -146,3 +146,4 @@ Folder kerja `/home/user/shorts/` ada di server sementara dan **tidak ikut tersi
 ## Bank suara (29 Nov 2026)
 - `engine/sfx/`: 45 efek suara CC0 dari GitHub wyzowl/sfx-kit (tepuk tangan, gagal/wah, boing, whoosh, impact, petir, bel, uang, telepon). Daftar & cara pakai di `engine/sfx/README.md`. Pakai ini dulu sebelum membuat SFX sintetis.
 - `engine/music/`: 8 musik latar SANTAI CC0 (75 dtk, dari GitHub uncle-sheepsky/duru-ai-cc0-bgm). Pengguna menilai musik sintetis lama terlalu cepat: **pakai musik di folder ini sebagai default**, lihat `engine/music/README.md`.
+- **Kompilasi panjang:** resep & daftar bab di `engine/kompilasi/README.md`. Kompilasi #1 "Asep di Kondangan" (9:32) selesai 29 Nov. Ide berikutnya: #2 "Pak Darman & Ibu", #3 "Asep Nggak Pernah Beruntung". File >100 MB tidak bisa masuk GitHub: simpan versi ringan di repo.
