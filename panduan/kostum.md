@@ -23,6 +23,7 @@
 | Video | Asep | Pak Darman | Ibu | Lainnya |
 |---|---|---|---|---|
 | Doa Jomblo Malam Minggu | `asepNgapel` (batik navy motif emas, rambut klimis, bunga mawar) **baru** | | | Ucup `ucupJomblo` (kaos hitam, sarung diselempang, payung hijau) **baru** |
+| Ku Duduk di Muka | `asepMinggu` (kemeja putih, celana pendek biru, topi pet kuning, dasi merah) **baru** | `darmanKokoMinggu` (koko krem, peci) + `darmanKokoMasker` **baru** | | Pak Kusir `kusir` / `kusirMasker` (lurik coklat, peci coklat, kumis putih) **baru**; opsi baru `masker` (masker medis setengah wajah); FX `fxKuda`, `fxDelmanBelakang`, `fxDelmanDepan` |
 | Asep vs Tukang Bully | `asepRompi` (rompi cokelat berkancing, lengan kemeja putih) **baru** | | | Bang Jali `jali` (tokoh baru: jaket jeans, rambut jabrik, kalung rantai) **baru**, Ucup `ucupHijau` (kaos hijau) **baru** |
 | Asep Kena Hihu Seharian | `asepTieDye` (kaos ungu motif oranye, celana training abu) **baru** | `darmanGaris` (kaos garis biru-putih, sarung abu) **baru** | `ibuBungaCoklat` (daster cokelat bunga kuning) **baru** | Ucup `ucupMerah` (kaos merah) **baru** |
 | Asep Nabung Beli PS | `asepKolor` (kaos kuning, kolor merah, topi biru) **baru** | `darmanKalkulator` (kemeja kotak hijau, kacamata) **baru** | `ibuArisan` (gamis mustard, tas selempang) **baru** | Neng `nengOverall` (kaos putih, overall jeans, jepit pink) **baru** |
