@@ -1373,3 +1373,14 @@ export const fxDelmanDepan = (p, rot = 0) => { const g = p.g; g.save(); g.lineJo
   g.beginPath(); g.arc(0, 0, R, 0, 7); g.strokeStyle = INKC; g.lineWidth = 22; g.stroke(); g.strokeStyle = "#d8322f"; g.lineWidth = 12; g.stroke();
   g.fillStyle = "#d8322f"; g.beginPath(); g.arc(0, 0, 22, 0, 7); g.fill(); g.strokeStyle = INKC; g.lineWidth = 6; g.stroke(); g.restore();
   g.restore(); };
+
+// ===== Stop The Wedding: meja akad (taplak putih, mik, buku nikah) =====
+export const fxMejaAkad = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a";
+  g.fillStyle = "#6a4224"; for (const x of [150, 440]) { g.fillRect(x, 820, 18, 180); }
+  g.beginPath(); g.moveTo(110, 700); g.lineTo(490, 700); g.lineTo(510, 860); g.lineTo(90, 860); g.closePath(); g.fillStyle = "#fbf7ee"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 8; g.stroke();
+  g.strokeStyle = "#e2b04a"; g.lineWidth = 6; g.beginPath(); g.moveTo(96, 840); g.lineTo(504, 840); g.stroke();
+  for (let x = 120; x < 490; x += 46) { g.fillStyle = "#e2b04a"; g.beginPath(); g.arc(x, 852, 7, 0, 7); g.fill(); }
+  g.fillStyle = "#2f6a4a"; g.beginPath(); g.roundRect(170, 660, 110, 40, 6); g.fill(); g.strokeStyle = INKC; g.lineWidth = 5; g.stroke(); g.fillStyle = "#e2b04a"; g.fillRect(212, 672, 26, 16);
+  g.strokeStyle = INKC; g.lineWidth = 7; g.beginPath(); g.moveTo(390, 700); g.lineTo(390, 590); g.lineTo(420, 560); g.stroke();
+  g.fillStyle = "#3a3a40"; g.beginPath(); g.ellipse(428, 550, 18, 26, 0.6, 0, 7); g.fill(); g.stroke();
+  g.restore(); };

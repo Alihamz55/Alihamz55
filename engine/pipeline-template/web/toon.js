@@ -2623,6 +2623,11 @@ export const OUTFITS = {
   asepRompi: { tunic: "#8a5a32", skin: "#d9a07a", hair: "#2a1a10", arms: "#f4f1ea", legs: "#6a5a48", pants: "#6a5a48", koko: true },
   jali: { tunic: "#3a6fd0", skin: "#c99067", hair: "#1a120c", arms: "#3a6fd0", legs: "#2b2f3a", pants: "#2b2f3a", zipJacket: true, bedhead: true, chain: "#c9cfd6" },
   ucupHijau: { tunic: "#2f8a4a", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#3a4a6a", pants: "#3a4a6a", bedhead: true },
+  asepKondangan: { tunic: "#f08a2a", skin: "#d9a07a", hair: "#2a1a10", arms: "#f08a2a", legs: "#1a1d22", pants: "#1a1d22", batik: "#8a3a1a", peci: true },
+  darmanPenghulu: { tunic: "#1a1d22", skin: "#dca27a", hair: "#4e4844", arms: "#1a1d22", legs: "#1a1d22", pants: "#1a1d22", peci: true, tie: "#f4f1ea", moustache: "#3a2a20", glasses: true },
+  ucupPengantin: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#3a2418", arms: "#f4f1ea", legs: "#f4f1ea", pants: "#f4f1ea", peci: true, peciCol: "#f4f1ea", gold: true, sash: "#e2b04a" },
+  rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
+  ibuKondangan: { tunic: "#6a3fb5", skin: "#f0c49c", hair: "#2b211c", arms: "#6a3fb5", dress: "#6a3fb5", bun: true, glasses: true, kebaya: "#d8c0f0" },
   asepMinggu: { tunic: "#f8f8f4", skin: "#d9a07a", hair: "#2a1a10", arms: "#f8f8f4", legs: "#d9a07a", pants: "#2a4a8a", cap: "#d8a830", tie: "#d8322f" },
   darmanKokoMinggu: { tunic: "#e8dcc0", skin: "#dca27a", hair: "#4e4844", arms: "#e8dcc0", legs: "#3a3a40", pants: "#3a3a40", koko: true, peci: true, moustache: "#3a2a20" },
   darmanKokoMasker: { tunic: "#e8dcc0", skin: "#dca27a", hair: "#4e4844", arms: "#e8dcc0", legs: "#3a3a40", pants: "#3a3a40", koko: true, peci: true, moustache: "#3a2a20", masker: "#bfe3ff" },
@@ -4559,4 +4564,15 @@ export const fxDelmanDepan = (p, rot = 0) => { const g = p.g; g.save(); g.lineJo
   g.strokeStyle = "#f2c94c"; g.lineWidth = 6; for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * R, Math.sin(a) * R); g.stroke(); }
   g.beginPath(); g.arc(0, 0, R, 0, 7); g.strokeStyle = INKC; g.lineWidth = 22; g.stroke(); g.strokeStyle = "#d8322f"; g.lineWidth = 12; g.stroke();
   g.fillStyle = "#d8322f"; g.beginPath(); g.arc(0, 0, 22, 0, 7); g.fill(); g.strokeStyle = INKC; g.lineWidth = 6; g.stroke(); g.restore();
+  g.restore(); };
+
+// ===== Stop The Wedding: meja akad (taplak putih, mik, buku nikah) =====
+export const fxMejaAkad = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a";
+  g.fillStyle = "#6a4224"; for (const x of [150, 440]) { g.fillRect(x, 820, 18, 180); }
+  g.beginPath(); g.moveTo(110, 700); g.lineTo(490, 700); g.lineTo(510, 860); g.lineTo(90, 860); g.closePath(); g.fillStyle = "#fbf7ee"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 8; g.stroke();
+  g.strokeStyle = "#e2b04a"; g.lineWidth = 6; g.beginPath(); g.moveTo(96, 840); g.lineTo(504, 840); g.stroke();
+  for (let x = 120; x < 490; x += 46) { g.fillStyle = "#e2b04a"; g.beginPath(); g.arc(x, 852, 7, 0, 7); g.fill(); }
+  g.fillStyle = "#2f6a4a"; g.beginPath(); g.roundRect(170, 660, 110, 40, 6); g.fill(); g.strokeStyle = INKC; g.lineWidth = 5; g.stroke(); g.fillStyle = "#e2b04a"; g.fillRect(212, 672, 26, 16);
+  g.strokeStyle = INKC; g.lineWidth = 7; g.beginPath(); g.moveTo(390, 700); g.lineTo(390, 590); g.lineTo(420, 560); g.stroke();
+  g.fillStyle = "#3a3a40"; g.beginPath(); g.ellipse(428, 550, 18, 26, 0.6, 0, 7); g.fill(); g.stroke();
   g.restore(); };
