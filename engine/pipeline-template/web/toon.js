@@ -2557,6 +2557,11 @@ export const OUTFITS = {
   asepKoki: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#3a3f52", pants: "#3a3f52", apron: "#e8742c", chefHat: true },
   asepJoget: { tunic: "#5a3424", skin: "#d9a07a", hair: "#2a1a10", arms: "#5a3424", legs: "#6b6a45", pants: "#6b6a45", shades: true },
   darmanJoget: { tunic: "#1f1d24", skin: "#dca27a", hair: "#4e4844", arms: "#1f1d24", legs: "#ecebe4", pants: "#ecebe4", moustache: "#3a2a20", shades: true },
+  asepVarsity: { tunic: "#c0302c", skin: "#d9a07a", hair: "#1a120c", arms: "#f4f1ea", legs: "#2b2f3a", pants: "#2b2f3a", zipJacket: true, slick: true },
+  ucupGaris: { tunic: "#2f6a8a", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#3a4a6a", pants: "#3a4a6a", stripes: "#bfe3ff", bedhead: true },
+  darmanKaosBiru: { tunic: "#3a5a9a", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#3a3a40", pants: "#3a3a40", moustache: "#3a2a20", glasses: true },
+  darmanTani: { tunic: "#e8e0c8", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#3a4a3a", pants: "#3a4a3a", hardhat: "#d8b46a", neckTowel: "#f4f1ea", moustache: "#3a2a20" },
+  ibuDasterMerah: { tunic: "#c0392b", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#c0392b", floral: "#f4f1ea", bun: true, glasses: true },
   asepHoodieUngu: { tunic: "#6a3fb5", skin: "#d9a07a", hair: "#2a1a10", arms: "#6a3fb5", legs: "#2b2f3a", pants: "#2b2f3a", hoodie: "#5a2f9b" },
   ibuDasterHijau: { tunic: "#2f8a5a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#2f8a5a", floral: "#f2c94c", bun: true, glasses: true },
   darmanPiyamaGaris: { tunic: "#8aa8d8", skin: "#dca27a", hair: "#4e4844", arms: "#8aa8d8", legs: "#8aa8d8", pants: "#8aa8d8", stripes: "#f4f1ea", glasses: true, moustache: "#3a2a20" },
@@ -4596,3 +4601,9 @@ export const fxMejaAkad = (p) => { const g = p.g; g.save(); g.lineJoin = "round"
   g.strokeStyle = INKC; g.lineWidth = 7; g.beginPath(); g.moveTo(390, 700); g.lineTo(390, 590); g.lineTo(420, 560); g.stroke();
   g.fillStyle = "#3a3a40"; g.beginPath(); g.ellipse(428, 550, 18, 26, 0.6, 0, 7); g.fill(); g.stroke();
   g.restore(); };
+
+// ===== Bahasa Gaul #2: cangkul =====
+export const fxCangkul = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; g.lineCap = "round"; const INKC = "#14101a";
+  g.strokeStyle = INKC; g.lineWidth = 26; g.beginPath(); g.moveTo(300, 960); g.lineTo(300, 260); g.stroke(); g.strokeStyle = "#a8743a"; g.lineWidth = 16; g.stroke();
+  g.beginPath(); g.moveTo(170, 230); g.lineTo(430, 230); g.lineTo(410, 330); g.lineTo(190, 330); g.closePath(); g.fillStyle = "#9aa4ae"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 9; g.stroke();
+  g.fillStyle = "#c9cfd6"; g.fillRect(200, 300, 200, 18); g.fillStyle = "#6a7480"; g.beginPath(); g.arc(300, 250, 22, 0, 7); g.fill(); g.restore(); };

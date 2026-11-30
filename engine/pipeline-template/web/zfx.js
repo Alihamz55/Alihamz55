@@ -1384,3 +1384,9 @@ export const fxMejaAkad = (p) => { const g = p.g; g.save(); g.lineJoin = "round"
   g.strokeStyle = INKC; g.lineWidth = 7; g.beginPath(); g.moveTo(390, 700); g.lineTo(390, 590); g.lineTo(420, 560); g.stroke();
   g.fillStyle = "#3a3a40"; g.beginPath(); g.ellipse(428, 550, 18, 26, 0.6, 0, 7); g.fill(); g.stroke();
   g.restore(); };
+
+// ===== Bahasa Gaul #2: cangkul =====
+export const fxCangkul = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; g.lineCap = "round"; const INKC = "#14101a";
+  g.strokeStyle = INKC; g.lineWidth = 26; g.beginPath(); g.moveTo(300, 960); g.lineTo(300, 260); g.stroke(); g.strokeStyle = "#a8743a"; g.lineWidth = 16; g.stroke();
+  g.beginPath(); g.moveTo(170, 230); g.lineTo(430, 230); g.lineTo(410, 330); g.lineTo(190, 330); g.closePath(); g.fillStyle = "#9aa4ae"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 9; g.stroke();
+  g.fillStyle = "#c9cfd6"; g.fillRect(200, 300, 200, 18); g.fillStyle = "#6a7480"; g.beginPath(); g.arc(300, 250, 22, 0, 7); g.fill(); g.restore(); };
