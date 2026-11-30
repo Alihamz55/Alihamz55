@@ -831,7 +831,8 @@ const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache,
         const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
         eye(p, kind, x, ey, u, side, look, skin);
         const [dI, dO] = F.brow, by = ey - (brim ? 9 : 9.5) * u, BK = 1.5; // alis ekspresif: lebih tebal, lebih rendah, sudut 1.9x
-        if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 7 * u, 10 * u, 4 * u, 200, 340, 6.5 * u);
+        if (globalThis.__NOBROW) { /* tanpa alis (tren bareface) */ }
+        else if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 7 * u, 10 * u, 4 * u, 200, 340, 6.5 * u);
         else { const A_ = [x - side * 10.5 * u, by + dI * BK * u], B_ = [x + side * 10.5 * u, by + dO * BK * u];
             taper(p, A_, B_, 6.5 * u, 4 * u, skin); taper(p, A_, B_, 4.5 * u, 2.2 * u); } // tepi warna kulit supaya alis tetap kelihatan di atas poni
     }
@@ -2556,6 +2557,11 @@ export const OUTFITS = {
   asepKoki: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#3a3f52", pants: "#3a3f52", apron: "#e8742c", chefHat: true },
   asepJoget: { tunic: "#5a3424", skin: "#d9a07a", hair: "#2a1a10", arms: "#5a3424", legs: "#6b6a45", pants: "#6b6a45", shades: true },
   darmanJoget: { tunic: "#1f1d24", skin: "#dca27a", hair: "#4e4844", arms: "#1f1d24", legs: "#ecebe4", pants: "#ecebe4", moustache: "#3a2a20", shades: true },
+  ibuBareface: { tunic: "#a8d8ea", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#a8d8ea", floral: "#ffffff", glasses: true, bun: true, browsBold: "#1a0f0a" },
+  ibuBarefaceNB: { tunic: "#a8d8ea", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#a8d8ea", floral: "#ffffff", glasses: true, bun: true, nobrow: true },
+  asepKreator: { tunic: "#1a1d22", skin: "#d9a07a", hair: "#2a1a10", arms: "#1a1d22", legs: "#6a5a48", pants: "#6a5a48", cap: "#ffd84a", stripes: "#ffd84a" },
+  darmanKokoHijau: { tunic: "#3a7a5a", skin: "#dca27a", hair: "#4e4844", arms: "#3a7a5a", legs: "#dca27a", koko: true, peci: true, sarung: "#8a5a32", plaid: "#5a3a1a", moustache: "#3a2a20" },
+  darmanBareHead: { tunic: "#3a7a5a", skin: "#dca27a", hair: "#e8b48a", arms: "#3a7a5a", legs: "#dca27a", koko: true, sarung: "#8a5a32", plaid: "#5a3a1a", moustache: "#3a2a20" },
   asepGajian: { tunic: "#9ad0f0", skin: "#d9a07a", hair: "#1a120c", arms: "#9ad0f0", legs: "#3a3a40", pants: "#3a3a40", tie: "#2a4a8a", slick: true },
   ibuTagih: { tunic: "#f2c94c", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#f2c94c", floral: "#e0577f", bun: true, glasses: true },
   ucupOranye: { tunic: "#ff8a3c", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#3a4a6a", pants: "#3a4a6a", cap: "#2a4a8a" },
@@ -2992,7 +2998,9 @@ export const romanFront = (p, key, opts = {}) => {
     p.inkRing(bd, ow * 0.8, thick);
   }
   if (O.faceMask) { const mp = blobPts(cx + 3 * u * facing, hc + 0.08 * H.b, { ...H, a: H.a * 0.8, b: H.b * 0.74, seed: seed + 3 }); p.poly(mp, O.faceMask, 0); for (const [dx, dy] of [[-0.35, 0.1], [0.4, 0.25], [0.05, 0.5]]) p.dot(cx + dx * H.a, hc + dy * H.b, 3 * u, "#a8d890"); }
+  globalThis.__NOBROW = !!O.nobrow;
   faceFront(p, cx, hc, W, expr, facing, look, lid, helmet, skin, O.beard ? O.beard : O.moustache, !!O.stout);
+  globalThis.__NOBROW = false;
   if (O.masker) { const mx = cx + 4 * u * facing; p.stroke([[mx - 0.62 * H.a, hc + 0.28 * H.b], [cx - 0.98 * H.a, hc + 0.05 * H.b]], 2.5 * u, "#e8eef4"); p.stroke([[mx + 0.62 * H.a, hc + 0.28 * H.b], [cx + 0.98 * H.a, hc + 0.05 * H.b]], 2.5 * u, "#e8eef4");
     p.poly(rrect(mx - 0.62 * H.a, hc + 0.2 * H.b, mx + 0.62 * H.a, hc + 0.78 * H.b, 14 * u), O.masker, 2.2 * u);
     for (const dy of [0.38, 0.52, 0.66]) p.stroke([[mx - 0.5 * H.a, hc + dy * H.b], [mx + 0.5 * H.a, hc + dy * H.b]], 1.6 * u, "#8ab8d8"); }
@@ -3049,6 +3057,7 @@ export const romanFront = (p, key, opts = {}) => {
   if (O.wet) for (let i = 0; i < 4; i++) p.ell(cx + (i - 1.5) * 26 * u, hc - 0.7 * H.b + (i % 2) * 12 * u, 3.5 * u, 6 * u, "#9fd4ff", 1.6 * u);
   if (O.sweat || opts.sweat) for (const s of [-1, 1]) p.ell(cx + s * 0.95 * H.a, hc - 0.3 * H.b, 4.5 * u, 8 * u, "#9fd4ff", 1.8 * u);
   if (O.brows) for (const s of [-1, 1]) p.ell(cx + 7 * u * facing + s * 14 * u, hc - 20 * u, 11 * u, 5 * u, O.brows, 2 * u);
+  if (O.browsBold) for (const s of [-1, 1]) { const bx = cx + 7 * u * facing + s * 15 * u, by = hc - 13.5 * u; p.poly([[bx - s * 15 * u, by + 4 * u], [bx - s * 7 * u, by - 4 * u], [bx + s * 5 * u, by - 7 * u], [bx + s * 17 * u, by + 1 * u], [bx + s * 5 * u, by - 1 * u], [bx - s * 7 * u, by + 2 * u]], O.browsBold, 1.2 * u); } // alis lukis tebal
   if (O.beard) { // re-draw the mouth over the beard for open mouths
     if (expr === "shock" || expr === "snore") p.ell(cx + 8 * u * facing, hc + 22 * u, 6 * u, 7 * u, "#5a1e28", 2 * u);
   }
