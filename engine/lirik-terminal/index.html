@@ -1,0 +1,116 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:JB;src:url(file:///usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-ExtraBold.ttf)}
+@font-face{font-family:JBi;src:url(file:///usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-BoldItalic.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#050507}
+#view{position:absolute;inset:0;perspective:1500px;overflow:hidden}
+#stage{position:absolute;left:0;top:0;transform-origin:540px 960px}
+#win{position:absolute;left:-60px;top:-260px;width:2600px;height:6000px;background:#0c0c10;border-radius:26px;box-shadow:0 0 0 3px #2a2a33,0 40px 120px #000}
+#bar{position:absolute;left:0;top:0;right:0;height:96px;background:linear-gradient(#3a3b44,#2a2b32);border-radius:26px 26px 0 0;font:600 34px JB;color:#c9ccd6}
+#bar i{position:absolute;top:30px;width:34px;height:34px;border-radius:50%}
+#bar b{position:absolute;left:250px;top:28px;font-weight:600}
+.code{position:absolute;left:0;top:0;font:150px/200px JB;white-space:pre;letter-spacing:-2px}
+.ln{position:absolute;left:0;height:200px}
+.ln .hl{position:absolute;left:-40px;top:8px;width:4000px;height:184px;background:#3b2a0c;opacity:0}
+.ln .g{position:absolute;left:-150px;top:0;font-size:60px;color:#3d4150;line-height:200px;width:110px;text-align:right}
+.ln .t{position:relative;padding-left:0}
+.k{color:#ffcf33}.w{color:#f4f4f6}.s{color:#ff9f7a}.p{color:#7d8291}.c{color:#6c9a6c;font-family:JBi}
+.word{position:relative;display:inline-block;border-radius:14px}
+.word.on{background:#22c9a8;color:#fff!important;box-shadow:0 0 40px #22c9a888}
+.wave{position:absolute;left:0;right:0;bottom:6px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26'%3E%3Cpath d='M0 13 Q10 0 20 13 T40 13' fill='none' stroke='%23ffd400' stroke-width='7'/%3E%3C/svg%3E") repeat-x;background-size:40px 26px;opacity:0}
+.cur{display:inline-block;width:70px;height:160px;vertical-align:-30px;background:#e8e8e8}
+#main .code{text-shadow:0 0 22px currentColor,0 0 60px rgba(255,200,80,.25)}
+.ca{mix-blend-mode:screen;opacity:.38}
+.ca *{background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+#car *{color:#ff1050!important} #cab *{color:#1060ff!important}
+#car .cur,#cab .cur,.ca .hl,.ca .wave,.ca .g{opacity:0!important}
+#dof{position:absolute;inset:0;backdrop-filter:blur(9px);-webkit-mask-image:radial-gradient(ellipse 70% 30% at 50% 47%,transparent 45%,#000 100%)}
+#dof2{position:absolute;inset:0;backdrop-filter:blur(22px);-webkit-mask-image:linear-gradient(transparent 0,transparent 66%,#000 92%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 80% 65% at 50% 45%,transparent 50%,rgba(0,0,0,.85));}
+#bloom{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(255,190,90,.10),transparent 55%)}
+#grain{position:absolute;left:-40px;top:-40px;width:1160px;height:2000px;opacity:.09}
+</style></head><body>
+<div id="view"><div id="stage"><div id="win"><div id="bar"><i style="left:40px;background:#ff5f57"></i><i style="left:95px;background:#febc2e"></i><i style="left:150px;background:#28c840"></i><b>~/lagu/about_you.js</b></div></div>
+<div id="cab" class="ca"></div><div id="main"></div><div id="car" class="ca"></div></div></div>
+<div id="bloom"></div><div id="dof"></div><div id="dof2"></div><div id="vig"></div><canvas id="grain" width="590" height="1010"></canvas>
+<script>
+const W=__WORDS__;
+const SRC=[
+ "and.there(was,","  something('bout, you)",".that(now, i);","can't.remember();",
+ "it's.the(same,","  \"damn\", thing)",".that(made.my,","heart.surrender();",
+ "and.i(miss, you)",".on(a, \"train\");","i.miss(you, in,","  the.morning);",
+ "i.never(know,","  what.to(think,","  about);","i.think(about, you)",
+ "//don't let go","about(you);","//don't let go"];
+const WAVY=new Set(["remember","surrender","morning"]);
+const KICK=new Set(["something","remember","damn","surrender","train","morning","never","you"]);
+const LH=200, CW=88.2; // char width approx for 150px JB with -2 spacing
+// build lines
+let wi=0; const lines=[], words=[];
+function build(root,isMain){root.innerHTML='';const code=document.createElement('div');code.className='code';root.appendChild(code);
+ SRC.forEach((src,li)=>{const ln=document.createElement('div');ln.className='ln';ln.style.top=(li*LH)+'px';
+  ln.innerHTML='<div class="hl"></div><div class="g">'+(li+1)+'</div>';const t=document.createElement('span');t.className='t';ln.appendChild(t);
+  const comment=src.startsWith('//');let q=false,first=true;
+  const toks=src.match(/[A-Za-z']+|[^A-Za-z']+/g);
+  toks.forEach(tk=>{const sp=document.createElement('span');
+   if(/^[A-Za-z']+$/.test(tk)&&!(tk==="'"&&false)){
+     const cls=comment?'c':(q?'s':(first?'k':'w'));first=false;
+     sp.className='word '+cls;sp.textContent=tk;
+     if(isMain){words.push({el:sp,li,w:W[words.length]}); if(WAVY.has(tk.toLowerCase())){const wv=document.createElement('div');wv.className='wave';sp.appendChild(wv);sp._wave=wv;}}
+     else (root._w=root._w||[]).push(sp);
+   } else {sp.className=comment?'c':'p';sp.textContent=tk; if(tk.includes('"'))q=!q; (isMain?(sp._p=1):0); (root._p=root._p||[]).push(sp);}
+   t.appendChild(sp);});
+  if(isMain){const c=document.createElement('span');c.className='cur';c.style.opacity=0;t.appendChild(c);ln._cur=c;}
+  (root._l=root._l||[]).push(ln);code.appendChild(ln);});}
+const M=document.getElementById('main'),R=document.getElementById('car'),B=document.getElementById('cab');
+build(M,true);build(R,false);build(B,false);
+// punctuation spans per line in order, to reveal with words
+function lineSpans(root,li){return [...root._l[li].querySelector('.t').children]}
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+// precompute camera per frame
+const FPS=30,N=Math.ceil(30.46*FPS);
+function wordPos(i){const e=words[i].el;return {x:e.offsetLeft+e.offsetWidth/2,y:words[i].li*LH+100}}
+let cam=[];window.ready=document.fonts.ready.then(()=>{
+ let cx=540,cy=300,z=1.0,vx=0,vy=0;
+ for(let f=0;f<N;f++){const t=f/FPS;let i=words.findIndex(w=>w.w[1]>t);i=i<0?words.length-1:Math.max(0,i-1);
+  if(t<W[0][1]) i=0;
+  const p=wordPos(i);let tx=Math.max(470,p.x),ty=p.y;
+  let tz=1.0; if(t>24.6){const k=ease((t-24.6)/3.5);tz=1-0.5*k;ty=ty*(1-k)+1900*k;tx=tx*(1-k)+1000*k;}
+  // critically damped spring
+  const s=t>24.6?0.25:0.16;cx+=(tx-cx)*s;cy+=(ty-cy)*0.12;z+=(tz-z)*0.2;cam.push([cx,cy,z]);}
+});
+// grain
+const g=document.getElementById('grain').getContext('2d');
+function grain(f){let s=f*9301+49297;const id=g.createImageData(590,1010);for(let i=0;i<id.data.length;i+=4){s=(s*1103515245+12345)&0x7fffffff;const v=s>>23;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}g.putImageData(id,0,0)}
+window.setT=function(f){const t=f/FPS;
+ // reveal
+ let act=-1;words.forEach((w,i)=>{if(t>=w.w[1])act=i});
+ let curLine=act>=0?words[act].li:0;
+ for(const root of [M,R,B]){root._l.forEach((ln,li)=>{const kids=[...ln.querySelector('.t').children];
+   // visible chars: words with start<=t, and punctuation following a visible word (until next word)
+   let lastVis=true, anyWord=false;
+   kids.forEach(k=>{if(k.classList.contains('cur'))return;
+     const isW=k.classList.contains('word');
+     if(isW){anyWord=true;const idx=root===M?words.findIndex(w=>w.el===k):root._w.indexOf(k);lastVis=W[idx][1]<=t+0.02;
+       k.style.visibility=lastVis?'visible':'hidden';
+       if(root===M){const w=words[idx];const on=t>=w.w[1]&&t<w.w[2]+0.12;k.classList.toggle('on',on);
+         const age=t-w.w[1];k.style.transform=age<0.12&&age>=0?`scale(${1.25-age*2})`:'';
+         if(k._wave)k._wave.style.opacity=t>=w.w[2]?1:0;}
+     } else { // punctuation before first word visible if first word visible
+       k.style.visibility=(anyWord?lastVis:(W[(root===M?words.findIndex(w=>w.li===li):(()=>{let c=0;for(let L=0;L<li;L++)c+=countW(L);return c})())]?.[1]??99)<=t+0.02)?'visible':'hidden';}
+   });
+   if(root===M){ln.querySelector('.hl').style.opacity=li===curLine&&act>=0&&t<24.6?0.9:0;
+     ln.style.opacity=act<0?1:(li===curLine?1:(li<curLine?0.6:1));
+     ln._cur.style.opacity=(li===curLine&&Math.floor(t*2.5)%2===0&&(t>24.4||act<0||t>words[act].w[2]))?1:0;
+     if(act<0&&li===0)ln._cur.style.opacity=Math.floor(t*2.5)%2===0?1:0;}
+ });}
+ // camera
+ const [cx,cy,z]=cam[f];let kick=1;
+ for(const w of words){const a=t-w.w[1];if(KICK.has(w.w[0].toLowerCase())&&a>=0&&a<0.45)kick=Math.max(kick,1+0.09*Math.sin(Math.PI*Math.min(1,a/0.45))*(1-a/0.45*0.5));}
+ const ry=-12+9*Math.sin(t*0.55)+ (t>24.6?ease((t-24.6)/3)*8:0), rx=10+3*Math.sin(t*0.37), rz=-3+2*Math.sin(t*0.29);
+ const sh=Math.sin(t*23)*1.5;
+ const tr=`translate(${540-cx+sh}px,${1080-cy}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${z*kick})`;
+ const st=document.getElementById('stage');st.style.transformOrigin=`${cx}px ${cy}px`;st.style.transform=tr;
+ const ab=2+6*(kick-1)/0.09;R.style.transform=`translate(${ab}px,0)`;B.style.transform=`translate(${-ab}px,0)`;
+ grain(f);
+};
+function countW(L){return (SRC[L].match(/[A-Za-z']+/g)||[]).length}
+</script></body></html>
