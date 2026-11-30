@@ -13,12 +13,12 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#050507
 .ln .hl{position:absolute;left:-40px;top:8px;width:4000px;height:184px;background:#3b2a0c;opacity:0}
 .ln .g{position:absolute;left:-150px;top:0;font-size:60px;color:#3d4150;line-height:200px;width:110px;text-align:right}
 .ln .t{position:relative;padding-left:0}
-.k{color:#ffcf33}.w{color:#f4f4f6}.s{color:#ff9f7a}.p{color:#7d8291}.c{color:#6c9a6c;font-family:JBi}
+.k{color:#ffcf33}.w{color:#f4f4f6}.s{color:#ff9f7a}.p{color:#b9b3d6}.c{color:#6c9a6c;font-family:JBi}
 .word{position:relative;display:inline-block;border-radius:14px}
 .word.on{background:#22c9a8;color:#fff!important;box-shadow:0 0 40px #22c9a888}
 .wave{position:absolute;left:0;right:0;bottom:6px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26'%3E%3Cpath d='M0 13 Q10 0 20 13 T40 13' fill='none' stroke='%23ffd400' stroke-width='7'/%3E%3C/svg%3E") repeat-x;background-size:40px 26px;opacity:0}
 .cur{display:inline-block;width:70px;height:160px;vertical-align:-30px;background:#e8e8e8}
-#main .code{text-shadow:0 0 22px currentColor,0 0 60px rgba(255,200,80,.25)}
+#main{filter:saturate(1.5) brightness(1.08)} #main .code{text-shadow:0 0 22px currentColor,0 0 60px rgba(255,200,80,.25)}
 .ca{mix-blend-mode:screen;opacity:.38}
 .ca *{background:transparent!important;box-shadow:none!important;text-shadow:none!important}
 #car *{color:#ff1050!important} #cab *{color:#1060ff!important}
@@ -40,6 +40,7 @@ const SRC=[
  "and.i(miss, you)",".on(a, \"train\");","i.miss(you, in,","  the.morning);",
  "i.never(know,","  what.to(think,","  about);","i.think(about, you)",
  "//don't let go","about(you);","//don't let go"];
+const PAL=['#ffd23f','#ff4fa3','#3ee8ff','#9dff4a','#ff8a2a','#c38bff','#ff5a5a','#4dffc3','#ffe866','#5aa8ff'];
 const WAVY=new Set(["remember","surrender","morning"]);
 const KICK=new Set(["something","remember","damn","surrender","train","morning","never","you"]);
 const LH=200, CW=88.2; // char width approx for 150px JB with -2 spacing
@@ -53,7 +54,7 @@ function build(root,isMain){root.innerHTML='';const code=document.createElement(
   toks.forEach(tk=>{const sp=document.createElement('span');
    if(/^[A-Za-z']+$/.test(tk)&&!(tk==="'"&&false)){
      const cls=comment?'c':(q?'s':(first?'k':'w'));first=false;
-     sp.className='word '+cls;sp.textContent=tk;
+     sp.className='word '+cls;sp.textContent=tk;root._n=(root._n||0)+1;if(isMain)sp.style.color=PAL[(root._n-1)%PAL.length];
      if(isMain){words.push({el:sp,li,w:W[words.length]}); if(WAVY.has(tk.toLowerCase())){const wv=document.createElement('div');wv.className='wave';sp.appendChild(wv);sp._wave=wv;}}
      else (root._w=root._w||[]).push(sp);
    } else {sp.className=comment?'c':'p';sp.textContent=tk; if(tk.includes('"'))q=!q; (isMain?(sp._p=1):0); (root._p=root._p||[]).push(sp);}
@@ -98,7 +99,7 @@ window.setT=function(f){const t=f/FPS;
        k.style.visibility=(anyWord?lastVis:(W[(root===M?words.findIndex(w=>w.li===li):(()=>{let c=0;for(let L=0;L<li;L++)c+=countW(L);return c})())]?.[1]??99)<=t+0.02)?'visible':'hidden';}
    });
    if(root===M){ln.querySelector('.hl').style.opacity=li===curLine&&act>=0&&t<24.6?0.9:0;
-     ln.style.opacity=act<0?1:(li===curLine?1:(li<curLine?0.6:1));
+     ln.style.opacity=act<0?1:(li===curLine?1:(li<curLine?0.82:1));
      ln._cur.style.opacity=(li===curLine&&Math.floor(t*2.5)%2===0&&(t>24.4||act<0||t>words[act].w[2]))?1:0;
      if(act<0&&li===0)ln._cur.style.opacity=Math.floor(t*2.5)%2===0?1:0;}
  });}
