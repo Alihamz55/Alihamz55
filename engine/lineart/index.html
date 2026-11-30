@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sehari di Kampung</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #111; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; margin: 0 auto; }
+  #stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .pp { fill: var(--paper); }
+  #glow { mix-blend-mode: screen; pointer-events: none; }
+  #hud { position: absolute; left: 0; right: 0; top: 120px; display: flex; flex-direction: column; align-items: center; font-family: 'Fredoka', sans-serif; pointer-events: none; }
+  #pill { background: #fdfcf8; border: 5px solid #1c1c1c; border-radius: 36px; padding: 14px 46px 10px; display: flex; align-items: baseline; gap: 26px; box-shadow: 0 8px 0 #1c1c1c; transform-origin: 50% 0; }
+  #clock { font-size: 104px; font-weight: 700; color: #1c1c1c; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
+  #part { font-size: 66px; font-weight: 700; color: #c9573a; }
+  #bar { position: relative; margin-top: 46px; width: 760px; height: 14px; border-radius: 7px; background: rgba(253,252,248,.85); border: 4px solid #1c1c1c; }
+  #fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: #f0b44c; }
+  .tick { position: absolute; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #fdfcf8; border: 4px solid #1c1c1c; box-sizing: border-box; }
+  .tick.on { background: #f0b44c; }
+  .lab { position: absolute; top: 34px; transform: translateX(-50%); font-size: 34px; font-weight: 600; color: #fdfcf8; text-shadow: 0 0 6px #1c1c1c, 0 3px 0 #1c1c1c; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="hud">
+    <div id="pill"><span id="clock">06.00</span><span id="part">PAGI</span></div>
+    <div id="bar"><div id="fill"></div></div>
+  </div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
