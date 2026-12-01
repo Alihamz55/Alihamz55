@@ -1390,3 +1390,10 @@ export const fxCangkul = (p) => { const g = p.g; g.save(); g.lineJoin = "round";
   g.strokeStyle = INKC; g.lineWidth = 26; g.beginPath(); g.moveTo(300, 960); g.lineTo(300, 260); g.stroke(); g.strokeStyle = "#a8743a"; g.lineWidth = 16; g.stroke();
   g.beginPath(); g.moveTo(170, 230); g.lineTo(430, 230); g.lineTo(410, 330); g.lineTo(190, 330); g.closePath(); g.fillStyle = "#9aa4ae"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 9; g.stroke();
   g.fillStyle = "#c9cfd6"; g.fillRect(200, 300, 200, 18); g.fillStyle = "#6a7480"; g.beginPath(); g.arc(300, 250, 22, 0, 7); g.fill(); g.restore(); };
+
+// ===== Long Lonely December: guling =====
+export const fxGuling = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a";
+  g.beginPath(); g.roundRect(215, 300, 170, 680, 85); g.fillStyle = "#fbf4ee"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 10; g.stroke();
+  g.save(); g.clip(); g.fillStyle = "#f6a8c0"; for (let y = 330; y < 980; y += 70) for (let x = 235; x < 390; x += 60) { g.beginPath(); g.arc(x + ((y / 70) % 2) * 30, y, 13, 0, 7); g.fill(); } g.restore();
+  g.strokeStyle = "#e0577f"; g.lineWidth = 9; for (const y of [380, 900]) { g.beginPath(); g.moveTo(215, y); g.lineTo(385, y); g.stroke(); }
+  g.restore(); };

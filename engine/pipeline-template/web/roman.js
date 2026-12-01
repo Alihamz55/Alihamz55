@@ -73,6 +73,8 @@ export const OUTFITS = {
   asepKoki: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#3a3f52", pants: "#3a3f52", apron: "#e8742c", chefHat: true },
   asepJoget: { tunic: "#5a3424", skin: "#d9a07a", hair: "#2a1a10", arms: "#5a3424", legs: "#6b6a45", pants: "#6b6a45", shades: true },
   darmanJoget: { tunic: "#1f1d24", skin: "#dca27a", hair: "#4e4844", arms: "#1f1d24", legs: "#ecebe4", pants: "#ecebe4", moustache: "#3a2a20", shades: true },
+  asepSweterDes: { tunic: "#7a1f2b", skin: "#d9a07a", hair: "#2a1a10", arms: "#7a1f2b", legs: "#2b2f3a", pants: "#2b2f3a", stripes: "#e8d8c0", beanie: "#c0302c" },
+  ibuDasterJemuran: { tunic: "#5a9a8a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#5a9a8a", floral: "#ffd84a", bun: true, glasses: true, rollers: "#ff8ac0" },
   asepVarsity: { tunic: "#c0302c", skin: "#d9a07a", hair: "#1a120c", arms: "#f4f1ea", legs: "#2b2f3a", pants: "#2b2f3a", zipJacket: true, slick: true },
   ucupGaris: { tunic: "#2f6a8a", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#3a4a6a", pants: "#3a4a6a", stripes: "#bfe3ff", bedhead: true },
   darmanKaosBiru: { tunic: "#3a5a9a", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#3a3a40", pants: "#3a3a40", moustache: "#3a2a20", glasses: true },

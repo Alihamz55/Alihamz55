@@ -2557,6 +2557,8 @@ export const OUTFITS = {
   asepKoki: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#3a3f52", pants: "#3a3f52", apron: "#e8742c", chefHat: true },
   asepJoget: { tunic: "#5a3424", skin: "#d9a07a", hair: "#2a1a10", arms: "#5a3424", legs: "#6b6a45", pants: "#6b6a45", shades: true },
   darmanJoget: { tunic: "#1f1d24", skin: "#dca27a", hair: "#4e4844", arms: "#1f1d24", legs: "#ecebe4", pants: "#ecebe4", moustache: "#3a2a20", shades: true },
+  asepSweterDes: { tunic: "#7a1f2b", skin: "#d9a07a", hair: "#2a1a10", arms: "#7a1f2b", legs: "#2b2f3a", pants: "#2b2f3a", stripes: "#e8d8c0", beanie: "#c0302c" },
+  ibuDasterJemuran: { tunic: "#5a9a8a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#5a9a8a", floral: "#ffd84a", bun: true, glasses: true, rollers: "#ff8ac0" },
   asepVarsity: { tunic: "#c0302c", skin: "#d9a07a", hair: "#1a120c", arms: "#f4f1ea", legs: "#2b2f3a", pants: "#2b2f3a", zipJacket: true, slick: true },
   ucupGaris: { tunic: "#2f6a8a", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#3a4a6a", pants: "#3a4a6a", stripes: "#bfe3ff", bedhead: true },
   darmanKaosBiru: { tunic: "#3a5a9a", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#3a3a40", pants: "#3a3a40", moustache: "#3a2a20", glasses: true },
@@ -4607,3 +4609,10 @@ export const fxCangkul = (p) => { const g = p.g; g.save(); g.lineJoin = "round";
   g.strokeStyle = INKC; g.lineWidth = 26; g.beginPath(); g.moveTo(300, 960); g.lineTo(300, 260); g.stroke(); g.strokeStyle = "#a8743a"; g.lineWidth = 16; g.stroke();
   g.beginPath(); g.moveTo(170, 230); g.lineTo(430, 230); g.lineTo(410, 330); g.lineTo(190, 330); g.closePath(); g.fillStyle = "#9aa4ae"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 9; g.stroke();
   g.fillStyle = "#c9cfd6"; g.fillRect(200, 300, 200, 18); g.fillStyle = "#6a7480"; g.beginPath(); g.arc(300, 250, 22, 0, 7); g.fill(); g.restore(); };
+
+// ===== Long Lonely December: guling =====
+export const fxGuling = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a";
+  g.beginPath(); g.roundRect(215, 300, 170, 680, 85); g.fillStyle = "#fbf4ee"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 10; g.stroke();
+  g.save(); g.clip(); g.fillStyle = "#f6a8c0"; for (let y = 330; y < 980; y += 70) for (let x = 235; x < 390; x += 60) { g.beginPath(); g.arc(x + ((y / 70) % 2) * 30, y, 13, 0, 7); g.fill(); } g.restore();
+  g.strokeStyle = "#e0577f"; g.lineWidth = 9; for (const y of [380, 900]) { g.beginPath(); g.moveTo(215, y); g.lineTo(385, y); g.stroke(); }
+  g.restore(); };
