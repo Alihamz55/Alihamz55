@@ -168,6 +168,10 @@ export const OUTFITS = {
   ibuDasterNavy: { tunic: "#2a3f7a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#2a3f7a", floral: "#ffb0d0", bun: true, glasses: true },
   darmanBatikMerah: { tunic: "#8a2a22", skin: "#dca27a", hair: "#4e4844", arms: "#8a2a22", legs: "#2b2f3a", pants: "#2b2f3a", batik: "#f2c14e", moustache: "#3a2a20" },
   rinaKue: { tunic: "#ffb8c8", skin: "#f2c6a0", hair: "#2a1a14", arms: "#f2c6a0", dress: "#ffb8c8", bun: true, bib: "#fff8ee", headband: "#ff7aa8" },
+  asepIntel: { tunic: "#5a6a3a", skin: "#d9a07a", hair: "#1a120c", arms: "#5a6a3a", legs: "#3a3f2a", pants: "#3a3f2a", vest: "#3a4a2a", hardhat: "#4a6a34", leaves: true, earbuds: true },
+  ucupRapi: { tunic: "#cfe8ff", skin: "#d9a07a", hair: "#3a2418", arms: "#cfe8ff", legs: "#2b2f3a", pants: "#2b2f3a", tie: "#d8322f", slick: true, earbuds: true },
+  rinaLilac: { tunic: "#c8a0f0", skin: "#f2c6a0", hair: "#2a1a14", arms: "#f2c6a0", dress: "#c8a0f0", bun: true, headband: "#ffffff", floral: "#fff3fa" },
+  ibuHandukLimau: { tunic: "#9acd4a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#9acd4a", floral: "#ffffff", glasses: true, turban: "#ffd0e0" },
   rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
   ibuKondangan: { tunic: "#6a3fb5", skin: "#f0c49c", hair: "#2b211c", arms: "#6a3fb5", dress: "#6a3fb5", bun: true, glasses: true, kebaya: "#d8c0f0" },
   asepMinggu: { tunic: "#f8f8f4", skin: "#d9a07a", hair: "#2a1a10", arms: "#f8f8f4", legs: "#d9a07a", pants: "#2a4a8a", cap: "#d8a830", tie: "#d8322f" },
@@ -579,6 +583,10 @@ export const romanFront = (p, key, opts = {}) => {
     for (const k of [-0.5, 0, 0.5]) p.stroke([[cx + k * H.a - 10 * u, top - 0.1 * H.b], [cx + k * H.a + 10 * u, top + 0.2 * H.b]], 1.6 * u, "#d8dde4"); }
   if (O.hardhat) { const top = hc - 0.75 * H.b; p.ell(cx, top, 0.98 * H.a, 0.62 * H.b, O.hardhat, ow * 0.7); p.band([[cx - 1.18 * H.a, top + 0.42 * H.b], [cx + 1.18 * H.a, top + 0.42 * H.b]], O.hardhat, 0.14 * H.b, ow * 0.6);
     p.band([[cx, top - 0.55 * H.b], [cx, top + 0.3 * H.b]], mix(O.hardhat, INK, 0.2), 6 * u, 0); }
+  if (O.leaves) { const top = hc - 0.95 * H.b; // daun kamuflase di atas kepala
+    for (const [dx, dy, rot, c] of [[-0.75, 0.15, -0.9, "#3f8a3a"], [-0.35, -0.25, -0.4, "#5aa848"], [0.05, -0.38, 0.05, "#3f8a3a"], [0.45, -0.25, 0.45, "#6ab850"], [0.8, 0.12, 0.9, "#4a9a40"]]) {
+      const x = cx + dx * H.a, y = top + dy * H.b; p.g.save(); p.g.translate(x, y); p.g.rotate(rot); p.ell(0, 0, 0.16 * H.a, 0.36 * H.b, c, ow * 0.5); p.g.restore();
+      p.stroke([[x, y + 0.3 * H.b], [x + Math.sin(rot) * 0.3 * H.b, y - 0.25 * H.b]], 1.4 * u, "#1f4a1c"); } }
   if (O.peci && !opts.afro && !O.motoHelm) { const top = hc - 1.2 * H.b; p.poly(rrect(cx - 0.66 * H.a, top - 0.02 * H.b, cx + 0.66 * H.a, top + 0.5 * H.b, 6 * u), O.peciCol || "#101018", ow * 0.6); p.band([[cx - 0.64 * H.a, top + 0.4 * H.b], [cx + 0.64 * H.a, top + 0.4 * H.b]], "#e2b04a", 3 * u, 0); }
   if (O.bedhead) for (let i = 0; i < 7; i++) { const a = rad(-160 + i * 23), x0 = cx + Math.cos(a) * H.a * 0.85, y0 = hc + Math.sin(a) * H.b * 0.88, x1 = cx + Math.cos(a + (i % 2 ? 0.25 : -0.2)) * H.a * 1.28, y1 = hc + Math.sin(a + (i % 2 ? 0.25 : -0.2)) * H.b * 1.3;
     p.poly([[x0 - 9 * u, y0], [x1, y1], [x0 + 9 * u, y0]], O.hair, 2.4 * u); }

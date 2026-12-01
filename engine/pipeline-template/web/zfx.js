@@ -1402,3 +1402,12 @@ export const fxMejaKue = (p) => {
     p.poly([[x - 26, y - 40], [x + 26, y - 40], [x + 20, y], [x - 20, y]], "#c88a5a", 6); p.ell(x, y - 46, 30, 22, C[i], 6); p.ell(x, y - 68, 8, 8, "#e0303a", 3); }
   p.poly(rrect(220, 300, 380, 380, 12), "#ffffff", 6); ptxt(p.g, "PO KUE", 300, 342, 40, "#e05a8a");
 };
+
+/** semak/perdu bulat untuk tempat ngumpet (digambar di depan tokoh) */
+export const fxSemak = (p, t = 0, shake = 0) => {
+  const g = p.g, s = shake ? Math.sin(t * 1.3) * 8 : 0;
+  const B = [[150, 760, 120, "#2f7a34"], [300, 720, 150, "#3a8a3e"], [455, 765, 120, "#2f7a34"], [220, 640, 110, "#4a9a48"], [380, 630, 115, "#4a9a48"], [300, 560, 100, "#5aaa52"]];
+  for (const [x, y, r, c] of B) p.ell(x + s * (y < 700 ? 1 : 0.4), y, r, r * 0.85, c, 8);
+  for (let i = 0; i < 14; i++) { const x = 120 + (i * 37) % 360, y = 560 + (i * 53) % 260; p.ell(x + s * 0.6, y, 14, 9, "#7cc86a", 0); }
+  p.poly([[60, 860], [540, 860], [520, 900], [80, 900]], "#3a2a1e", 0);
+};
