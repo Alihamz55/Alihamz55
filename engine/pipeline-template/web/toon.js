@@ -2557,8 +2557,6 @@ export const OUTFITS = {
   asepKoki: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#3a3f52", pants: "#3a3f52", apron: "#e8742c", chefHat: true },
   asepJoget: { tunic: "#5a3424", skin: "#d9a07a", hair: "#2a1a10", arms: "#5a3424", legs: "#6b6a45", pants: "#6b6a45", shades: true },
   darmanJoget: { tunic: "#1f1d24", skin: "#dca27a", hair: "#4e4844", arms: "#1f1d24", legs: "#ecebe4", pants: "#ecebe4", moustache: "#3a2a20", shades: true },
-  asepSweterDes: { tunic: "#7a1f2b", skin: "#d9a07a", hair: "#2a1a10", arms: "#7a1f2b", legs: "#2b2f3a", pants: "#2b2f3a", stripes: "#e8d8c0", beanie: "#c0302c" },
-  ibuDasterJemuran: { tunic: "#5a9a8a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#5a9a8a", floral: "#ffd84a", bun: true, glasses: true, rollers: "#ff8ac0" },
   asepVarsity: { tunic: "#c0302c", skin: "#d9a07a", hair: "#1a120c", arms: "#f4f1ea", legs: "#2b2f3a", pants: "#2b2f3a", zipJacket: true, slick: true },
   ucupGaris: { tunic: "#2f6a8a", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#3a4a6a", pants: "#3a4a6a", stripes: "#bfe3ff", bedhead: true },
   darmanKaosBiru: { tunic: "#3a5a9a", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#3a3a40", pants: "#3a3a40", moustache: "#3a2a20", glasses: true },
@@ -2650,6 +2648,10 @@ export const OUTFITS = {
   asepKondangan: { tunic: "#f08a2a", skin: "#d9a07a", hair: "#2a1a10", arms: "#f08a2a", legs: "#1a1d22", pants: "#1a1d22", batik: "#8a3a1a", peci: true },
   darmanPenghulu: { tunic: "#1a1d22", skin: "#dca27a", hair: "#4e4844", arms: "#1a1d22", legs: "#1a1d22", pants: "#1a1d22", peci: true, tie: "#f4f1ea", moustache: "#3a2a20", glasses: true },
   ucupPengantin: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#3a2418", arms: "#f4f1ea", legs: "#f4f1ea", pants: "#f4f1ea", peci: true, peciCol: "#f4f1ea", gold: true, sash: "#e2b04a" },
+  asepFlanelHijau: { tunic: "#2f7a4a", skin: "#d9a07a", hair: "#1a120c", arms: "#2f7a4a", legs: "#2b3a5a", pants: "#2b3a5a", plaid: "#16402a", slick: true },
+  ibuDasterNavy: { tunic: "#2a3f7a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#2a3f7a", floral: "#ffb0d0", bun: true, glasses: true },
+  darmanBatikMerah: { tunic: "#8a2a22", skin: "#dca27a", hair: "#4e4844", arms: "#8a2a22", legs: "#2b2f3a", pants: "#2b2f3a", batik: "#f2c14e", moustache: "#3a2a20" },
+  rinaKue: { tunic: "#ffb8c8", skin: "#f2c6a0", hair: "#2a1a14", arms: "#f2c6a0", dress: "#ffb8c8", bun: true, bib: "#fff8ee", headband: "#ff7aa8" },
   rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
   ibuKondangan: { tunic: "#6a3fb5", skin: "#f0c49c", hair: "#2b211c", arms: "#6a3fb5", dress: "#6a3fb5", bun: true, glasses: true, kebaya: "#d8c0f0" },
   asepMinggu: { tunic: "#f8f8f4", skin: "#d9a07a", hair: "#2a1a10", arms: "#f8f8f4", legs: "#d9a07a", pants: "#2a4a8a", cap: "#d8a830", tie: "#d8322f" },
@@ -4610,9 +4612,14 @@ export const fxCangkul = (p) => { const g = p.g; g.save(); g.lineJoin = "round";
   g.beginPath(); g.moveTo(170, 230); g.lineTo(430, 230); g.lineTo(410, 330); g.lineTo(190, 330); g.closePath(); g.fillStyle = "#9aa4ae"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 9; g.stroke();
   g.fillStyle = "#c9cfd6"; g.fillRect(200, 300, 200, 18); g.fillStyle = "#6a7480"; g.beginPath(); g.arc(300, 250, 22, 0, 7); g.fill(); g.restore(); };
 
-// ===== Long Lonely December: guling =====
-export const fxGuling = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a";
-  g.beginPath(); g.roundRect(215, 300, 170, 680, 85); g.fillStyle = "#fbf4ee"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 10; g.stroke();
-  g.save(); g.clip(); g.fillStyle = "#f6a8c0"; for (let y = 330; y < 980; y += 70) for (let x = 235; x < 390; x += 60) { g.beginPath(); g.arc(x + ((y / 70) % 2) * 30, y, 13, 0, 7); g.fill(); } g.restore();
-  g.strokeStyle = "#e0577f"; g.lineWidth = 9; for (const y of [380, 900]) { g.beginPath(); g.moveTo(215, y); g.lineTo(385, y); g.stroke(); }
-  g.restore(); };
+/** meja kue PO Neng Rina: cupcake pastel + kue bolu + papan kecil */
+export const fxMejaKue = (p) => {
+  p.poly([[40, 640], [560, 640], [560, 690], [40, 690]], "#f4e6d8", 9);
+  for (const x of [80, 520]) p.poly([[x - 12, 690], [x + 12, 690], [x + 12, 960], [x - 12, 960]], "#b08a6a", 7);
+  p.ell(300, 560, 120, 26, "#ffffff", 7); p.poly([[190, 560], [410, 560], [400, 470], [200, 470]], "#f6d39a", 8); p.ell(300, 470, 100, 22, "#ff9ab8", 7);
+  for (const [x, y] of [[262, 452], [300, 446], [338, 452]]) p.ell(x, y, 12, 12, "#e0303a", 4);
+  const C = ["#ffb8d0", "#bfe6ff", "#d8f0b0", "#ffe08a"];
+  for (let i = 0; i < 4; i++) { const x = i < 2 ? 100 + i * 62 : 400 + (i - 2) * 62, y = 620;
+    p.poly([[x - 26, y - 40], [x + 26, y - 40], [x + 20, y], [x - 20, y]], "#c88a5a", 6); p.ell(x, y - 46, 30, 22, C[i], 6); p.ell(x, y - 68, 8, 8, "#e0303a", 3); }
+  p.poly(rrect(220, 300, 380, 380, 12), "#ffffff", 6); ptxt(p.g, "PO KUE", 300, 342, 40, "#e05a8a");
+};

@@ -1391,9 +1391,14 @@ export const fxCangkul = (p) => { const g = p.g; g.save(); g.lineJoin = "round";
   g.beginPath(); g.moveTo(170, 230); g.lineTo(430, 230); g.lineTo(410, 330); g.lineTo(190, 330); g.closePath(); g.fillStyle = "#9aa4ae"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 9; g.stroke();
   g.fillStyle = "#c9cfd6"; g.fillRect(200, 300, 200, 18); g.fillStyle = "#6a7480"; g.beginPath(); g.arc(300, 250, 22, 0, 7); g.fill(); g.restore(); };
 
-// ===== Long Lonely December: guling =====
-export const fxGuling = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a";
-  g.beginPath(); g.roundRect(215, 300, 170, 680, 85); g.fillStyle = "#fbf4ee"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 10; g.stroke();
-  g.save(); g.clip(); g.fillStyle = "#f6a8c0"; for (let y = 330; y < 980; y += 70) for (let x = 235; x < 390; x += 60) { g.beginPath(); g.arc(x + ((y / 70) % 2) * 30, y, 13, 0, 7); g.fill(); } g.restore();
-  g.strokeStyle = "#e0577f"; g.lineWidth = 9; for (const y of [380, 900]) { g.beginPath(); g.moveTo(215, y); g.lineTo(385, y); g.stroke(); }
-  g.restore(); };
+/** meja kue PO Neng Rina: cupcake pastel + kue bolu + papan kecil */
+export const fxMejaKue = (p) => {
+  p.poly([[40, 640], [560, 640], [560, 690], [40, 690]], "#f4e6d8", 9);
+  for (const x of [80, 520]) p.poly([[x - 12, 690], [x + 12, 690], [x + 12, 960], [x - 12, 960]], "#b08a6a", 7);
+  p.ell(300, 560, 120, 26, "#ffffff", 7); p.poly([[190, 560], [410, 560], [400, 470], [200, 470]], "#f6d39a", 8); p.ell(300, 470, 100, 22, "#ff9ab8", 7);
+  for (const [x, y] of [[262, 452], [300, 446], [338, 452]]) p.ell(x, y, 12, 12, "#e0303a", 4);
+  const C = ["#ffb8d0", "#bfe6ff", "#d8f0b0", "#ffe08a"];
+  for (let i = 0; i < 4; i++) { const x = i < 2 ? 100 + i * 62 : 400 + (i - 2) * 62, y = 620;
+    p.poly([[x - 26, y - 40], [x + 26, y - 40], [x + 20, y], [x - 20, y]], "#c88a5a", 6); p.ell(x, y - 46, 30, 22, C[i], 6); p.ell(x, y - 68, 8, 8, "#e0303a", 3); }
+  p.poly(rrect(220, 300, 380, 380, 12), "#ffffff", 6); ptxt(p.g, "PO KUE", 300, 342, 40, "#e05a8a");
+};
