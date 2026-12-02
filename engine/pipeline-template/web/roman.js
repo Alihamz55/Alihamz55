@@ -176,6 +176,8 @@ export const OUTFITS = {
   ibuPromo: { tunic: "#ff7a3a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#ff7a3a", floral: "#fff3a0", bun: true, glasses: true, rollers: "#3ad0c0" },
   ucupKurir: { tunic: "#d8322f", skin: "#d9a07a", hair: "#3a2418", arms: "#d8322f", legs: "#2b2f3a", pants: "#2b2f3a", cap: "#1a1d22", zipJacket: true, sash: "#1a1d22" },
   darmanKaosKuning: { tunic: "#f2c14e", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#6a2a4a", plaid: "#4a1a32", peci: true, moustache: "#3a2a20", glasses: true },
+  asepGeek: { tunic: "#3a6fd0", skin: "#d9a07a", hair: "#1a120c", arms: "#3a6fd0", legs: "#2b2f3a", pants: "#2b2f3a", plaid: "#1f3f8a", glasses: true, earbuds: true },
+  ibuDasterBata: { tunic: "#b8472e", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#b8472e", floral: "#ffe0a0", bun: true, glasses: true, headband: "#ffd84a" },
   rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
   ibuKondangan: { tunic: "#6a3fb5", skin: "#f0c49c", hair: "#2b211c", arms: "#6a3fb5", dress: "#6a3fb5", bun: true, glasses: true, kebaya: "#d8c0f0" },
   asepMinggu: { tunic: "#f8f8f4", skin: "#d9a07a", hair: "#2a1a10", arms: "#f8f8f4", legs: "#d9a07a", pants: "#2a4a8a", cap: "#d8a830", tie: "#d8322f" },

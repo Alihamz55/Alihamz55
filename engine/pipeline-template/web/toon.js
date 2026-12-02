@@ -2660,6 +2660,8 @@ export const OUTFITS = {
   ibuPromo: { tunic: "#ff7a3a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#ff7a3a", floral: "#fff3a0", bun: true, glasses: true, rollers: "#3ad0c0" },
   ucupKurir: { tunic: "#d8322f", skin: "#d9a07a", hair: "#3a2418", arms: "#d8322f", legs: "#2b2f3a", pants: "#2b2f3a", cap: "#1a1d22", zipJacket: true, sash: "#1a1d22" },
   darmanKaosKuning: { tunic: "#f2c14e", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#6a2a4a", plaid: "#4a1a32", peci: true, moustache: "#3a2a20", glasses: true },
+  asepGeek: { tunic: "#3a6fd0", skin: "#d9a07a", hair: "#1a120c", arms: "#3a6fd0", legs: "#2b2f3a", pants: "#2b2f3a", plaid: "#1f3f8a", glasses: true, earbuds: true },
+  ibuDasterBata: { tunic: "#b8472e", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#b8472e", floral: "#ffe0a0", bun: true, glasses: true, headband: "#ffd84a" },
   rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
   ibuKondangan: { tunic: "#6a3fb5", skin: "#f0c49c", hair: "#2b211c", arms: "#6a3fb5", dress: "#6a3fb5", bun: true, glasses: true, kebaya: "#d8c0f0" },
   asepMinggu: { tunic: "#f8f8f4", skin: "#d9a07a", hair: "#2a1a10", arms: "#f8f8f4", legs: "#d9a07a", pants: "#2a4a8a", cap: "#d8a830", tie: "#d8322f" },
@@ -4652,3 +4654,27 @@ export const fxPanciMini = (p) => { const g = p.g; g.save(); g.lineJoin = "round
   g.beginPath(); g.moveTo(90, 430); g.lineTo(110, 640); g.quadraticCurveTo(300, 700, 490, 640); g.lineTo(510, 430); g.closePath(); g.fillStyle = "#c9cfd6"; g.fill(); g.stroke();
   g.beginPath(); g.ellipse(300, 430, 210, 60, 0, 0, 7); g.fillStyle = "#3a3f4a"; g.fill(); g.stroke();
   g.beginPath(); g.ellipse(230, 545, 40, 70, 0.2, 0, 7); g.fillStyle = "#ffffff66"; g.fill(); g.restore(); };
+
+// ---- Asep Belajar Prompt AI: meja + laptop dengan wajah AI (mode: guru, ibu, tolak, asep, sedih) ----
+export const fxLaptopAI = (p, mode = "guru", talk = 0, t = 0) => { const g = p.g; g.save(); g.lineJoin = "round"; g.lineCap = "round"; const INK = "#14101a";
+  const box = (x, y, w, h, r, c) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = c; g.fill(); g.strokeStyle = INK; g.lineWidth = 10; g.stroke(); };
+  box(20, 600, 560, 46, 14, "#a8743e"); box(60, 640, 40, 350, 10, "#8a5a2e"); box(500, 640, 40, 350, 10, "#8a5a2e");
+  g.beginPath(); g.moveTo(110, 560); g.lineTo(490, 560); g.lineTo(530, 604); g.lineTo(70, 604); g.closePath(); g.fillStyle = "#c9cfd6"; g.fill(); g.strokeStyle = INK; g.lineWidth = 10; g.stroke();
+  const bg = { guru: "#3a7ad8", ibu: "#d8322f", tolak: "#5a5f68", asep: "#6a4ab0", sedih: "#3a5a9a" }[mode] || "#3a7ad8";
+  box(120, 230, 360, 335, 22, "#2a2e36"); g.beginPath(); g.roundRect(140, 250, 320, 290, 14); g.fillStyle = bg; g.fill();
+  g.save(); g.beginPath(); g.roundRect(140, 250, 320, 290, 14); g.clip(); g.globalAlpha = 0.12; g.fillStyle = "#fff"; for (let y = 250 + (t * 3) % 12; y < 540; y += 12) g.fillRect(140, y, 320, 4); g.restore();
+  const cx = 300, ey = 365, W = "#ffffff"; g.strokeStyle = W; g.fillStyle = W; g.lineWidth = 12;
+  if (mode === "tolak") { for (const x of [245, 355]) { g.beginPath(); g.moveTo(x - 24, ey - 24); g.lineTo(x + 24, ey + 24); g.moveTo(x + 24, ey - 24); g.lineTo(x - 24, ey + 24); g.stroke(); }
+    g.font = '700 40px "Fredoka", sans-serif'; g.textAlign = "center"; g.fillText("DITOLAK", cx, 500); }
+  else if (mode === "asep" || mode === "sedih") { for (const x of [245, 355]) { g.beginPath(); g.arc(x, ey, 26, 0, Math.PI); g.fill(); g.beginPath(); g.moveTo(x - 30, ey); g.lineTo(x + 30, ey); g.stroke(); }
+    g.fillStyle = "#f2c14e"; g.beginPath(); g.ellipse(cx, 268, 120, 34, 0, Math.PI, 0); g.fill(); g.beginPath(); g.arc(cx, 226, 18, 0, 7); g.fill();
+    if (mode === "sedih") { g.fillStyle = "#9ad8ff"; for (const x of [245, 355]) { g.beginPath(); g.ellipse(x, ey + 50 + (t * 2) % 30, 10, 16, 0, 0, 7); g.fill(); } } }
+  else { for (const x of [245, 355]) { g.beginPath(); g.ellipse(x, ey, 22, 30, 0, 0, 7); g.fill(); }
+    if (mode === "guru") { g.lineWidth = 8; for (const x of [245, 355]) { g.beginPath(); g.roundRect(x - 40, ey - 38, 80, 76, 12); g.stroke(); } g.beginPath(); g.moveTo(285, ey); g.lineTo(315, ey); g.stroke(); }
+    if (mode === "ibu") { g.lineWidth = 12; g.beginPath(); g.moveTo(205, ey - 60); g.lineTo(280, ey - 34); g.moveTo(395, ey - 60); g.lineTo(320, ey - 34); g.stroke();
+      for (let i = 0; i < 5; i++) { g.fillStyle = ["#3ad0c0", "#ffd84a", "#ff8ac0", "#3ad0c0", "#ffd84a"][i]; g.beginPath(); g.roundRect(170 + i * 54, 262, 44, 30, 12); g.fill(); } } }
+  g.strokeStyle = W; g.fillStyle = W; g.lineWidth = 10;
+  if (mode !== "tolak") { if (talk) { g.beginPath(); g.ellipse(cx, 465, mode === "ibu" ? 52 : 34, 14 + talk * 14, 0, 0, 7); g.fill(); }
+    else if (mode === "sedih" || mode === "asep") { g.beginPath(); g.arc(cx, 490, 34, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
+    else { g.beginPath(); g.arc(cx, 440, 40, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke(); } }
+  g.beginPath(); g.arc(300, 241, 4, 0, 7); g.fillStyle = "#5dff8a"; g.fill(); g.restore(); };
