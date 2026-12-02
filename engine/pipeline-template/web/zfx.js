@@ -1411,3 +1411,11 @@ export const fxSemak = (p, t = 0, shake = 0) => {
   for (let i = 0; i < 14; i++) { const x = 120 + (i * 37) % 360, y = 560 + (i * 53) % 260; p.ell(x + s * 0.6, y, 14, 9, "#7cc86a", 0); }
   p.poly([[60, 860], [540, 860], [520, 900], [80, 900]], "#3a2a1e", 0);
 };
+
+// ---- Ibu Checkout 12.12: panci mini (segede tutup botol) ----
+export const fxPanciMini = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a";
+  g.strokeStyle = INKC; g.lineWidth = 12;
+  g.beginPath(); g.roundRect(400, 470, 190, 46, 22); g.fillStyle = "#2a2e36"; g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(90, 430); g.lineTo(110, 640); g.quadraticCurveTo(300, 700, 490, 640); g.lineTo(510, 430); g.closePath(); g.fillStyle = "#c9cfd6"; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(300, 430, 210, 60, 0, 0, 7); g.fillStyle = "#3a3f4a"; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(230, 545, 40, 70, 0.2, 0, 7); g.fillStyle = "#ffffff66"; g.fill(); g.restore(); };

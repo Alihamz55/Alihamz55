@@ -2656,6 +2656,10 @@ export const OUTFITS = {
   ucupRapi: { tunic: "#cfe8ff", skin: "#d9a07a", hair: "#3a2418", arms: "#cfe8ff", legs: "#2b2f3a", pants: "#2b2f3a", tie: "#d8322f", slick: true, earbuds: true },
   rinaLilac: { tunic: "#c8a0f0", skin: "#f2c6a0", hair: "#2a1a14", arms: "#f2c6a0", dress: "#c8a0f0", bun: true, headband: "#ffffff", floral: "#fff3fa" },
   ibuHandukLimau: { tunic: "#9acd4a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#9acd4a", floral: "#ffffff", glasses: true, turban: "#ffd0e0" },
+  asepPiyamaNavy: { tunic: "#2a3a6a", skin: "#d9a07a", hair: "#2a1a10", arms: "#2a3a6a", legs: "#2a3a6a", pants: "#2a3a6a", stripes: "#f2c14e", beanie: "#f2c14e" },
+  ibuPromo: { tunic: "#ff7a3a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#ff7a3a", floral: "#fff3a0", bun: true, glasses: true, rollers: "#3ad0c0" },
+  ucupKurir: { tunic: "#d8322f", skin: "#d9a07a", hair: "#3a2418", arms: "#d8322f", legs: "#2b2f3a", pants: "#2b2f3a", cap: "#1a1d22", zipJacket: true, sash: "#1a1d22" },
+  darmanKaosKuning: { tunic: "#f2c14e", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#6a2a4a", plaid: "#4a1a32", peci: true, moustache: "#3a2a20", glasses: true },
   rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
   ibuKondangan: { tunic: "#6a3fb5", skin: "#f0c49c", hair: "#2b211c", arms: "#6a3fb5", dress: "#6a3fb5", bun: true, glasses: true, kebaya: "#d8c0f0" },
   asepMinggu: { tunic: "#f8f8f4", skin: "#d9a07a", hair: "#2a1a10", arms: "#f8f8f4", legs: "#d9a07a", pants: "#2a4a8a", cap: "#d8a830", tie: "#d8322f" },
@@ -4640,3 +4644,11 @@ export const fxSemak = (p, t = 0, shake = 0) => {
   for (let i = 0; i < 14; i++) { const x = 120 + (i * 37) % 360, y = 560 + (i * 53) % 260; p.ell(x + s * 0.6, y, 14, 9, "#7cc86a", 0); }
   p.poly([[60, 860], [540, 860], [520, 900], [80, 900]], "#3a2a1e", 0);
 };
+
+// ---- Ibu Checkout 12.12: panci mini (segede tutup botol) ----
+export const fxPanciMini = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a";
+  g.strokeStyle = INKC; g.lineWidth = 12;
+  g.beginPath(); g.roundRect(400, 470, 190, 46, 22); g.fillStyle = "#2a2e36"; g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(90, 430); g.lineTo(110, 640); g.quadraticCurveTo(300, 700, 490, 640); g.lineTo(510, 430); g.closePath(); g.fillStyle = "#c9cfd6"; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(300, 430, 210, 60, 0, 0, 7); g.fillStyle = "#3a3f4a"; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(230, 545, 40, 70, 0.2, 0, 7); g.fillStyle = "#ffffff66"; g.fill(); g.restore(); };
