@@ -12,7 +12,7 @@ if(mode==='test'){
   }
 } else {
   const ff=spawn('ffmpeg',['-y','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','video_silent.mp4'],{stdio:['pipe','ignore','inherit']});
-  const N=FPS*DUR;
+  const N=+(process.argv[3]||FPS*DUR);
   for(let i=0;i<N;i++){
     const d=await p.evaluate(t=>window.frame(t,0.93),i/FPS);
     if(!ff.stdin.write(Buffer.from(d.split(',')[1],'base64'))) await new Promise(r=>ff.stdin.once('drain',r));

@@ -112,7 +112,7 @@ function drawBG(t){
   // api di bawah layar
   X.save();X.globalCompositeOperation='lighter';X.filter='blur(24px)';
   for(let i=0;i<14;i++){
-   const x=i*(W/13),h=260+180*Math.sin(t*3+i*1.9)+90*Math.sin(t*5.3+i);
+   const x=i*(W/13),h=Math.max(40,300+150*Math.sin(t*3+i*1.9)+80*Math.sin(t*5.3+i));
    const lg=X.createLinearGradient(0,H,0,H-h);
    lg.addColorStop(0,`rgba(255,120,20,${0.5*fA})`);lg.addColorStop(1,'rgba(255,60,0,0)');
    X.fillStyle=lg;X.beginPath();X.ellipse(x,H,70,h,0,0,7);X.fill();
