@@ -2665,6 +2665,9 @@ export const OUTFITS = {
   asepDasiKupu: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#1a120c", arms: "#f4f1ea", legs: "#1a1d22", pants: "#1a1d22", bowtie: "#d8322f", slick: true },
   ucupRajut: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#3a2418", arms: "#f4f1ea", legs: "#4a3a2a", pants: "#4a3a2a", vest: "#8a5a32", glasses: true },
   rinaMint: { tunic: "#9ad8c0", skin: "#f2c6a0", hair: "#2a1a14", arms: "#f2c6a0", dress: "#9ad8c0", bun: true, headband: "#ff8ac0", floral: "#ffffff" },
+  asepPantai: { tunic: "#2bb5a8", skin: "#d9a07a", hair: "#1a120c", arms: "#d9a07a", legs: "#e8d8b0", pants: "#e8d8b0", floral: "#ffe08a", glassesUp: true },
+  ucupGaris: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#3a2418", arms: "#f4f1ea", legs: "#3a3f52", pants: "#3a3f52", stripes: "#3a6ab5", glasses: true },
+  nonaAmbon: { tunic: "#fbf7ee", skin: "#c08a62", hair: "#1a120c", arms: "#fbf7ee", dress: "#2a6ab0", longHair: true, earrings: true, flowerClip: "#ff6a8a" },
   rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
   ibuKondangan: { tunic: "#6a3fb5", skin: "#f0c49c", hair: "#2b211c", arms: "#6a3fb5", dress: "#6a3fb5", bun: true, glasses: true, kebaya: "#d8c0f0" },
   asepMinggu: { tunic: "#f8f8f4", skin: "#d9a07a", hair: "#2a1a10", arms: "#f8f8f4", legs: "#d9a07a", pants: "#2a4a8a", cap: "#d8a830", tie: "#d8322f" },
@@ -3032,6 +3035,9 @@ export const romanFront = (p, key, opts = {}) => {
     for (const dy of [0.38, 0.52, 0.66]) p.stroke([[mx - 0.5 * H.a, hc + dy * H.b], [mx + 0.5 * H.a, hc + dy * H.b]], 1.6 * u, "#8ab8d8"); }
   if (O.ikat) { p.band([[cx - 1.0 * H.a, hc - 0.55 * H.b], [cx + 1.0 * H.a, hc - 0.55 * H.b]], "#d8322f", 7 * u, 1.4 * u); p.band([[cx - 1.0 * H.a, hc - 0.42 * H.b], [cx + 1.0 * H.a, hc - 0.42 * H.b]], "#f4f1ea", 6 * u, 1.4 * u); }
   if (opts.medal) { p.stroke([[cx - 14 * u, chin + 4 * u], [cx, chin + 40 * u], [cx + 14 * u, chin + 4 * u]], 3 * u, "#d8322f"); p.ell(cx, chin + 50 * u, 12 * u, 12 * u, "#b8bec6", 2.4 * u); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; p.dot(cx + Math.cos(a) * 12 * u, chin + 50 * u + Math.sin(a) * 12 * u, 2.2 * u, "#8a9098"); } }
+  if (O.longHair) for (const sd of [-1, 1]) { p.ell(cx + sd * 0.97 * H.a, hc + 0.5 * H.b, 0.2 * H.a, 0.78 * H.b, O.hair, ow * 0.7); p.stroke([[cx + sd * 0.93 * H.a, hc + 0.05 * H.b], [cx + sd * 1.0 * H.a, hc + 0.9 * H.b]], 2 * u, "#ffffff30"); }
+  if (O.earrings) for (const sd of [-1, 1]) { p.ell(cx + sd * 0.84 * H.a, hc + 0.36 * H.b, 5.5 * u, 5.5 * u, "#fbf7ee", 1.6 * u); p.dot(cx + sd * 0.84 * H.a - 1.5 * u, hc + 0.34 * H.b - 1.5 * u, 1.6 * u, "#ffffff"); }
+  if (O.flowerClip) { const fx = cx - 0.62 * H.a, fy = hc - 0.72 * H.b; for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283; p.ell(fx + Math.cos(a) * 8 * u, fy + Math.sin(a) * 8 * u, 7 * u, 7 * u, O.flowerClip, 1.2 * u); } p.dot(fx, fy, 4.5 * u, "#ffd84a"); }
   if (O.bun) { p.ell(cx, hc - 1.02 * H.b, 0.42 * H.a, 0.3 * H.b, O.hair, ow * 0.7); if (O.crown) for (let i = -3; i <= 3; i++) p.dot(cx + i * 0.2 * H.a, hc - 0.92 * H.b - Math.cos(i / 3) * 0.12 * H.b, 4.5 * u, "#e2b04a"); }
   if (O.glasses) for (const sd of [-1, 1]) { p.g.save(); p.g.fillStyle = "rgba(220,240,255,.25)"; p.ell(cx + 7 * u * facing + sd * 15 * u, hc - 6 * u, 13 * u, 11 * u, "rgba(220,240,255,.25)", 2.6 * u); p.g.restore();
     if (sd < 0) p.stroke([[cx + 7 * u * facing - 2 * u, hc - 8 * u], [cx + 7 * u * facing + 2 * u, hc - 8 * u]], 2.4 * u); if (opts.glint) p.dot(cx + 7 * u * facing + sd * 15 * u, hc - 6 * u, 9 * u, "#fff6a8"); }
