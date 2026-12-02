@@ -2662,6 +2662,9 @@ export const OUTFITS = {
   darmanKaosKuning: { tunic: "#f2c14e", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#6a2a4a", plaid: "#4a1a32", peci: true, moustache: "#3a2a20", glasses: true },
   asepGeek: { tunic: "#3a6fd0", skin: "#d9a07a", hair: "#1a120c", arms: "#3a6fd0", legs: "#2b2f3a", pants: "#2b2f3a", plaid: "#1f3f8a", glasses: true, earbuds: true },
   ibuDasterBata: { tunic: "#b8472e", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#b8472e", floral: "#ffe0a0", bun: true, glasses: true, headband: "#ffd84a" },
+  asepDasiKupu: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#1a120c", arms: "#f4f1ea", legs: "#1a1d22", pants: "#1a1d22", bowtie: "#d8322f", slick: true },
+  ucupRajut: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#3a2418", arms: "#f4f1ea", legs: "#4a3a2a", pants: "#4a3a2a", vest: "#8a5a32", glasses: true },
+  rinaMint: { tunic: "#9ad8c0", skin: "#f2c6a0", hair: "#2a1a14", arms: "#f2c6a0", dress: "#9ad8c0", bun: true, headband: "#ff8ac0", floral: "#ffffff" },
   rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
   ibuKondangan: { tunic: "#6a3fb5", skin: "#f0c49c", hair: "#2b211c", arms: "#6a3fb5", dress: "#6a3fb5", bun: true, glasses: true, kebaya: "#d8c0f0" },
   asepMinggu: { tunic: "#f8f8f4", skin: "#d9a07a", hair: "#2a1a10", arms: "#f8f8f4", legs: "#d9a07a", pants: "#2a4a8a", cap: "#d8a830", tie: "#d8322f" },
@@ -2957,6 +2960,7 @@ export const romanFront = (p, key, opts = {}) => {
     p.poly([[tcx - 0.5 * T.a, torsoBot - 0.36 * HH], [tcx + 0.5 * T.a, torsoBot - 0.36 * HH], [tcx + 0.62 * T.a, torsoBot - 0.08 * HH], [tcx - 0.62 * T.a, torsoBot - 0.08 * HH]], mul(O.tunic, [0.88, 0.88, 0.88]), 1.4 * u); }
   if (O.floral) for (let i = 0; i < 14; i++) { const x = tcx + ((i * 0.37) % 1 - 0.5) * 1.7 * T.a, y = chin + (0.15 + ((i * 0.61) % 1) * 0.85) * (torsoBot - chin + 0.3 * HH);
     for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283; p.dot(x + Math.cos(a) * 3.2 * u, y + Math.sin(a) * 3.2 * u, 2.2 * u, O.floral); } p.dot(x, y, 1.6 * u, "#ffe14a"); }
+  if (O.bowtie) { for (const sd of [-1, 1]) p.poly([[tcx, chin + 0.08 * HH], [tcx + sd * 16 * u, chin + 0.01 * HH], [tcx + sd * 16 * u, chin + 0.15 * HH]], O.bowtie, 1.4 * u); p.ell(tcx, chin + 0.08 * HH, 4.5 * u, 4.5 * u, O.bowtie, 1.4 * u); }
   if (O.tie) { p.poly([[tcx - 5 * u, chin + 0.05 * HH], [tcx + 5 * u, chin + 0.05 * HH], [tcx + 3 * u, chin + 0.12 * HH], [tcx - 3 * u, chin + 0.12 * HH]], O.tie, 1.4 * u);
     p.poly([[tcx - 3 * u, chin + 0.12 * HH], [tcx + 3 * u, chin + 0.12 * HH], [tcx + 7 * u, chin + 0.62 * HH], [tcx, chin + 0.72 * HH], [tcx - 7 * u, chin + 0.62 * HH]], O.tie, 1.4 * u);
     for (const sd of [-1, 1]) p.stroke([[tcx + sd * 0.1 * T.a, chin + 0.04 * HH], [tcx + sd * 0.42 * T.a, chin + 0.62 * HH]], 2 * u, mul(O.tunic, [0.7, 0.7, 0.75]));
@@ -4678,3 +4682,22 @@ export const fxLaptopAI = (p, mode = "guru", talk = 0, t = 0) => { const g = p.g
     else if (mode === "sedih" || mode === "asep") { g.beginPath(); g.arc(cx, 490, 34, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
     else { g.beginPath(); g.arc(cx, 440, 40, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke(); } }
   g.beginPath(); g.arc(300, 241, 4, 0, 7); g.fillStyle = "#5dff8a"; g.fill(); g.restore(); };
+
+// ---- Ngedate In This Economy: buket daun singkong, gorengan dibelah tiga, kotak cincin isi karet gelang ----
+export const fxDaunSingkong = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; const INK = "#14101a";
+  g.strokeStyle = "#3a7a2a"; g.lineWidth = 10; for (const a of [-0.5, -0.2, 0.1, 0.4]) { g.beginPath(); g.moveTo(300, 760); g.lineTo(300 + Math.sin(a) * 260, 760 - Math.cos(a) * 330); g.stroke(); }
+  for (const [a, s] of [[-0.5, 1], [-0.2, 1.1], [0.1, 1.05], [0.4, 0.95], [-0.05, 0.8]]) { const x = 300 + Math.sin(a) * 260 * s, y = 760 - Math.cos(a) * 330 * s;
+    for (let k = -3; k <= 3; k++) { g.save(); g.translate(x, y); g.rotate(a + k * 0.42); g.beginPath(); g.ellipse(0, -62, 17, 66, 0, 0, 7); g.fillStyle = k % 2 ? "#3aa84a" : "#2f8a3e"; g.fill(); g.strokeStyle = INK; g.lineWidth = 6; g.stroke(); g.restore(); } }
+  g.beginPath(); g.moveTo(200, 700); g.lineTo(400, 700); g.lineTo(340, 960); g.lineTo(260, 960); g.closePath(); g.fillStyle = "#e8e0c8"; g.fill(); g.strokeStyle = INK; g.lineWidth = 9; g.stroke();
+  g.fillStyle = "#8a8f98"; for (let y = 740; y < 930; y += 34) g.fillRect(250 + (y - 700) * 0.18, y, 100 - (y - 700) * 0.36, 8);
+  g.beginPath(); g.moveTo(240, 790); g.lineTo(360, 790); g.strokeStyle = "#ff5d8f"; g.lineWidth = 14; g.stroke(); g.restore(); };
+export const fxGorenganTiga = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; const INK = "#14101a";
+  g.beginPath(); g.ellipse(300, 820, 250, 70, 0, 0, 7); g.fillStyle = "#f4f1ea"; g.fill(); g.strokeStyle = INK; g.lineWidth = 9; g.stroke();
+  for (const [x, r] of [[190, -0.3], [300, 0], [410, 0.3]]) { g.save(); g.translate(x, 790); g.rotate(r); g.beginPath(); g.moveTo(-42, 0); g.quadraticCurveTo(-30, -62, 0, -66); g.quadraticCurveTo(30, -62, 42, 0); g.closePath();
+    g.fillStyle = "#d8902a"; g.fill(); g.strokeStyle = INK; g.lineWidth = 7; g.stroke(); g.fillStyle = "#f2c14e"; g.fillRect(-36, -6, 72, 8); g.restore(); }
+  g.restore(); };
+export const fxKotakCincin = (p, open = 1) => { const g = p.g; g.save(); g.lineJoin = "round"; const INK = "#14101a";
+  g.beginPath(); g.roundRect(170, 640, 260, 170, 26); g.fillStyle = "#c0302c"; g.fill(); g.strokeStyle = INK; g.lineWidth = 10; g.stroke();
+  if (open) { g.beginPath(); g.roundRect(170, 470, 260, 150, 26); g.fillStyle = "#a01e1c"; g.fill(); g.stroke(); g.beginPath(); g.roundRect(195, 492, 210, 106, 18); g.fillStyle = "#f4f1ea"; g.fill();
+    g.beginPath(); g.ellipse(300, 662, 90, 26, 0, 0, 7); g.fillStyle = "#2b2f3a"; g.fill(); g.beginPath(); g.ellipse(300, 650, 62, 50, 0, 0, 7); g.strokeStyle = "#ff9a3c"; g.lineWidth = 14; g.stroke(); }
+  g.restore(); };

@@ -178,6 +178,9 @@ export const OUTFITS = {
   darmanKaosKuning: { tunic: "#f2c14e", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#6a2a4a", plaid: "#4a1a32", peci: true, moustache: "#3a2a20", glasses: true },
   asepGeek: { tunic: "#3a6fd0", skin: "#d9a07a", hair: "#1a120c", arms: "#3a6fd0", legs: "#2b2f3a", pants: "#2b2f3a", plaid: "#1f3f8a", glasses: true, earbuds: true },
   ibuDasterBata: { tunic: "#b8472e", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#b8472e", floral: "#ffe0a0", bun: true, glasses: true, headband: "#ffd84a" },
+  asepDasiKupu: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#1a120c", arms: "#f4f1ea", legs: "#1a1d22", pants: "#1a1d22", bowtie: "#d8322f", slick: true },
+  ucupRajut: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#3a2418", arms: "#f4f1ea", legs: "#4a3a2a", pants: "#4a3a2a", vest: "#8a5a32", glasses: true },
+  rinaMint: { tunic: "#9ad8c0", skin: "#f2c6a0", hair: "#2a1a14", arms: "#f2c6a0", dress: "#9ad8c0", bun: true, headband: "#ff8ac0", floral: "#ffffff" },
   rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
   ibuKondangan: { tunic: "#6a3fb5", skin: "#f0c49c", hair: "#2b211c", arms: "#6a3fb5", dress: "#6a3fb5", bun: true, glasses: true, kebaya: "#d8c0f0" },
   asepMinggu: { tunic: "#f8f8f4", skin: "#d9a07a", hair: "#2a1a10", arms: "#f8f8f4", legs: "#d9a07a", pants: "#2a4a8a", cap: "#d8a830", tie: "#d8322f" },
@@ -473,6 +476,7 @@ export const romanFront = (p, key, opts = {}) => {
     p.poly([[tcx - 0.5 * T.a, torsoBot - 0.36 * HH], [tcx + 0.5 * T.a, torsoBot - 0.36 * HH], [tcx + 0.62 * T.a, torsoBot - 0.08 * HH], [tcx - 0.62 * T.a, torsoBot - 0.08 * HH]], mul(O.tunic, [0.88, 0.88, 0.88]), 1.4 * u); }
   if (O.floral) for (let i = 0; i < 14; i++) { const x = tcx + ((i * 0.37) % 1 - 0.5) * 1.7 * T.a, y = chin + (0.15 + ((i * 0.61) % 1) * 0.85) * (torsoBot - chin + 0.3 * HH);
     for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283; p.dot(x + Math.cos(a) * 3.2 * u, y + Math.sin(a) * 3.2 * u, 2.2 * u, O.floral); } p.dot(x, y, 1.6 * u, "#ffe14a"); }
+  if (O.bowtie) { for (const sd of [-1, 1]) p.poly([[tcx, chin + 0.08 * HH], [tcx + sd * 16 * u, chin + 0.01 * HH], [tcx + sd * 16 * u, chin + 0.15 * HH]], O.bowtie, 1.4 * u); p.ell(tcx, chin + 0.08 * HH, 4.5 * u, 4.5 * u, O.bowtie, 1.4 * u); }
   if (O.tie) { p.poly([[tcx - 5 * u, chin + 0.05 * HH], [tcx + 5 * u, chin + 0.05 * HH], [tcx + 3 * u, chin + 0.12 * HH], [tcx - 3 * u, chin + 0.12 * HH]], O.tie, 1.4 * u);
     p.poly([[tcx - 3 * u, chin + 0.12 * HH], [tcx + 3 * u, chin + 0.12 * HH], [tcx + 7 * u, chin + 0.62 * HH], [tcx, chin + 0.72 * HH], [tcx - 7 * u, chin + 0.62 * HH]], O.tie, 1.4 * u);
     for (const sd of [-1, 1]) p.stroke([[tcx + sd * 0.1 * T.a, chin + 0.04 * HH], [tcx + sd * 0.42 * T.a, chin + 0.62 * HH]], 2 * u, mul(O.tunic, [0.7, 0.7, 0.75]));

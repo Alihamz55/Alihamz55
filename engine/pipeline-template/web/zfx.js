@@ -1443,3 +1443,22 @@ export const fxLaptopAI = (p, mode = "guru", talk = 0, t = 0) => { const g = p.g
     else if (mode === "sedih" || mode === "asep") { g.beginPath(); g.arc(cx, 490, 34, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
     else { g.beginPath(); g.arc(cx, 440, 40, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke(); } }
   g.beginPath(); g.arc(300, 241, 4, 0, 7); g.fillStyle = "#5dff8a"; g.fill(); g.restore(); };
+
+// ---- Ngedate In This Economy: buket daun singkong, gorengan dibelah tiga, kotak cincin isi karet gelang ----
+export const fxDaunSingkong = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; const INK = "#14101a";
+  g.strokeStyle = "#3a7a2a"; g.lineWidth = 10; for (const a of [-0.5, -0.2, 0.1, 0.4]) { g.beginPath(); g.moveTo(300, 760); g.lineTo(300 + Math.sin(a) * 260, 760 - Math.cos(a) * 330); g.stroke(); }
+  for (const [a, s] of [[-0.5, 1], [-0.2, 1.1], [0.1, 1.05], [0.4, 0.95], [-0.05, 0.8]]) { const x = 300 + Math.sin(a) * 260 * s, y = 760 - Math.cos(a) * 330 * s;
+    for (let k = -3; k <= 3; k++) { g.save(); g.translate(x, y); g.rotate(a + k * 0.42); g.beginPath(); g.ellipse(0, -62, 17, 66, 0, 0, 7); g.fillStyle = k % 2 ? "#3aa84a" : "#2f8a3e"; g.fill(); g.strokeStyle = INK; g.lineWidth = 6; g.stroke(); g.restore(); } }
+  g.beginPath(); g.moveTo(200, 700); g.lineTo(400, 700); g.lineTo(340, 960); g.lineTo(260, 960); g.closePath(); g.fillStyle = "#e8e0c8"; g.fill(); g.strokeStyle = INK; g.lineWidth = 9; g.stroke();
+  g.fillStyle = "#8a8f98"; for (let y = 740; y < 930; y += 34) g.fillRect(250 + (y - 700) * 0.18, y, 100 - (y - 700) * 0.36, 8);
+  g.beginPath(); g.moveTo(240, 790); g.lineTo(360, 790); g.strokeStyle = "#ff5d8f"; g.lineWidth = 14; g.stroke(); g.restore(); };
+export const fxGorenganTiga = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; const INK = "#14101a";
+  g.beginPath(); g.ellipse(300, 820, 250, 70, 0, 0, 7); g.fillStyle = "#f4f1ea"; g.fill(); g.strokeStyle = INK; g.lineWidth = 9; g.stroke();
+  for (const [x, r] of [[190, -0.3], [300, 0], [410, 0.3]]) { g.save(); g.translate(x, 790); g.rotate(r); g.beginPath(); g.moveTo(-42, 0); g.quadraticCurveTo(-30, -62, 0, -66); g.quadraticCurveTo(30, -62, 42, 0); g.closePath();
+    g.fillStyle = "#d8902a"; g.fill(); g.strokeStyle = INK; g.lineWidth = 7; g.stroke(); g.fillStyle = "#f2c14e"; g.fillRect(-36, -6, 72, 8); g.restore(); }
+  g.restore(); };
+export const fxKotakCincin = (p, open = 1) => { const g = p.g; g.save(); g.lineJoin = "round"; const INK = "#14101a";
+  g.beginPath(); g.roundRect(170, 640, 260, 170, 26); g.fillStyle = "#c0302c"; g.fill(); g.strokeStyle = INK; g.lineWidth = 10; g.stroke();
+  if (open) { g.beginPath(); g.roundRect(170, 470, 260, 150, 26); g.fillStyle = "#a01e1c"; g.fill(); g.stroke(); g.beginPath(); g.roundRect(195, 492, 210, 106, 18); g.fillStyle = "#f4f1ea"; g.fill();
+    g.beginPath(); g.ellipse(300, 662, 90, 26, 0, 0, 7); g.fillStyle = "#2b2f3a"; g.fill(); g.beginPath(); g.ellipse(300, 650, 62, 50, 0, 0, 7); g.strokeStyle = "#ff9a3c"; g.lineWidth = 14; g.stroke(); }
+  g.restore(); };
