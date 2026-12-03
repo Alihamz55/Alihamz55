@@ -22,6 +22,7 @@
 
 | Video | Asep | Pak Darman | Ibu | Lainnya |
 |---|---|---|---|---|
+| Malam Jumat Antre Kamar Mandi | `asepKaosTidur` (kaos kuning pudar, celana pendek merah, rambut bangun tidur) **baru** | | `ibuDasterSubuh` (daster cokelat bunga oranye, rol rambut pink) **baru** | tokoh baru **Kunti** `kunti` (gaun putih, rambut hitam panjang, kulit pucat; suara Zephyr + gema) dan **Tuyul** `tuyul` (botak, celana kolor putih, skala 0.52; suara Leda dinaikkan nadanya); Pocong `fxPocong` + `fxGayung`; FX baru `fxPintuKM`, `fxPulau`, `fxKasurJemur`, `fxSapuLidi`, `fxCtak` |
 | Doa Jomblo Malam Minggu | `asepNgapel` (batik navy motif emas, rambut klimis, bunga mawar) **baru** | | | Ucup `ucupJomblo` (kaos hitam, sarung diselempang, payung hijau) **baru** |
 | Ku Duduk di Muka | `asepMinggu` (kemeja putih, celana pendek biru, topi pet kuning, dasi merah) **baru** | `darmanKokoMinggu` (koko krem, peci) + `darmanKokoMasker` **baru** | | Pak Kusir `kusir` / `kusirMasker` (lurik coklat, peci coklat, kumis putih) **baru**; opsi baru `masker` (masker medis setengah wajah); FX `fxKuda`, `fxDelmanBelakang`, `fxDelmanDepan` |
 | Stop The Wedding | `asepKondangan` (batik kondangan oranye motif coklat, peci) **baru** | `darmanPenghulu` (jas hitam, dasi putih, peci, kacamata) **baru** | `ibuKondangan` (kebaya ungu) **baru** | Ucup `ucupPengantin` (beskap putih, selempang emas), Rina `rinaPengantin` (kebaya putih, mahkota) **baru**; FX `fxMejaAkad` |
