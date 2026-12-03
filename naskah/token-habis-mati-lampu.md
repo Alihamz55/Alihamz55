@@ -1,6 +1,6 @@
 # Mati Lampu, Ternyata Token Habis
 
-**Status:** usulan (3 Des 2026), gaya sinematik baru
+**Status:** sudah diproduksi (3 Des 2026), gaya sinematik baru → `video/Mati-Lampu-Token-Habis-YT.mp4`
 
 ## Brief
 - **Tujuan:** SHARE (semua keluarga pernah mengalami bunyi "tit-tit" token yang dicuekin)
