@@ -517,6 +517,49 @@ for (const x of [HX - 4.5, HX + 4.5]) { cyl(0.01, 0.01, 1.2, MW.black, x, 5.1, 0
 for (const [x, z] of [[HX - 6.2, -2.6], [HX + 6.4, -2.4]]) { cyl(0.6, 0.6, 0.07, MH.cloth, x, 0.9, z, world, 20); cyl(0.06, 0.06, 0.9, MH.goldDark, x, 0.45, z, world, 8); }
 
 // ---------- cards ----------
+// ===== TERAS MASJID (x=760), siang: halaman paving, teras keramik, tiang, pintu lengkung, atap tajug hijau, beduk (tanpa tulisan) =====
+const MJX = 760;
+const MQ = { pave: texM(P.stone(161, 40, 30, 55, 80, 80), 1, 1, '#d8d0c0'), tile: texM(P.checker(162, '#f6f3ec', '#e4ded2'), 1, 1), wall: texM(P.plaster(163, 40), 1, 1, '#f4ecd8'),
+  green: toon({ color: '#2f7a4a' }), greenD: toon({ color: '#1f5a36' }), pillar: toon({ color: '#f8f4ea' }), gold: toon({ color: '#e2b04a' }), door: toon({ color: '#3a6a4a' }),
+  roof: toon({ color: '#2a6a44' }), roofD: toon({ color: '#1c4a30' }), wood: toon({ color: '#8a5a32' }), woodD: toon({ color: '#5e3c26' }), skin: toon({ color: '#f0e2c0' }),
+  dark: toon({ color: '#2a3a30' }), leaf: toon({ color: '#4f9a3c' }), pot: toon({ color: '#c8643c' }), wallOut: toon({ color: '#e8e0cc' }) };
+add(tbox(40, 1.0, 30, 1.0), MQ.pave, MJX, 0, 3, world, { cast: false });                       // halaman paving, atas y=0.5
+add(tbox(16, 0.35, 5.0, 1.0), MQ.tile, MJX, 0.675, -2.5, world, { cast: false });               // teras keramik, atas y=0.85
+add(tbox(16, 0.17, 0.45, 1.0), MQ.tile, MJX, 0.585, 0.22, world, { cast: false });              // anak tangga
+add(tbox(16.2, 0.06, 0.08, 1), MQ.green, MJX, 0.84, 0.0, world);                                // list hijau tepi teras
+add(tbox(16, 5.2, 0.3, 1.5), MQ.wall, MJX, 3.1, -5.0, world);                                  // dinding depan masjid
+for (const dx of [-4.2, 0, 4.2]) { // pintu kayu hijau + lengkung + kusen emas
+  add(tbox(1.5, 2.6, 0.1, 1), MQ.door, MJX + dx, 2.15, -4.82, world); add(tbox(0.04, 2.5, 0.12, 1), MQ.greenD, MJX + dx, 2.15, -4.78, world);
+  const ar = add(new THREE.CylinderGeometry(0.75, 0.75, 0.1, 24, 1, false, 0, Math.PI), MQ.door, MJX + dx, 3.45, -4.82, world); ar.rotation.set(Math.PI / 2, 0, Math.PI / 2); ar.rotation.order = 'ZXY';
+  const tr = add(new THREE.TorusGeometry(0.8, 0.07, 8, 24, Math.PI), MQ.gold, MJX + dx, 3.45, -4.78, world);
+  for (const sd of [-1, 1]) add(tbox(0.12, 2.65, 0.12, 1), MQ.gold, MJX + dx + sd * 0.8, 2.12, -4.78, world);
+  for (const sd of [-1, 1]) add(new THREE.SphereGeometry(0.05, 8, 6), MQ.gold, MJX + dx + sd * 0.25, 2.1, -4.74, world); }
+for (const dx of [-6.3, -2.1, 2.1, 6.3]) { // jendela lengkung dengan kisi geometris
+  add(tbox(0.9, 1.4, 0.06, 1), MQ.dark, MJX + dx, 2.4, -4.83, world);
+  const aw = add(new THREE.CylinderGeometry(0.45, 0.45, 0.06, 20, 1, false, 0, Math.PI), MQ.dark, MJX + dx, 3.1, -4.83, world); aw.rotation.set(Math.PI / 2, 0, Math.PI / 2); aw.rotation.order = 'ZXY';
+  for (const k of [-0.22, 0, 0.22]) add(tbox(0.04, 1.4, 0.05, 1), MQ.pillar, MJX + dx + k, 2.4, -4.79, world);
+  for (const y of [2.0, 2.4, 2.8]) add(tbox(0.9, 0.04, 0.05, 1), MQ.pillar, MJX + dx, y, -4.79, world); }
+for (const dx of [-7.2, -3.6, 0.0, 3.6, 7.2]) { if (dx === 0) continue; // tiang teras putih + kaki & kepala emas
+  cyl(0.2, 0.2, 3.6, MQ.pillar, MJX + dx, 2.65, -0.35, world, 16); cyl(0.3, 0.3, 0.16, MQ.gold, MJX + dx, 0.93, -0.35, world, 16); cyl(0.3, 0.26, 0.2, MQ.gold, MJX + dx, 4.4, -0.35, world, 16); }
+add(tbox(16.6, 0.3, 5.6, 1), MQ.wall, MJX, 4.62, -2.5, world, { cast: true });                 // plafon/atap datar teras
+add(tbox(16.6, 0.45, 0.16, 1), MQ.green, MJX, 4.55, 0.3, world);                                // lisplang hijau
+for (let i = 0; i < 20; i++) add(tbox(0.42, 0.18, 0.1, 1), MQ.gold, MJX - 7.9 + i * 0.83, 4.25, 0.33, world); // ornamen gigi emas
+{ const t1 = add(new THREE.ConeGeometry(7.0, 2.4, 4), MQ.roof, MJX, 6.0, -6.5, world); t1.rotation.y = Math.PI / 4; // atap tajug bertingkat
+  add(tbox(6.0, 0.9, 6.0, 1), MQ.wallOut, MJX, 7.4, -6.5, world);
+  const t2 = add(new THREE.ConeGeometry(4.6, 2.0, 4), MQ.roofD, MJX, 8.8, -6.5, world); t2.rotation.y = Math.PI / 4;
+  cyl(0.05, 0.05, 0.9, MQ.gold, MJX, 10.1, -6.5, world, 8); add(new THREE.SphereGeometry(0.22, 12, 10), MQ.gold, MJX, 9.9, -6.5, world); }
+{ // beduk di teras kanan
+  const BX = MJX + 5.4, BZ = -2.6, BY = 1.75;
+  const bd = cyl(0.6, 0.6, 1.25, MQ.wood, BX, BY, BZ, world, 24); bd.rotation.z = Math.PI / 2;
+  for (const sd of [-1, 1]) { const fc = cyl(0.58, 0.58, 0.03, MQ.skin, BX + sd * 0.63, BY, BZ, world, 24); fc.rotation.z = Math.PI / 2; }
+  for (const k of [-0.35, 0, 0.35]) { const rg = add(new THREE.TorusGeometry(0.61, 0.03, 6, 24), MQ.woodD, BX + k, BY, BZ, world); rg.rotation.y = Math.PI / 2; }
+  for (const sd of [-1, 1]) { add(tbox(0.14, 1.4, 0.14, 1), MQ.woodD, BX + sd * 0.75, 1.55, BZ - 0.35, world); add(tbox(0.14, 1.4, 0.14, 1), MQ.woodD, BX + sd * 0.75, 1.55, BZ + 0.35, world); }
+  add(tbox(1.7, 0.12, 0.9, 1), MQ.woodD, BX, 1.12, BZ, world);
+  const pm = cyl(0.03, 0.03, 0.8, MQ.woodD, BX - 0.95, 1.4, BZ + 0.5, world, 8); pm.rotation.z = 0.5; add(new THREE.SphereGeometry(0.08, 8, 6), MQ.skin, BX - 1.13, 1.05, BZ + 0.5, world); }
+for (const dx of [-7.5, 7.6]) { cyl(0.26, 0.2, 0.45, MQ.pot, MJX + dx, 0.72, 1.0, world, 12); const b_ = add(new THREE.SphereGeometry(0.42, 12, 10), MQ.leaf, MJX + dx, 1.25, 1.0, world); b_.scale.y = 1.2; }
+for (const [x, z, r] of [[-12, -3, 2.2], [12.5, -3.5, 2.4], [-14, 2, 1.6]]) { cyl(0.18, 0.24, 3.2, MRm.trunk, MJX + x, 2.1, z, world, 10); add(new THREE.SphereGeometry(r, 14, 10), MRm.leaf, MJX + x, 4.3, z, world); }
+add(tbox(40, 1.4, 0.3, 1), MQ.wallOut, MJX, 1.2, 9.5, world);                                   // pagar tembok depan (di belakang kamera)
+
 const CW = 1200, CH = 2000, CM = 2.25; // canvas px, card height in metres (design 600x1000 -> 2.25 m)
 const cardGeo = new THREE.PlaneGeometry(CM * 0.6, CM); cardGeo.translate(0, CM / 2 - CM * 0.025, 0);
 const blobTex = P.tex(P.radial('20,14,30', 0.6));

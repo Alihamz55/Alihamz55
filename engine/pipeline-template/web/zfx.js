@@ -1552,3 +1552,45 @@ export const fxGayung = (p) => { const g = p.g; g.save(); _o(g); g.fillStyle = "
 export const fxCtak = (p, t = 0) => { const g = p.g; g.save(); const k = Math.min(1, t / 4), s = 0.6 + 0.5 * k; g.translate(300, 500); g.scale(s, s); g.rotate(-0.1);
   g.fillStyle = "#ffe14a"; g.strokeStyle = "#14101a"; g.lineWidth = 10; g.beginPath(); for (let i = 0; i < 20; i++) { const a = i * Math.PI / 10, r = i % 2 ? 150 : 250; g.lineTo(Math.cos(a) * r, Math.sin(a) * r * 0.8); } g.closePath(); g.fill(); g.stroke();
   g.font = '700 120px "Fredoka", sans-serif'; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 16; g.strokeText("CTAK!", 0, 6); g.fillStyle = "#ff3b3b"; g.fillText("CTAK!", 0, 6); g.restore(); };
+
+// ===== Sendal Jumatan (3 Des 2026) =====
+// sepasang sendal dilihat agak dari atas, alas di y≈975. kind: 'butut' (merah+biru, tali rafia, bolong), 'baru' (slop kulit cokelat mengkilap), 'jepit' (warna c)
+// putus 0..1: tali kanan lepas & melambai
+export const fxSendal = (p, kind = 'butut', putus = 0, c = '#2a6ad0') => { const g = p.g; g.save(); g.lineJoin = "round"; g.lineCap = "round"; const INKC = "#14101a";
+  const one = (x, col, sd, broken) => {
+    g.save(); g.translate(x, 900); g.rotate(sd * 0.08);
+    g.beginPath(); g.ellipse(0, 0, 58, 125, 0, 0, 7); g.fillStyle = col; g.fill(); g.strokeStyle = INKC; g.lineWidth = 9; g.stroke();
+    g.beginPath(); g.ellipse(0, 6, 44, 108, 0, 0, 7); g.strokeStyle = "rgba(0,0,0,0.18)"; g.lineWidth = 6; g.stroke();
+    if (kind === 'butut') {
+      g.fillStyle = "#3a2a20"; g.beginPath(); g.ellipse(sd * 6, 40, 15, 20, 0.3, 0, 7); g.fill(); g.strokeStyle = INKC; g.lineWidth = 4; g.stroke(); // bolong
+      g.fillStyle = "rgba(90,70,40,0.35)"; for (const [dx, dy, r] of [[-20, -60, 14], [18, 80, 18], [-10, 100, 10]]) { g.beginPath(); g.ellipse(dx, dy, r, r * 0.7, 0, 0, 7); g.fill(); } // noda
+      g.strokeStyle = "#ff8a1a"; g.lineWidth = 13;
+      if (!broken) { g.beginPath(); g.moveTo(-46, 20); g.quadraticCurveTo(0, -80, 46, 20); g.stroke(); g.beginPath(); g.moveTo(0, -70); g.lineTo(0, -100); g.stroke(); }
+      else { const w = Math.sin(putus * 12) * 25; g.beginPath(); g.moveTo(-46, 20); g.quadraticCurveTo(-30 + w, -60, -5 + w, -95); g.stroke(); g.fillStyle = "#ff8a1a"; g.beginPath(); g.arc(46, 20, 7, 0, 7); g.fill(); }
+      g.strokeStyle = "#fff6d8"; g.lineWidth = 3; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(-30 + k * 18, -30 + (k % 2) * 8); g.lineTo(-24 + k * 18, -40 + (k % 2) * 8); g.stroke(); } // ikatan rafia
+    } else if (kind === 'baru') {
+      g.fillStyle = "#6a3a1e"; g.beginPath(); g.moveTo(-56, -40); g.quadraticCurveTo(0, -95, 56, -40); g.lineTo(52, 10); g.quadraticCurveTo(0, -20, -52, 10); g.closePath(); g.fill(); g.strokeStyle = INKC; g.lineWidth = 7; g.stroke();
+      g.strokeStyle = "#e2b04a"; g.lineWidth = 4; g.beginPath(); g.moveTo(-40, -28); g.quadraticCurveTo(0, -68, 40, -28); g.stroke();
+      g.strokeStyle = "rgba(255,255,255,0.7)"; g.lineWidth = 6; g.beginPath(); g.moveTo(-30, 50); g.lineTo(-22, 95); g.stroke();
+    } else { g.strokeStyle = "#f4f1ea"; g.lineWidth = 12; g.beginPath(); g.moveTo(-46, 20); g.quadraticCurveTo(0, -80, 46, 20); g.stroke(); }
+    g.restore(); };
+  if (kind === 'butut') { one(220, "#d8322f", -1, false); one(380, "#2a6ad0", 1, putus > 0); }
+  else if (kind === 'baru') { one(220, "#c8884a", -1, false); one(380, "#c8884a", 1, false); }
+  else { one(220, c, -1, false); one(380, c, 1, false); }
+  if (kind === 'baru') { g.fillStyle = "#fff8c0"; for (const [x, y] of [[150, 760], [450, 790]]) { g.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, r = k % 2 ? 9 : 26; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.closePath(); g.fill(); } }
+  g.restore(); };
+// rak sendal kayu 3 susun; kosong: slot paling atas kosong (debu + garis bekas); chain: rantai + gembok ke kanan (callback)
+export const fxRakSendal = (p, kosong = 1, chain = 0) => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a";
+  const L = 70, R = 530, T = 450, B = 975, wood = "#9a6a42", woodD = "#5e3c26";
+  for (const x of [L, R - 34]) { g.fillStyle = woodD; g.fillRect(x, T, 34, B - T); g.strokeStyle = INKC; g.lineWidth = 7; g.strokeRect(x, T, 34, B - T); }
+  const ys = [T + 40, T + 210, T + 380];
+  const cols = [["#2a6ad0", "#2f8a4a", null, "#f2b632"], ["#d8322f", "#3a3a40", "#ff8ac0", "#8a5a32"], ["#f4f1ea", "#2a6ad0", "#c8382c", "#3a7a5a"]];
+  ys.forEach((y, r) => {
+    for (let k = 0; k < 4; k++) { const c = cols[r][k], x = L + 70 + k * 110; if (r === 0 && k === 2) { if (kosong) { g.strokeStyle = "rgba(60,40,20,0.45)"; g.lineWidth = 4; g.setLineDash([10, 8]); g.beginPath(); g.ellipse(x - 14, y + 88, 22, 58, 0, 0, 7); g.stroke(); g.beginPath(); g.ellipse(x + 30, y + 88, 22, 58, 0, 0, 7); g.stroke(); g.setLineDash([]); continue; } }
+      for (const dx of [-14, 30]) { g.beginPath(); g.ellipse(x + dx, y + 88, 22, 60, 0, 0, 7); g.fillStyle = c; g.fill(); g.strokeStyle = INKC; g.lineWidth = 5; g.stroke();
+        g.strokeStyle = "#f4f1ea"; g.lineWidth = 6; g.beginPath(); g.moveTo(x + dx - 16, y + 96); g.quadraticCurveTo(x + dx, y + 52, x + dx + 16, y + 96); g.stroke(); } }
+    g.fillStyle = wood; g.fillRect(L, y + 140, R - L, 26); g.strokeStyle = INKC; g.lineWidth = 7; g.strokeRect(L, y + 140, R - L, 26); });
+  g.fillStyle = wood; g.fillRect(L - 10, T - 20, R - L + 20, 30); g.strokeStyle = INKC; g.lineWidth = 7; g.strokeRect(L - 10, T - 20, R - L + 20, 30);
+  if (chain) { g.strokeStyle = "#9aa4ae"; g.lineWidth = 6; for (let k = 0; k < 9; k++) { const x = R - 10 + k * 13; g.beginPath(); g.ellipse(x, 900 + (k % 2) * 4, 9, 6, 0, 0, 7); g.stroke(); }
+    g.fillStyle = "#e2b04a"; g.fillRect(R - 30, 870, 40, 34); g.strokeStyle = INKC; g.lineWidth = 5; g.strokeRect(R - 30, 870, 40, 34); g.beginPath(); g.arc(R - 10, 870, 12, Math.PI, 0); g.stroke(); }
+  g.restore(); };

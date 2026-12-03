@@ -196,6 +196,9 @@ export const OUTFITS = {
   ibuHandukKepala: { tunic: "#7a3a9a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#7a3a9a", batik: "#e8c25a", glasses: true, turban: "#f6e6ee" },
   asepKaosTidur: { tunic: "#e8c84a", skin: "#d9a07a", hair: "#2a1a10", arms: "#d9a07a", legs: "#d9a07a", pants: "#c83a3a", bedhead: true },
   ibuDasterSubuh: { tunic: "#8a5a3a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#8a5a3a", floral: "#ff9a3a", bun: true, glasses: true, rollers: "#ff8ac0" },
+  asepKokoIslami: { tunic: "#2f6fc0", skin: "#d9a07a", hair: "#2a1a10", arms: "#2f6fc0", legs: "#d9a07a", sarung: "#3a4a5a", plaid: "#22303e", peci: true, peciStyle: "tinggi", peciTall: 1.4, hairStyle: "belahTengah", koko: "#1f4f90", islamic: "#cfe2ff" },
+  darmanKokoKrem: { tunic: "#efe3c8", skin: "#dca27a", hair: "#4e4844", arms: "#efe3c8", legs: "#dca27a", sarung: "#6a4a2e", plaid: "#3a2818", peci: true, peciSize: 1.2, koko: "#b08a5a", moustache: "#3a2a20", sash: "#2f6a4a" },
+  ibuDasterHijau: { tunic: "#4a9a6a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#4a9a6a", bun: true, glasses: true, floral: "#ffe08a" },
   kunti: { tunic: "#f4f2ee", skin: "#e6e2ea", hair: "#0e0a10", arms: "#f4f2ee", dress: "#f4f2ee", longHair: true },
   tuyul: { tunic: "#c9946a", skin: "#c9946a", hair: "#c9946a", arms: "#c9946a", legs: "#c9946a", pants: "#f4f2ee" },
   rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
@@ -431,6 +434,13 @@ export const romanFront = (p, key, opts = {}) => {
       p.stroke(ellPts(tcx - 0.32 * T.a, chin + 0.38 * HH, 0.22 * T.a, 0.08 * HH, 20, 160, 0, 10), 1.6 * u, mul(skin, [0.7, 0.6, 0.6]));
       p.stroke(ellPts(tcx + 0.32 * T.a, chin + 0.38 * HH, 0.22 * T.a, 0.08 * HH, 20, 160, 0, 10), 1.6 * u, mul(skin, [0.7, 0.6, 0.6]));
       p.dot(tcx, torsoBot - 0.42 * HH, 2 * u, mul(skin, [0.6, 0.5, 0.5]));
+    } else if (O.islamic) { // motif islami: bintang segi delapan (2 kotak bertumpuk) + bordir di samping kancing, tanpa garis leher V
+      const mc = O.islamic, star = (x, y, r) => { for (const rot of [0, Math.PI / 4]) { const q = []; for (let k = 0; k < 4; k++) { const a = rot + Math.PI / 4 + k * Math.PI / 2; q.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); } p.stroke([...q, q[0]], 1.3 * u, mc); } p.dot(x, y, 1.6 * u, mc); };
+      p.g.save(); p.g.strokeStyle = mc; p.g.globalAlpha = 0.38;
+      for (let i = -3; i <= 3; i++) for (let j = 0; j < 5; j++) { const x = tcx + i * 0.5 * T.a + (j % 2) * 0.25 * T.a, y = chin + (0.16 + j * 0.27) * HH; if (Math.abs(x - tcx) < 0.3 * T.a) continue; star(x, y, 8 * u); }
+      p.g.restore();
+      for (const sd of [-1, 1]) { const x = tcx + sd * 0.17 * T.a; p.band([[x, chin + 0.06 * HH], [x, chin + 0.62 * HH]], mix(O.tunic, "#ffffff", 0.15), 0.09 * T.a, 0);
+        for (let j = 0; j < 6; j++) { const y = chin + (0.12 + j * 0.09) * HH; p.poly([[x, y - 3.5 * u], [x + 3.5 * u, y], [x, y + 3.5 * u], [x - 3.5 * u, y]], mc, 0); } }
     } else if (O.batik || O.gold) {
       if (O.batik) for (let i = -4; i <= 4; i++) for (let j = 0; j < 6; j++) { const x = tcx + i * 0.32 * T.a + (j % 2) * 0.16 * T.a, y = chin + (0.05 + j * 0.2) * HH;
         p.ell(x, y, 7 * u, 5 * u, O.batik, 1.4 * u); p.dot(x, y, 1.8 * u, INK); }

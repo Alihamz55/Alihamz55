@@ -76,6 +76,7 @@
 | Cabai Rp80 Ribu | | | `ibuPasar` | `ujang` |
 | Naik Gunung v3 | `gunungA` | | | Ucup `gunungU` |
 | Adik Nggak Mau Tidur | `sarung` | `darman` | `tante` | `bayi` |
+| Sendal Jumatan (3 Des) | `asepKokoIslami` (koko biru motif islami, peci beludru super tinggi 1.4, rambut belah tengah) | `darmanKokoKrem` (koko krem + selempang hijau, peci 1.2) | `ibuDasterHijau` (daster hijau bunga kuning) | |
 
 > `sarung` dan `darman` sudah terlalu sering dipakai. Hindari kedua kostum ini sampai 5 video ke depan.
 
