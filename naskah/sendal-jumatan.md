@@ -27,5 +27,5 @@
 
 - **Durasi:** cerita ±51,7 dtk + akhiran KokoIslami.
 - **Suara:** Asep Achird, Pak Darman Charon, Ibu Gacrux (atempo 1,12).
-- **Kostum:** Asep `asepKokoIslami` (koko biru motif islami, peci beludru super tinggi, rambut belah tengah, tanpa kalung); Pak Darman `darmanKokoKrem`; Ibu `ibuDasterHijau`.
+- **Kostum:** Asep `asepKokoIslami` (koko biru motif islami, peci beludru super tinggi, rambut belah tengah, tanpa kalung); Pak Darman `darmanKokoKrem`; Ibu `ibuDasterHijauJumat`.
 - **Latar:** teras masjid (set baru x=760) → jalan depan rumah tetangga → depan rumah No.17, siang.

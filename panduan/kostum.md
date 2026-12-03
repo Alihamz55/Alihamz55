@@ -22,6 +22,8 @@
 
 | Video | Asep | Pak Darman | Ibu | Lainnya |
 |---|---|---|---|---|
+| Bapak Tidur Tapi Lagi Nonton (3 Des) | `asepPiyamaHijau` (piyama hijau garis, poni samping) **baru** | `darmanSingletMerah` (singlet, sarung merah bata, handuk kecil kuning) **baru** | `ibuDasterMasker` (daster biru bunga pink + masker wajah hijau) **baru** | FX baru `fxTVMalam` (berita/kartun/off), `fxSofaDepan` (tokoh duduk di sofa), `fxHPTidur` |
+| Sendal Jumatan (3 Des) | `asepKokoIslami` (koko biru motif islami, peci beludru super tinggi 1.4, rambut belah tengah) | `darmanKokoKrem` (koko krem + selempang hijau, peci 1.2) | `ibuDasterHijauJumat` (daster hijau bunga kuning) | |
 | Malam Jumat Antre Kamar Mandi | `asepKaosTidur` (kaos kuning pudar, celana pendek merah, rambut bangun tidur) **baru** | | `ibuDasterSubuh` (daster cokelat bunga oranye, rol rambut pink) **baru** | tokoh baru **Kunti** `kunti` (gaun putih, rambut hitam panjang, kulit pucat; suara Zephyr + gema) dan **Tuyul** `tuyul` (botak, celana kolor putih, skala 0.52; suara Leda dinaikkan nadanya); Pocong `fxPocong` + `fxGayung`; FX baru `fxPintuKM`, `fxPulau`, `fxKasurJemur`, `fxSapuLidi`, `fxCtak` |
 | Doa Jomblo Malam Minggu | `asepNgapel` (batik navy motif emas, rambut klimis, bunga mawar) **baru** | | | Ucup `ucupJomblo` (kaos hitam, sarung diselempang, payung hijau) **baru** |
 | Ku Duduk di Muka | `asepMinggu` (kemeja putih, celana pendek biru, topi pet kuning, dasi merah) **baru** | `darmanKokoMinggu` (koko krem, peci) + `darmanKokoMasker` **baru** | | Pak Kusir `kusir` / `kusirMasker` (lurik coklat, peci coklat, kumis putih) **baru**; opsi baru `masker` (masker medis setengah wajah); FX `fxKuda`, `fxDelmanBelakang`, `fxDelmanDepan` |
@@ -76,7 +78,6 @@
 | Cabai Rp80 Ribu | | | `ibuPasar` | `ujang` |
 | Naik Gunung v3 | `gunungA` | | | Ucup `gunungU` |
 | Adik Nggak Mau Tidur | `sarung` | `darman` | `tante` | `bayi` |
-| Sendal Jumatan (3 Des) | `asepKokoIslami` (koko biru motif islami, peci beludru super tinggi 1.4, rambut belah tengah) | `darmanKokoKrem` (koko krem + selempang hijau, peci 1.2) | `ibuDasterHijau` (daster hijau bunga kuning) | |
 
 > `sarung` dan `darman` sudah terlalu sering dipakai. Hindari kedua kostum ini sampai 5 video ke depan.
 

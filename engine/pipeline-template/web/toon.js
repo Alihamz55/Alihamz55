@@ -2682,7 +2682,10 @@ export const OUTFITS = {
   ibuDasterSubuh: { tunic: "#8a5a3a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#8a5a3a", floral: "#ff9a3a", bun: true, glasses: true, rollers: "#ff8ac0" },
   asepKokoIslami: { tunic: "#2f6fc0", skin: "#d9a07a", hair: "#2a1a10", arms: "#2f6fc0", legs: "#d9a07a", sarung: "#3a4a5a", plaid: "#22303e", peci: true, peciStyle: "tinggi", peciTall: 1.4, hairStyle: "belahTengah", koko: "#1f4f90", islamic: "#cfe2ff" },
   darmanKokoKrem: { tunic: "#efe3c8", skin: "#dca27a", hair: "#4e4844", arms: "#efe3c8", legs: "#dca27a", sarung: "#6a4a2e", plaid: "#3a2818", peci: true, peciSize: 1.2, koko: "#b08a5a", moustache: "#3a2a20", sash: "#2f6a4a" },
-  ibuDasterHijau: { tunic: "#4a9a6a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#4a9a6a", bun: true, glasses: true, floral: "#ffe08a" },
+  ibuDasterHijauJumat: { tunic: "#4a9a6a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#4a9a6a", bun: true, glasses: true, floral: "#ffe08a" },
+  asepPiyamaHijau: { tunic: "#4f9a5a", skin: "#d9a07a", hair: "#2a1a10", arms: "#4f9a5a", legs: "#3f8a4a", pants: "#3f8a4a", stripes: "#dff2c8", hairStyle: "poniSamping" },
+  darmanSingletMerah: { tunic: "#f6f3ec", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#9a3a2a", plaid: "#5a1e16", moustache: "#3a2a20", neckTowel: "#ffd84a" },
+  ibuDasterMasker: { tunic: "#3a5aa0", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#3a5aa0", floral: "#ffc0d8", bun: true, faceMask: "#b8dc9a" },
   kunti: { tunic: "#f4f2ee", skin: "#e6e2ea", hair: "#0e0a10", arms: "#f4f2ee", dress: "#f4f2ee", longHair: true },
   tuyul: { tunic: "#c9946a", skin: "#c9946a", hair: "#c9946a", arms: "#c9946a", legs: "#c9946a", pants: "#f4f2ee" },
   rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
@@ -4923,4 +4926,44 @@ export const fxRakSendal = (p, kosong = 1, chain = 0) => { const g = p.g; g.save
   g.fillStyle = wood; g.fillRect(L - 10, T - 20, R - L + 20, 30); g.strokeStyle = INKC; g.lineWidth = 7; g.strokeRect(L - 10, T - 20, R - L + 20, 30);
   if (chain) { g.strokeStyle = "#9aa4ae"; g.lineWidth = 6; for (let k = 0; k < 9; k++) { const x = R - 10 + k * 13; g.beginPath(); g.ellipse(x, 900 + (k % 2) * 4, 9, 6, 0, 0, 7); g.stroke(); }
     g.fillStyle = "#e2b04a"; g.fillRect(R - 30, 870, 40, 34); g.strokeStyle = INKC; g.lineWidth = 5; g.strokeRect(R - 30, 870, 40, 34); g.beginPath(); g.arc(R - 10, 870, 12, Math.PI, 0); g.stroke(); }
+  g.restore(); };
+
+// TV tabung di atas bufet, layar: "berita" (berita malam fiktif + running text), "kartun" (bintang lompat), "off" (Bapak Lagi Nonton)
+export const fxTVMalam = (p, mode = "berita", t = 0) => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a";
+  g.beginPath(); g.roundRect(60, 720, 480, 255, 16); g.fillStyle = "#7a4e2c"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 9; g.stroke();
+  for (const x of [180, 420]) { g.beginPath(); g.arc(x, 850, 10, 0, 7); g.fillStyle = "#e2b04a"; g.fill(); } g.strokeStyle = INKC; g.lineWidth = 5; g.beginPath(); g.moveTo(300, 730); g.lineTo(300, 965); g.stroke();
+  g.fillStyle = "#22262e"; g.fillRect(270, 690, 60, 32);
+  g.beginPath(); g.roundRect(20, 330, 560, 370, 18); g.fillStyle = "#2a2d34"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 10; g.stroke();
+  const X = 44, Y = 352, W = 512, H = 326; g.save(); g.beginPath(); g.roundRect(X, Y, W, H, 14); g.clip();
+  if (mode === "off") { g.fillStyle = "#0a0c10"; g.fillRect(X, Y, W, H); }
+  else if (mode === "kartun") { g.fillStyle = "#6ac8ff"; g.fillRect(X, Y, W, H); g.fillStyle = "#5ad06a"; g.fillRect(X, Y + H - 80, W, 80);
+    const cols = ["#ff5a5a", "#ffb03a", "#ffe14a", "#5ad06a", "#5a8aff"]; cols.forEach((c, i) => { g.strokeStyle = c; g.lineWidth = 14; g.beginPath(); g.arc(300, Y + H - 40, 230 - i * 14, Math.PI, 0); g.stroke(); });
+    const by = Y + H - 140 - Math.abs(Math.sin(t * 0.25)) * 110; g.save(); g.translate(300, by); g.rotate(0.15 * Math.sin(t * 0.25));
+    g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 30 : 70, a = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(r * Math.cos(a), r * Math.sin(a)); } g.closePath(); g.fillStyle = "#ffd84a"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 6; g.stroke();
+    g.fillStyle = INKC; for (const dx of [-14, 14]) { g.beginPath(); g.arc(dx, -6, 6, 0, 7); g.fill(); } g.beginPath(); g.arc(0, 8, 12, 0, Math.PI); g.fill(); g.restore(); }
+  else { const gr = g.createLinearGradient(0, Y, 0, Y + H); gr.addColorStop(0, "#1a4a8a"); gr.addColorStop(1, "#0e2448"); g.fillStyle = gr; g.fillRect(X, Y, W, H);
+    g.fillStyle = "rgba(255,255,255,0.08)"; for (let i = 0; i < 6; i++) g.fillRect(X + i * 90, Y, 40, H);
+    g.fillStyle = "#3a6ac8"; g.fillRect(X + 300, Y + 60, 180, 120); g.fillStyle = "#ffd84a"; g.font = `700 40px ${GF}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("🌶️↑", X + 390, Y + 120);
+    g.fillStyle = "#14101a"; g.beginPath(); g.arc(190, Y + 150, 44, 0, 7); g.fill(); g.beginPath(); g.ellipse(190, Y + 290, 96, 110, 0, 0, 7); g.fill();
+    g.fillStyle = "#d8dde6"; g.beginPath(); g.moveTo(178, Y + 200); g.lineTo(202, Y + 200); g.lineTo(190, Y + 260); g.fill();
+    g.fillStyle = "#c82a2a"; g.fillRect(X, Y + H - 62, W, 62); g.fillStyle = "#ffffff"; g.font = `700 30px ${GF}`; g.textAlign = "left";
+    const tk = "HARGA CABAI NAIK  •  KUCING NYANGKUT DI POHON  •  BESOK HUJAN SORE  •  "; const off = (t * 6) % 1100; g.fillText(tk + tk, X + 10 - off, Y + H - 30);
+    g.fillStyle = "#ffd84a"; g.fillRect(X, Y + H - 98, 190, 36); g.fillStyle = "#14101a"; g.font = `700 22px ${GF}`; g.fillText("BERITA MALAM", X + 12, Y + H - 79); }
+  g.restore();
+  g.fillStyle = "rgba(255,255,255,0.08)"; g.beginPath(); g.moveTo(X, Y); g.lineTo(X + 160, Y); g.lineTo(X + 60, Y + H); g.lineTo(X, Y + H); g.fill();
+  g.restore(); };
+
+// HP tergeletak menyala (di perut Asep), layar video berjalan + progres
+export const fxHPTidur = (p, t = 0) => { const g = p.g; g.save(); g.translate(300, 500); g.rotate(-0.25); g.lineJoin = "round";
+  g.beginPath(); g.roundRect(-110, -210, 220, 420, 34); g.fillStyle = "#1a1d22"; g.fill(); g.strokeStyle = "#14101a"; g.lineWidth = 12; g.stroke();
+  g.beginPath(); g.roundRect(-92, -186, 184, 372, 22); const gr = g.createLinearGradient(0, -186, 0, 186); gr.addColorStop(0, "#7a5aff"); gr.addColorStop(1, "#ff6aa8"); g.fillStyle = gr; g.fill();
+  g.fillStyle = "rgba(255,255,255,0.9)"; g.beginPath(); g.moveTo(-26, -40); g.lineTo(36, 0); g.lineTo(-26, 40); g.closePath(); g.fill();
+  g.fillStyle = "rgba(255,255,255,0.35)"; g.fillRect(-80, 150, 160, 8); g.fillStyle = "#ffffff"; g.fillRect(-80, 150, 160 * ((t % 300) / 300), 8);
+  g.restore(); };
+
+// bagian depan sofa (dudukan + sandaran tangan), dipasang di DEPAN tokoh supaya tokoh terlihat duduk di fxSofa
+export const fxSofaDepan = (p, col = "#b0503a") => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a"; const dk = "#7a3424";
+  const rr = (x, y, w, h, r, c) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = c; g.fill(); g.strokeStyle = INKC; g.lineWidth = 9; g.stroke(); };
+  rr(60, 790, 480, 130, 24, col); rr(10, 700, 90, 230, 36, dk); rr(500, 700, 90, 230, 36, dk);
+  for (const x of [70, 530]) { g.fillStyle = "#3a2418"; g.fillRect(x - 12, 925, 24, 50); }
   g.restore(); };

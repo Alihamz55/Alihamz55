@@ -1,7 +1,7 @@
 // "Sendal Jumatan" (gaya sinematik baru) -- sendal baru Asep hilang di masjid, dapat sendal butut; di rumah ketahuan: sendal Asep dipakai Bapak sendiri.
 // Callback: Jumat berikutnya sendal digembok ke rak... raknya ikut terseret pulang.
 // Latar: teras masjid (760, set baru) siang, jalan depan rumah tetangga (HR-11) siang, depan rumah No.17 (240) siang.
-// Kostum baru: asepKokoIslami (koko biru motif islami, peci super tinggi, rambut belah tengah), darmanKokoKrem, ibuDasterHijau. FX baru: fxRakSendal, fxSendal.
+// Kostum baru: asepKokoIslami (koko biru motif islami, peci super tinggi, rambut belah tengah), darmanKokoKrem, ibuDasterHijauJumat. FX baru: fxRakSendal, fxSendal.
 import { M, camFromKeys, idle, blinkAt, q, clamp, lerp, ramp } from './motion.js';
 import { VIS } from './visemes.js';
 export const TOTAL = 1570;
@@ -64,7 +64,7 @@ export const worldAt = (f) => ({ curtain: 1, night: false, noBig: true, laugh: 0
 const R = (T, who, o, pos, extra = {}) => ({ key: who + JSON.stringify(o) + (extra.s || ''), draw: (p) => T.romanFront(p, who, o), x: pos[0], y: pos[1], z: pos[2], ...extra });
 const nod = (f, seed, a = 4) => a * Math.sin(f * 0.07 + seed) + 0.5 * a * Math.sin(f * 0.023 + seed * 2);
 const walkO = (f, a, C, facing, expr) => { const w = ((f - a) / C) % 1; return { L: 'swing', R: 'swing', walk: q(w, 3), facing, look: facing, expr, bob: q(0.022 * (0.5 - 0.5 * Math.cos(4 * Math.PI * w)), 3) }; };
-const ASEP = 'asepKokoIslami', DAR = 'darmanKokoKrem', IBU = 'ibuDasterHijau';
+const ASEP = 'asepKokoIslami', DAR = 'darmanKokoKrem', IBU = 'ibuDasterHijauJumat';
 const asMasjid = (f) => {
   if (f < 151) return { L: 'temple', R: 'temple', expr: f < 30 ? 'nervous' : 'shock', shake: f >= 30 ? 1 : 0, facing: 0, look: f < 30 ? -1 : 0 };
   if (f < 301) return { L: 'hang', R: 'hang', expr: f < 200 ? 'sad' : 'nervous', facing: 1, look: 1, headTilt: -4 };
