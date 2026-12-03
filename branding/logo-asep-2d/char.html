@@ -1,0 +1,10 @@
+<!doctype html><html><body style="margin:0;background:#888"><canvas id="out" width="1800" height="3000"></canvas>
+<script type="module">
+import * as T from '/engine/pipeline-template/web/toon.js';
+const q=new URLSearchParams(location.search);
+const c=document.getElementById('out'), g=c.getContext('2d'); g.scale(3,3);
+const p=new T.Pen(g);
+const O={...T.OUTFITS[q.get('o')||'sarung'], peci:false};
+T.romanFront(p,O,{seed:3,expr:q.get('e')||'laugh',L:'hang',R:'hang',blink:0});
+window.ready=true;
+</script></body></html>
