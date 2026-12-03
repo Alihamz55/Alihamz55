@@ -6,7 +6,7 @@ import * as T from '/engine/pipeline-template/web/toon.js';
 const q = new URLSearchParams(location.search), S = 1600, C = S / 2;
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 // Asep (gaya video), tanpa peci
-const O = { ...T.OUTFITS.sarung, peci: false };
+const O = { ...T.OUTFITS.sarung, peci: false, tunic: q.get('baju') || '#ffd60a' };
 const draw = (expr) => { const c = mk(1800, 3000), g = c.getContext('2d'); g.scale(3, 3); T.romanFront(new T.Pen(g), O, { seed: 3, expr, L: 'hang', R: 'hang', blink: 0 }); return c; };
 const laugh = draw('laugh'), eyes = draw(q.get('eyes') || 'grin');
 // mata bulat khas (shock) + mulut ketawa (laugh)
@@ -20,8 +20,9 @@ for (const x of [700, 1100]) { const bl = cg.createRadialGradient(x, 1060, 0, x,
 const fxLayer = (paint, op) => { const l = mk(1800, 3000), lg = l.getContext('2d'); paint(lg); lg.globalCompositeOperation = 'destination-in'; lg.drawImage(ch, 0, 0); cg.save(); cg.globalCompositeOperation = op; cg.drawImage(l, 0, 0); cg.restore(); };
 const HX = 900, HY = 900, HR = 380; // pusat & jari-jari kepala (px kanvas karakter)
 // bayangan bulat (volume): gelap di pinggir kanan-bawah
-fxLayer(g => { const gr = g.createRadialGradient(HX - 130, HY - 170, 60, HX, HY, HR * 1.25); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.6, '#fff4ec'); gr.addColorStop(1, '#c8947e'); g.fillStyle = gr; g.fillRect(0, 0, 1800, 3000);
-  const b = g.createLinearGradient(0, 1250, 0, 1900); b.addColorStop(0, '#ffffff'); b.addColorStop(1, '#d8b8a8'); g.fillStyle = b; g.fillRect(0, 1300, 1800, 1700); }, 'multiply');
+fxLayer(g => { const gr = g.createRadialGradient(HX - 130, HY - 170, 60, HX, HY, HR * 1.25); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.6, '#fff4ec'); gr.addColorStop(1, '#c8947e');
+  const b = g.createLinearGradient(0, 1300, 0, 1950); b.addColorStop(0, '#ffffff'); b.addColorStop(1, '#d8b8a8'); g.fillStyle = b; g.fillRect(0, 0, 1800, 3000);
+  g.fillStyle = gr; g.beginPath(); g.arc(HX, HY, HR * 1.12, 0, Math.PI * 2); g.fill(); }, 'multiply');
 // cahaya pantul (rim) pink di kanan, biru di kiri
 const rim = (dx, dy, col) => fxLayer(g => { g.drawImage(ch, 0, 0); g.globalCompositeOperation = 'destination-out'; g.drawImage(ch, dx, dy); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, 1800, 3000); }, 'screen');
 { // rim light di dalam garis tinta: piksel non-tinta yang tetangganya (geser d) sudah di luar karakter
