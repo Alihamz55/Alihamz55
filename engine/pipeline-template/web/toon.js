@@ -2671,6 +2671,10 @@ export const OUTFITS = {
   asepRebahan: { tunic: "#9aa0a8", skin: "#d9a07a", hair: "#1a120c", arms: "#d9a07a", legs: "#2a3a5a", pants: "#2a3a5a", bedhead: true },
   darmanSinglet: { tunic: "#f4f1ea", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#2a4a8a", plaid: "#1a2a5a", moustache: "#3a2a20", glassesUp: true, neckTowel: "#f2c14e" },
   ibuDapurHijau: { tunic: "#4aa86a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#4aa86a", bun: true, glasses: true, apron: "#f4e8c8" },
+  asepBeberes: { tunic: "#f2c84a", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#d9a07a", sarung: "#7a3a8a", plaid: "#4a1a5a", headband: "#3a8fd5", sweat: true },
+  darmanPolo: { tunic: "#e8d8b0", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#4a3a2e", pants: "#4a3a2e", moustache: "#3a2a20", glassesUp: true },
+  ibuDasterRol: { tunic: "#e86a8a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#e86a8a", floral: "#fff0c0", bun: true, glasses: true, rollers: "#5ac8f0" },
+  ibuKebayaTosca: { tunic: "#2ab0a0", skin: "#f0c49c", hair: "#2b211c", arms: "#2ab0a0", dress: "#6a2a2a", kebaya: "#2ab0a0", bun: true, glasses: true, earrings: true, flowerClip: "#f2c14e" },
   rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
   ibuKondangan: { tunic: "#6a3fb5", skin: "#f0c49c", hair: "#2b211c", arms: "#6a3fb5", dress: "#6a3fb5", bun: true, glasses: true, kebaya: "#d8c0f0" },
   asepMinggu: { tunic: "#f8f8f4", skin: "#d9a07a", hair: "#2a1a10", arms: "#f8f8f4", legs: "#d9a07a", pants: "#2a4a8a", cap: "#d8a830", tie: "#d8322f" },
@@ -4725,3 +4729,22 @@ export const fxAyam = (p, t = 0, crow = 0) => { const g = p.g; g.save(); g.lineJ
   g.fillStyle = "#f2c14e"; g.beginPath(); g.moveTo(hx + 40, hy - 6 - crow * 14); g.lineTo(hx + 82, hy + 2); g.lineTo(hx + 42, hy + 6); g.closePath(); g.fill(); g.lineWidth = 5; g.stroke();
   if (crow > 0) { g.beginPath(); g.moveTo(hx + 42, hy + 10); g.lineTo(hx + 78, hy + 26); g.lineTo(hx + 40, hy + 20); g.closePath(); g.fill(); g.stroke(); }
   g.fillStyle = INK; g.beginPath(); g.arc(hx + 14, hy - 8, 7, 0, 7); g.fill(); g.restore(); };
+
+/** kaleng biskuit biru (isinya rengginang); open 0..1 = tutup terangkat */
+export const fxKaleng = (p, open = 0) => { const g = p.g; g.save(); g.lineJoin = "round";
+  p.poly([[140, 520], [460, 520], [460, 820], [140, 820]], "#2a5ab8", 10); p.ell(300, 820, 160, 40, "#1e4590", 10); p.poly([[142, 520], [458, 520], [458, 810], [142, 810]], "#2a5ab8", 0);
+  for (const [x, y] of [[200, 640], [300, 700], [400, 640], [250, 760], [360, 770]]) { p.ell(x, y, 34, 24, "#f4f1ea", 4); p.ell(x, y, 14, 10, "#e8c25a", 0); }
+  p.poly([[150, 560], [450, 560], [450, 590], [150, 590]], "#f2c14e", 0);
+  if (open > 0) { p.ell(300, 520, 160, 40, "#e8d4a0", 8); for (const x of [230, 300, 370]) p.ell(x, 515, 40, 16, "#f6e6b0", 5); }
+  g.save(); g.translate(open * 120, -open * 160); g.rotate(open * 0.5); p.ell(300, 505, 172, 46, "#2a5ab8", 10); p.ell(300, 492, 150, 34, "#3a6ad0", 0); p.ell(300, 492, 60, 14, "#f2c14e", 4); g.restore();
+  g.restore(); };
+/** nampan berisi gelas "khusus Lebaran" yang berkilau; t = waktu untuk kilau */
+export const fxGelasLebaran = (p, t = 0) => { const g = p.g; g.save(); g.lineJoin = "round";
+  p.ell(300, 780, 250, 50, "#c8902a", 10); p.ell(300, 770, 225, 38, "#e8b04a", 0);
+  for (const [x, s] of [[160, 0.9], [250, 1], [350, 1], [440, 0.9]]) { const w = 44 * s, top = 760 - 220 * s;
+    p.poly([[x - w, top], [x + w, top], [x + w * 0.7, 760], [x - w * 0.7, 760]], "#bfe8f2cc", 7);
+    p.poly([[x - w * 0.9, top + 40], [x + w * 0.9, top + 40], [x + w * 0.8, top + 70], [x - w * 0.8, top + 70]], "#f2c14e", 0);
+    p.stroke([[x - w * 0.5, top + 90], [x - w * 0.4, 720]], 8, "#ffffffcc"); }
+  for (let i = 0; i < 5; i++) { const a = t * 0.15 + i * 1.3, x = 300 + 230 * Math.cos(a * 0.7 + i), y = 520 + 120 * Math.sin(a + i * 2), r = 18 + 12 * Math.abs(Math.sin(t * 0.3 + i));
+    g.fillStyle = "#fff6b0"; g.beginPath(); for (let k = 0; k < 8; k++) { const rr_ = k % 2 ? r * 0.3 : r, an = k * Math.PI / 4; g.lineTo(x + rr_ * Math.cos(an), y + rr_ * Math.sin(an)); } g.closePath(); g.fill(); }
+  g.restore(); };

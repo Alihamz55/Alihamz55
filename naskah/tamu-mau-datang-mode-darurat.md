@@ -1,6 +1,6 @@
 # Tamu Mau Datang: Rumah Mode Darurat
 
-**Status:** sudah diproduksi (3 Des 2026) → `video/Tamu-Mau-Datang-Mode-Darurat-YT.mp4`
+**Status:** sudah diproduksi (3 Des 2026) → `video/Tamu-Mau-Datang-Mode-Darurat-YT.mp4` (50 dtk + akhiran = 56 dtk)
 
 > Brief: tujuan SHARE (dikirim ke grup keluarga), penonton keluarga & anak muda, emosi "ini ibu gue banget". Hook: timer ⏰ 10:00 + "Sep! Tante OTW! Sepuluh menit lagi!" (dipilih karena konflik + tenggat langsung terlihat di detik pertama). CTA: "Barang apa di rumah kalian yang cuma keluar pas ada tamu? 👇"
 
