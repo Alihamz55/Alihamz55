@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/engine/pipeline-template/web/fonts/fonts.css">
+<style>body{margin:0;background:#111}canvas{display:block}</style></head><body>
+<canvas id="out" width="1600" height="1600"></canvas>
+<script type="module">
+import * as THREE from '/engine/pipeline-template/web/lib/three.module.js';
+const S = 1600, q = new URLSearchParams(location.search);
+const ROTY = parseFloat(q.get('ry') ?? '-0.32'), ROTX = parseFloat(q.get('rx') ?? '0.06');
+const INK = 0x1c1626;
+
+// ---------- face texture (equirect on head sphere; front = u 0.25) ----------
+const TW = 2048, TH = 1024, tex = document.createElement('canvas'); tex.width = TW; tex.height = TH;
+const t = tex.getContext('2d');
+t.fillStyle = '#d9a07a'; t.fillRect(0, 0, TW, TH);
+const fx = TW * 0.25, fy = TH * 0.5;          // face centre in texture px
+// blush
+for (const s of [-1, 1]) { const g = t.createRadialGradient(fx + s * 190, fy + 70, 0, fx + s * 190, fy + 70, 80);
+  g.addColorStop(0, 'rgba(235,110,110,.55)'); g.addColorStop(1, 'rgba(235,110,110,0)'); t.fillStyle = g; t.fillRect(fx + s * 190 - 90, fy - 20, 180, 180); }
+// eyebrows (thick, raised = sok pede)
+t.lineCap = 'round';
+// big open grin
+const my = fy + 95;
+t.beginPath(); t.moveTo(fx - 150, my); t.quadraticCurveTo(fx, my + 30, fx + 150, my);
+t.quadraticCurveTo(fx + 130, my + 190, fx, my + 200); t.quadraticCurveTo(fx - 130, my + 190, fx - 150, my); t.closePath();
+t.fillStyle = '#5a1e28'; t.fill();
+t.save(); t.clip();
+t.fillStyle = '#ffffff'; t.beginPath(); t.moveTo(fx - 160, my - 10); t.quadraticCurveTo(fx, my + 30, fx + 160, my - 10); t.lineTo(fx + 160, my + 40); t.quadraticCurveTo(fx, my + 80, fx - 160, my + 40); t.fill();
+t.fillStyle = '#ef7a8a'; t.beginPath(); t.ellipse(fx + 10, my + 190, 95, 70, 0, 0, Math.PI * 2); t.fill();
+t.restore();
+t.beginPath(); t.moveTo(fx - 150, my); t.quadraticCurveTo(fx, my + 30, fx + 150, my);
+t.quadraticCurveTo(fx + 130, my + 190, fx, my + 200); t.quadraticCurveTo(fx - 130, my + 190, fx - 150, my); t.closePath();
+t.strokeStyle = '#1c1626'; t.lineWidth = 16; t.lineJoin = 'round'; t.stroke();
+// dimples
+t.lineWidth = 10; for (const s of [-1, 1]) { t.beginPath(); t.arc(fx + s * 172, my - 4, 22, s > 0 ? -0.6 : Math.PI - 0.9, s > 0 ? 0.9 : Math.PI + 0.6); t.stroke(); }
+const faceTex = new THREE.CanvasTexture(tex); faceTex.colorSpace = THREE.SRGBColorSpace; faceTex.anisotropy = 8;
+
+// ---------- 3D scene ----------
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setSize(S, S, false); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(24, 1, 0.1, 100); cam.position.set(0, 0.6, 12.6); cam.lookAt(0, 0.75, 0);
+
+scene.add(new THREE.HemisphereLight(0xfff1dd, 0x4a2a6a, 1.1));
+const key = new THREE.DirectionalLight(0xffe2c0, 2.4); key.position.set(-3, 4, 5); scene.add(key);
+const rim1 = new THREE.DirectionalLight(0xff7ac0, 2.2); rim1.position.set(4, 1.5, -3); scene.add(rim1);
+const rim2 = new THREE.DirectionalLight(0x7ab8ff, 1.8); rim2.position.set(-4, 0.5, -3); scene.add(rim2);
+const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(2, -1, 4); scene.add(fill);
+
+const head = new THREE.Group(); scene.add(head);
+const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, metalness: 0, ...o });
+const inkMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
+const outline = (mesh, k = 1.035) => { const m = new THREE.Mesh(mesh.geometry, inkMat); m.position.copy(mesh.position); m.rotation.copy(mesh.rotation); m.scale.copy(mesh.scale).multiplyScalar(k); mesh.parent.add(m); return m; };
+const add = (geo, mat, p = [0, 0, 0], s = [1, 1, 1], rot = [0, 0, 0], ol = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(...p); m.scale.set(...s); m.rotation.set(...rot); head.add(m); if (ol) outline(m, ol); return m; };
+
+// skull (slightly wide, chubby cheeks)
+const skin = new THREE.MeshPhysicalMaterial({ map: faceTex, roughness: 0.6, sheen: 0.4, sheenColor: new THREE.Color(0xffc0a0), clearcoat: 0.08 });
+const R = 1.5;
+add(new THREE.SphereGeometry(R, 128, 96), skin, [0, 0, 0], [1.06, 0.98, 0.95], [0, 0, 0], 1.03);
+// ears
+for (const s of [-1, 1]) { add(new THREE.SphereGeometry(0.3, 32, 24), std(0xd39570), [s * 1.55, -0.05, -0.05], [0.55, 1, 0.8], [0, 0, 0], 1.12);
+  add(new THREE.TorusGeometry(0.14, 0.035, 12, 24), std(0xb87a58), [s * 1.66, -0.05, 0.0], [1, 1.4, 1], [0, Math.PI / 2, 0]); }
+// nose
+add(new THREE.SphereGeometry(0.17, 32, 24), std(0xd89674, { roughness: 0.45 }), [0, -0.02, 1.48], [1.1, 0.9, 0.9], [0, 0, 0], 1.12);
+
+// hair cap (dark, with lighter combed strands like in the videos)
+const hairMat = std(0x34302f, { roughness: 0.45 });
+const cap = add(new THREE.SphereGeometry(R * 1.05, 96, 48, 0, Math.PI * 2, 0, 1.2), hairMat, [0, 0.06, -0.04], [1.06, 0.98, 0.97], [-0.22, 0, 0], 1.03);
+// fringe tufts across the forehead
+for (let i = -3; i <= 3; i++) { const a = i * 0.22; add(new THREE.ConeGeometry(0.22, 0.34, 24), hairMat,
+  [Math.sin(a) * 1.5, 0.72, Math.cos(a) * 1.27], [1, 1, 0.35], [Math.PI - 0.35, a, 0], 1.08); }
+// strands
+const strandMat = std(0x6e686a, { roughness: 0.35 });
+for (let i = -4; i <= 4; i++) { const pts = []; for (let k = 0; k <= 20; k++) { const th = 0.15 + k / 20 * 0.95, ph = i * 0.16 + Math.sin(k / 20 * 3) * 0.06;
+  pts.push(new THREE.Vector3(Math.sin(th) * Math.sin(ph) * R * 1.12, Math.cos(th) * R * 1.035 + 0.06, Math.sin(th) * Math.cos(ph) * R * 1.03 - 0.04)); }
+  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.012, 8), strandMat); m.rotation.x = -0.18; head.add(m); }
+
+// peci (black songkok, slightly tilted, gold band)
+const peci = new THREE.Group(); peci.position.set(0.06, 1.5, -0.12); peci.rotation.set(-0.16, 0, -0.1); peci.scale.setScalar(0.9); head.add(peci);
+const peciMat = new THREE.MeshPhysicalMaterial({ color: 0x15151c, roughness: 0.75, sheen: 1, sheenColor: new THREE.Color(0x6a5a8a), sheenRoughness: 0.4 });
+const pc = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.08, 0.72, 96, 1, false), peciMat); pc.scale.set(1, 1, 0.82); peci.add(pc); outline(pc, 1.035);
+const pTop = new THREE.Mesh(new THREE.SphereGeometry(1.0, 64, 16, 0, Math.PI * 2, 0, 0.35), peciMat); pTop.position.y = 0.0; pTop.scale.set(1, 1.0, 0.82); peci.add(pTop);
+const band = new THREE.Mesh(new THREE.CylinderGeometry(1.085, 1.1, 0.09, 96, 1, true), std(0xe2b04a, { metalness: 0.8, roughness: 0.3 })); band.position.y = -0.24; band.scale.set(1, 1, 0.82); peci.add(band);
+
+// eyes behind round glasses
+const white = std(0xffffff, { roughness: 0.25 }), pupil = std(0x16121c, { roughness: 0.15 });
+for (const s of [-1, 1]) {
+  const ex = s * 0.47, ey = 0.22, ez = 1.3;
+  add(new THREE.SphereGeometry(0.25, 48, 32), white, [ex, ey, ez], [1, 1.1, 0.6], [0, 0, 0], 1.08);
+  add(new THREE.SphereGeometry(0.12, 32, 24), pupil, [ex + 0.03, ey - 0.02, ez + 0.13], [1, 1.1, 0.6]);
+  add(new THREE.SphereGeometry(0.04, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }), [ex - 0.02, ey + 0.04, ez + 0.2]);
+  // frame + lens
+  add(new THREE.TorusGeometry(0.37, 0.045, 20, 64), std(0x1c1626, { roughness: 0.3, metalness: 0.3 }), [ex, ey, 1.55], [1, 0.92, 1]);
+  add(new THREE.CircleGeometry(0.36, 48), new THREE.MeshPhysicalMaterial({ color: 0xdff2ff, transparent: true, opacity: 0.18, roughness: 0.05, clearcoat: 1 }), [ex, ey, 1.55], [1, 0.92, 1]);
+}
+add(new THREE.TorusGeometry(0.12, 0.035, 12, 24, Math.PI), std(0x1c1626), [0, 0.26, 1.6]);
+// lens glint
+for (const s of [-1, 1]) add(new THREE.PlaneGeometry(0.06, 0.28), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }), [s * 0.47 - 0.15, 0.32, 1.57], [1, 1, 1], [0, 0, -0.6]);
+
+// neck + collar stub (white baju koko like `sarung` outfit)
+add(new THREE.CylinderGeometry(0.45, 0.55, 0.6, 32), std(0xc98f6a), [0, -1.6, -0.1], [1, 1, 1], [0, 0, 0], 1.06);
+add(new THREE.SphereGeometry(1.4, 64, 32, 0, Math.PI * 2, 0, 1.2), std(0xf4f1ea, { roughness: 0.8 }), [0, -2.85, -0.2], [1.25, 0.9, 0.9], [0, 0, 0], 1.03);
+
+head.rotation.set(ROTX, ROTY, 0.04); head.position.y = 0.2;
+r.render(scene, cam);
+
+// ---------- 2D badge composite ----------
+await document.fonts.load('700 200px Fredoka'); await document.fonts.ready;
+const o = document.getElementById('out').getContext('2d'), C = S / 2;
+const circ = (rad) => { o.beginPath(); o.arc(C, C, rad, 0, Math.PI * 2); };
+// outer ring
+circ(C); o.fillStyle = '#1b1030'; o.fill();
+circ(C - 30); o.fillStyle = '#d8322f'; o.fill();
+// inner background: radial night purple + sunburst
+o.save(); circ(C - 72); o.clip();
+let g = o.createRadialGradient(C, C * 0.85, 50, C, C, C); g.addColorStop(0, '#7a3fa8'); g.addColorStop(0.55, '#3d1f6e'); g.addColorStop(1, '#1d0f3a');
+o.fillStyle = g; o.fillRect(0, 0, S, S);
+o.translate(C, C * 0.9); for (let i = 0; i < 24; i++) { o.rotate(Math.PI / 12); o.beginPath(); o.moveTo(0, 0); o.lineTo(-90, -1400); o.lineTo(90, -1400); o.closePath(); o.fillStyle = i % 2 ? 'rgba(255,214,90,.10)' : 'rgba(255,110,190,.08)'; o.fill(); }
+o.setTransform(1, 0, 0, 1, 0, 0);
+// stars
+const star = (x, y, rr, col) => { o.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, d = k % 2 ? rr * 0.45 : rr; o.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } o.closePath(); o.fillStyle = col; o.fill(); o.lineWidth = 12; o.strokeStyle = '#1c1626'; o.lineJoin = 'round'; o.stroke(); };
+for (let i = 0; i < 60; i++) { const x = (Math.sin(i * 91.7) * 0.5 + 0.5) * S, y = (Math.sin(i * 37.3) * 0.5 + 0.5) * S * 0.7; o.fillStyle = 'rgba(255,255,255,.6)'; o.beginPath(); o.arc(x, y, 2 + (i % 3) * 2, 0, 7); o.fill(); }
+// moon
+o.fillStyle = '#ffe58a'; o.beginPath(); o.arc(1210, 330, 95, 0, 7); o.fill(); o.fillStyle = '#4a2580'; o.beginPath(); o.arc(1250, 300, 85, 0, 7); o.fill();
+star(330, 360, 70, '#ffd84a'); star(1270, 640, 45, '#ff7ac0'); star(260, 700, 40, '#7ad8ff');
+// head shadow glow
+g = o.createRadialGradient(C, C * 0.95, 100, C, C * 0.95, 640); g.addColorStop(0, 'rgba(255,200,120,.35)'); g.addColorStop(1, 'rgba(255,200,120,0)'); o.fillStyle = g; o.fillRect(0, 0, S, S);
+o.drawImage(r.domElement, 0, -135);
+o.restore();
+// bulbs on the red ring
+for (let i = 0; i < 36; i++) { const a = i / 36 * Math.PI * 2, x = C + Math.cos(a) * (C - 51), y = C + Math.sin(a) * (C - 51);
+  o.beginPath(); o.arc(x, y, 15, 0, 7); o.fillStyle = i % 2 ? '#fff3c4' : '#ffc94a'; o.fill(); o.lineWidth = 5; o.strokeStyle = '#1c1626'; o.stroke(); }
+circ(C - 72); o.lineWidth = 14; o.strokeStyle = '#1c1626'; o.stroke();
+// title plate
+if (q.get('text') !== '0') {
+  const py = 1325, pw = 1040, ph = 225;
+  o.save(); o.translate(C, py); o.rotate(-0.03);
+  o.beginPath(); o.roundRect(-pw / 2, -ph / 2 + 18, pw, ph, 70); o.fillStyle = '#1c1626'; o.fill();
+  o.beginPath(); o.roundRect(-pw / 2, -ph / 2, pw, ph, 70); o.fillStyle = '#2a1846'; o.fill(); o.lineWidth = 16; o.strokeStyle = '#1c1626'; o.stroke();
+  o.beginPath(); o.roundRect(-pw / 2 + 18, -ph / 2 + 18, pw - 36, ph - 36, 55); o.lineWidth = 6; o.strokeStyle = '#ffd84a'; o.stroke();
+  o.textAlign = 'center'; o.textBaseline = 'middle'; o.font = '700 124px Fredoka'; o.lineJoin = 'round';
+  const word = (txt, x, col) => { o.lineWidth = 30; o.strokeStyle = '#1c1626'; o.strokeText(txt, x, 8); o.fillStyle = col; o.fillText(txt, x, 8); };
+  word('MALAM', -250, '#ffd84a'); word('KOMEDI', 245, '#ff5fae');
+  o.restore();
+}
+window.ready = true;
+</script></body></html>
