@@ -2668,6 +2668,9 @@ export const OUTFITS = {
   asepPantai: { tunic: "#2bb5a8", skin: "#d9a07a", hair: "#1a120c", arms: "#d9a07a", legs: "#e8d8b0", pants: "#e8d8b0", floral: "#ffe08a", glassesUp: true },
   ucupGaris: { tunic: "#f4f1ea", skin: "#d9a07a", hair: "#3a2418", arms: "#f4f1ea", legs: "#3a3f52", pants: "#3a3f52", stripes: "#3a6ab5", glasses: true },
   nonaAmbon: { tunic: "#fbf7ee", skin: "#c08a62", hair: "#1a120c", arms: "#fbf7ee", dress: "#2a6ab0", longHair: true, earrings: true, flowerClip: "#ff6a8a" },
+  asepRebahan: { tunic: "#9aa0a8", skin: "#d9a07a", hair: "#1a120c", arms: "#d9a07a", legs: "#2a3a5a", pants: "#2a3a5a", bedhead: true },
+  darmanSinglet: { tunic: "#f4f1ea", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#2a4a8a", plaid: "#1a2a5a", moustache: "#3a2a20", glassesUp: true, neckTowel: "#f2c14e" },
+  ibuDapurHijau: { tunic: "#4aa86a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#4aa86a", bun: true, glasses: true, apron: "#f4e8c8" },
   rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
   ibuKondangan: { tunic: "#6a3fb5", skin: "#f0c49c", hair: "#2b211c", arms: "#6a3fb5", dress: "#6a3fb5", bun: true, glasses: true, kebaya: "#d8c0f0" },
   asepMinggu: { tunic: "#f8f8f4", skin: "#d9a07a", hair: "#2a1a10", arms: "#f8f8f4", legs: "#d9a07a", pants: "#2a4a8a", cap: "#d8a830", tie: "#d8322f" },
@@ -4707,3 +4710,18 @@ export const fxKotakCincin = (p, open = 1) => { const g = p.g; g.save(); g.lineJ
   if (open) { g.beginPath(); g.roundRect(170, 470, 260, 150, 26); g.fillStyle = "#a01e1c"; g.fill(); g.stroke(); g.beginPath(); g.roundRect(195, 492, 210, 106, 18); g.fillStyle = "#f4f1ea"; g.fill();
     g.beginPath(); g.ellipse(300, 662, 90, 26, 0, 0, 7); g.fillStyle = "#2b2f3a"; g.fill(); g.beginPath(); g.ellipse(300, 650, 62, 50, 0, 0, 7); g.strokeStyle = "#ff9a3c"; g.lineWidth = 14; g.stroke(); }
   g.restore(); };
+
+// ayam kampung kecil: t = frame (kepala mematuk), crow = 0..1 (paruh terbuka, leher naik)
+export const fxAyam = (p, t = 0, crow = 0) => { const g = p.g; g.save(); g.lineJoin = "round"; g.lineCap = "round"; const INK = "#14101a";
+  const peck = crow > 0 ? 0 : Math.max(0, Math.sin(t * 0.35)) * 26, hy = 560 - crow * 60 + peck, hx = 400 + peck * 0.6;
+  g.strokeStyle = "#e8a020"; g.lineWidth = 12; for (const x of [270, 320]) { g.beginPath(); g.moveTo(x, 860); g.lineTo(x - 8, 950); g.lineTo(x - 34, 960); g.moveTo(x - 8, 950); g.lineTo(x + 18, 960); g.stroke(); }
+  g.beginPath(); g.moveTo(170, 700); g.quadraticCurveTo(110, 560, 190, 520); g.quadraticCurveTo(200, 620, 230, 680); g.closePath(); g.fillStyle = "#2a3a2a"; g.fill(); g.strokeStyle = INK; g.lineWidth = 8; g.stroke();
+  g.beginPath(); g.ellipse(300, 760, 150, 110, -0.15, 0, 7); g.fillStyle = "#b8562a"; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(280, 770, 80, 50, -0.3, 0, 7); g.fillStyle = "#8a3a1a"; g.fill(); g.lineWidth = 6; g.stroke();
+  g.beginPath(); g.moveTo(360, 700); g.quadraticCurveTo(hx - 30, hy + 80, hx, hy + 30); g.lineTo(hx + 30, hy + 60); g.quadraticCurveTo(420, 720, 400, 780); g.closePath(); g.fillStyle = "#d8742a"; g.fill(); g.lineWidth = 8; g.stroke();
+  g.beginPath(); g.arc(hx, hy, 46, 0, 7); g.fillStyle = "#e88a30"; g.fill(); g.stroke();
+  for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(hx - 24 + i * 22, hy - 44, 16, 0, 7); g.fillStyle = "#d8322f"; g.fill(); g.lineWidth = 5; g.stroke(); }
+  g.beginPath(); g.ellipse(hx + 14, hy + 50, 12, 20, 0, 0, 7); g.fillStyle = "#d8322f"; g.fill(); g.stroke();
+  g.fillStyle = "#f2c14e"; g.beginPath(); g.moveTo(hx + 40, hy - 6 - crow * 14); g.lineTo(hx + 82, hy + 2); g.lineTo(hx + 42, hy + 6); g.closePath(); g.fill(); g.lineWidth = 5; g.stroke();
+  if (crow > 0) { g.beginPath(); g.moveTo(hx + 42, hy + 10); g.lineTo(hx + 78, hy + 26); g.lineTo(hx + 40, hy + 20); g.closePath(); g.fill(); g.stroke(); }
+  g.fillStyle = INK; g.beginPath(); g.arc(hx + 14, hy - 8, 7, 0, 7); g.fill(); g.restore(); };
