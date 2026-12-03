@@ -167,7 +167,7 @@ add(tbox(2.0, 1.1, 0.15, 1), MR.bed, RX - 2.3, 1.05, -2.3, world);
 add(tbox(1.3, 0.08, 0.8, 1), MR.desk, RX + 2.6, 1.3, -1.6, world);
 for (const [dx, dz] of [[-0.55, -0.3], [0.55, -0.3], [-0.55, 0.3], [0.55, 0.3]]) add(tbox(0.08, 0.8, 0.08, 1), MR.desk, RX + 2.6 + dx, 0.9, -1.6 + dz, world);
 cyl(0.03, 0.03, 0.5, MW.metal, RX + 2.9, 1.6, -1.8, world, 6); cyl(0.12, 0.25, 0.28, MR.shade, RX + 2.9, 1.9, -1.8, world, 14);
-{ const lg = add(new THREE.SphereGeometry(0.9, 16, 12), new THREE.MeshBasicMaterial({ map: P.tex(P.radial('255,200,120', 0.35)), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }), RX + 2.9, 1.8, -1.6, world); lg.userData.ndSkip = true; }
+let deskGlow; { const lg = deskGlow = add(new THREE.SphereGeometry(0.9, 16, 12), new THREE.MeshBasicMaterial({ map: P.tex(P.radial('255,200,120', 0.35)), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }), RX + 2.9, 1.8, -1.6, world); lg.userData.ndSkip = true; }
 // poster (heart) + rug
 add(tbox(0.7, 0.9, 0.04, 1), MR.poster, RX - 1.0, 2.7, -2.43, world);
 { const r_ = add(new THREE.CylinderGeometry(1.3, 1.3, 0.02, 32), MR.rug, RX, 0.51, 0.3, world); r_.scale.z = 0.6; r_.receiveShadow = true; }
@@ -316,6 +316,28 @@ for (const dy of [0, 0.25]) { const w_ = cyl(0.012, 0.012, 30, MRm.wire, HR + 0,
 // far hills + neighbour houses
 for (const [x, z, r, c] of [[-14, -22, 9, MRm.hill], [6, -26, 12, MRm.hill], [22, -22, 8, MRm.hill]]) { const h_ = add(new THREE.SphereGeometry(r, 20, 12), c, HR + x, -2, z, world, { cast: false }); h_.scale.y = 0.6; }
 for (const [x, mat] of [[-11, MRm.wallB], [11, MRm.wallB]]) { add(tbox(5, 3.0, 4, 1.5), mat, HR + x, 2.0, -4.5, world); const r_ = add(tbox(5.6, 0.14, 4.6, 1.2), MRm.genteng, HR + x, 3.7, -4.5, world); r_.rotation.x = 0.1; }
+// ===== SET "GANG MALAM" (dipakai video Token Habis, worldAt gang: 1): tetangga terang, No.17 gelap, meteran token =====
+const gangG = new THREE.Group(); world.add(gangG); gangG.visible = false;
+{ const warm = glow('#ffd88a'), halo = (r, x, y, z, rgb = '255,210,130', a = 0.5) => { const m_ = add(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({ map: P.tex(P.radial(rgb, a)), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }), x, y, z, gangG); m_.userData.ndSkip = true; return m_; };
+  // rumah tetangga kanan (dekat, terlihat di shot lebar)
+  add(tbox(3.0, 3.0, 3.0, 1.5), toon({ color: '#e8b8c8' }), HR + 6.0, 2.0, -3.0, gangG);
+  { const r_ = add(tbox(3.4, 0.14, 3.6, 1.2), MRm.genteng, HR + 6.0, 3.65, -3.0, gangG); r_.rotation.x = 0.12; }
+  for (const dx of [-0.75, 0.75]) { add(tbox(0.9, 0.9, 0.06, 1), warm, HR + 6.0 + dx, 2.2, -1.48, gangG); add(tbox(1.0, 0.08, 0.1, 1), MRm.frame, HR + 6.0 + dx, 2.68, -1.45, gangG); }
+  halo(1.4, HR + 6.0, 2.2, -1.3);
+  for (const dx of [-2.6, 2.8]) add(tbox(1.5, 1.2, 0.04, 1), glow('#141a30'), HR + dx, 2.2, -3.96, gangG); // jendela No.17 gelap
+  // rumah tetangga kiri (di balik pohon mangga)
+  add(tbox(3.4, 3.0, 3.0, 1.5), toon({ color: '#c8e0a8' }), HR - 7.2, 2.0, -3.8, gangG);
+  add(tbox(0.9, 0.9, 0.06, 1), warm, HR - 6.6, 2.2, -2.28, gangG); halo(1.2, HR - 6.6, 2.2, -2.1);
+  // jendela terang rumah-rumah jauh
+  for (const [x, z] of [[-11, -2.45], [-10, -2.45], [10, -2.45], [12, -2.45]]) { add(tbox(0.8, 0.8, 0.06, 1), warm, HR + x, 2.1, z, gangG); halo(0.9, HR + x, 2.1, z + 0.2, '255,210,130', 0.4); }
+  // lampu jalan di tiang listrik (menyala)
+  add(tbox(0.9, 0.08, 0.08, 1), MRm.pole, HR + 5.6, 5.8, 1.6, gangG); add(tbox(0.3, 0.12, 0.2, 1), glow('#fff4d0'), HR + 5.2, 5.72, 1.6, gangG); halo(2.6, HR + 5.2, 5.5, 1.6, '255,236,190', 0.45);
+  // meteran token di dinding No.17 (kanan pintu): kotak abu, layar hijau redup, LED merah
+  add(tbox(0.42, 0.62, 0.14, 1), toon({ color: '#d8dcd8' }), HR + 1.35, 2.15, -3.98, gangG);
+  add(tbox(0.3, 0.12, 0.02, 1), glow('#5a8a5a'), HR + 1.35, 2.3, -3.9, gangG);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) add(tbox(0.06, 0.05, 0.02, 1), toon({ color: '#3a3f4a' }), HR + 1.25 + i * 0.1, 2.12 - j * 0.07, -3.9, gangG);
+  const led = add(new THREE.SphereGeometry(0.035, 8, 6), glow('#ff3030'), HR + 1.5, 2.38, -3.89, gangG); gangG.userData.led = led; gangG.userData.ledHalo = halo(0.25, HR + 1.5, 2.38, -3.85, '255,60,60', 0.6); }
+
 // night sky stars (flashback on the roof)
 const starsG = new THREE.Group(); world.add(starsG); starsG.visible = false;
 for (let i = 0; i < 70; i++) { const a = i * 2.399, r = 30 + (i * 37) % 60; const st = add(new THREE.SphereGeometry(0.12 + (i % 4) * 0.05, 6, 4), glow(i % 5 ? '#fff6d0' : '#bfe6ff'), HR + Math.cos(a) * r * 0.9, 12 + (i * 53) % 34, -40 - Math.sin(a) * 10, starsG); st.userData.ndSkip = true; st.castShadow = false; }
@@ -591,6 +613,8 @@ function worldState(S, f) {
   const cu = S.curtain ?? 1;
   audG.children.forEach((g) => { g.position.y = (S.laugh || 0) * Math.abs(Math.sin(f * 0.45 + g.userData.ph)) * 0.07; });
   frontCurtain.forEach((g) => { g.visible = cu < 0.999; g.position.x = g.userData.sd * cu * 5.2; });
+  gangG.visible = !!S.gang; if (S.gang) { const on = (S.led ?? 0) && f % 30 < 15; gangG.userData.led.visible = gangG.userData.ledHalo.visible = !!on; }
+  MRm.glass.color.set(S.gang ? '#1c2440' : '#9fd4ee'); if (deskGlow) deskGlow.visible = !S.blackout;
   starsG.visible = !!S.night; starsG.userData.big.visible = !S.noBig; starsG.userData.big.rotation.y = f * 0.05; starsG.userData.big.scale.setScalar(1 + 0.15 * Math.sin(f * 0.3));
 }
 

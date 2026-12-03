@@ -22,7 +22,7 @@ export const actorsAt = (f, T) => { const i = idle(f, 5), end = f >= 118;
   const o = end ? { L: 'wave', R: 'wave', wv: q((f * 0.45) % 6.283, 1), expr: 'laugh' }
     : f < 10 ? { L: 'hang', R: 'wave', wv: q((f * 0.45) % 6.283, 1), expr: 'grin' }
     : { L: 'wave', R: 'up', wv: q((f * 0.45) % 6.283, 1), expr: talk(f, 'A', 'grin') };
-  return [R(T, 'asepPiyamaNavy', { seed: 5, blink: blinkAt(f, 5), ...o, L: 'shield', facing: 1, look: 0, bob: q(i.bob + (end ? 0.02 * Math.abs(Math.sin(f * 0.35)) : 0), 3), tilt: q(i.tilt, 1), headTilt: q(i.headTilt, 1) }, [0, 0.5, 0.3], { ground: 0.5 })]; };
+  return [R(T, 'asepPiyama', { seed: 5, blink: blinkAt(f, 5), ...o, L: 'shield', facing: 1, look: 0, bob: q(i.bob + (end ? 0.02 * Math.abs(Math.sin(f * 0.35)) : 0), 3), tilt: q(i.tilt, 1), headTilt: q(i.headTilt, 1) }, [0, 0.5, 0.3], { ground: 0.5 })]; };
 const FXC = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 7, ...extra });
 const pop = (f, a, n = 7) => (f < a ? 0 : q(M.back(clamp((f - a) / n)), 2));
 export const fxAt = () => [];

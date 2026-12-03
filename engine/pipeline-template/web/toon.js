@@ -2675,6 +2675,9 @@ export const OUTFITS = {
   darmanPolo: { tunic: "#e8d8b0", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#4a3a2e", pants: "#4a3a2e", moustache: "#3a2a20", glassesUp: true },
   ibuDasterRol: { tunic: "#e86a8a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#e86a8a", floral: "#fff0c0", bun: true, glasses: true, rollers: "#5ac8f0" },
   ibuKebayaTosca: { tunic: "#2ab0a0", skin: "#f0c49c", hair: "#2b211c", arms: "#2ab0a0", dress: "#6a2a2a", kebaya: "#2ab0a0", bun: true, glasses: true, earrings: true, flowerClip: "#f2c14e" },
+  asepPiyama: { tunic: "#3a5ab0", skin: "#d9a07a", hair: "#3a2418", arms: "#3a5ab0", legs: "#3a5ab0", pants: "#3a5ab0", floral: "#ffe08a", bedhead: true },
+  darmanSarungIjo: { tunic: "#efe4cc", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#2f7a4a", plaid: "#1a4a2a", peci: true, moustache: "#3a2a20" },
+  ibuHandukKepala: { tunic: "#7a3a9a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#7a3a9a", batik: "#e8c25a", glasses: true, turban: "#f6e6ee" },
   rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
   ibuKondangan: { tunic: "#6a3fb5", skin: "#f0c49c", hair: "#2b211c", arms: "#6a3fb5", dress: "#6a3fb5", bun: true, glasses: true, kebaya: "#d8c0f0" },
   asepMinggu: { tunic: "#f8f8f4", skin: "#d9a07a", hair: "#2a1a10", arms: "#f8f8f4", legs: "#d9a07a", pants: "#2a4a8a", cap: "#d8a830", tie: "#d8322f" },
@@ -4747,4 +4750,25 @@ export const fxGelasLebaran = (p, t = 0) => { const g = p.g; g.save(); g.lineJoi
     p.stroke([[x - w * 0.5, top + 90], [x - w * 0.4, 720]], 8, "#ffffffcc"); }
   for (let i = 0; i < 5; i++) { const a = t * 0.15 + i * 1.3, x = 300 + 230 * Math.cos(a * 0.7 + i), y = 520 + 120 * Math.sin(a + i * 2), r = 18 + 12 * Math.abs(Math.sin(t * 0.3 + i));
     g.fillStyle = "#fff6b0"; g.beginPath(); for (let k = 0; k < 8; k++) { const rr_ = k % 2 ? r * 0.3 : r, an = k * Math.PI / 4; g.lineTo(x + rr_ * Math.cos(an), y + rr_ * Math.sin(an)); } g.closePath(); g.fill(); }
+  g.restore(); };
+
+/** lilin bengkok "kayak pisang"; t = waktu (kedip api), broken 0..1 = patah & api padam */
+export const fxLilin = (p, t = 0, broken = 0) => { const g = p.g; g.save(); g.lineJoin = "round"; g.lineCap = "round";
+  p.ell(300, 880, 90, 22, "#c8c8c0", 6);
+  if (broken < 0.5) {
+    g.strokeStyle = "#14101a"; g.lineWidth = 62; g.beginPath(); g.moveTo(300, 870); g.quadraticCurveTo(300, 600, 400, 470); g.stroke();
+    g.strokeStyle = "#f4ead0"; g.lineWidth = 48; g.beginPath(); g.moveTo(300, 870); g.quadraticCurveTo(300, 600, 400, 470); g.stroke();
+    g.strokeStyle = "#e8d8b0"; g.lineWidth = 14; g.beginPath(); g.moveTo(286, 860); g.quadraticCurveTo(288, 620, 380, 490); g.stroke();
+    p.stroke([[400, 470], [406, 440]], 6, "#2a1e1a");
+    const fl = 1 + 0.12 * Math.sin(t * 1.7) + 0.06 * Math.sin(t * 4.3), sx = 3 * Math.sin(t * 2.1);
+    g.fillStyle = "rgba(255,190,90,0.35)"; g.beginPath(); g.arc(408, 400, 90 * fl, 0, 7); g.fill();
+    g.fillStyle = "#ff9a2a"; g.beginPath(); g.moveTo(408 + sx, 300 - 30 * fl); g.quadraticCurveTo(450, 400, 408, 438); g.quadraticCurveTo(366, 400, 408 + sx, 300 - 30 * fl); g.fill();
+    g.fillStyle = "#ffe48a"; g.beginPath(); g.moveTo(408 + sx, 350 - 15 * fl); g.quadraticCurveTo(430, 410, 408, 432); g.quadraticCurveTo(386, 410, 408 + sx, 350 - 15 * fl); g.fill();
+  } else {
+    g.strokeStyle = "#14101a"; g.lineWidth = 62; g.beginPath(); g.moveTo(300, 870); g.quadraticCurveTo(300, 720, 330, 640); g.stroke();
+    g.strokeStyle = "#f4ead0"; g.lineWidth = 48; g.beginPath(); g.moveTo(300, 870); g.quadraticCurveTo(300, 720, 330, 640); g.stroke();
+    g.save(); g.translate(330, 640); g.rotate(1.9 * Math.min(1, broken)); g.strokeStyle = "#14101a"; g.lineWidth = 62; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(30, -110, 70, -170); g.stroke();
+    g.strokeStyle = "#f4ead0"; g.lineWidth = 48; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(30, -110, 70, -170); g.stroke(); g.restore();
+    for (let i = 0; i < 3; i++) { g.fillStyle = `rgba(200,200,210,${0.5 - i * 0.15})`; g.beginPath(); g.arc(360 + i * 18, 560 - i * 60 - (t % 30) * 2, 18 + i * 8, 0, 7); g.fill(); }
+  }
   g.restore(); };
