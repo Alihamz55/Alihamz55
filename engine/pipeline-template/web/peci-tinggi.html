@@ -1,0 +1,13 @@
+<!doctype html><html><body style="margin:0"><canvas id="c" width="1800" height="1000"></canvas>
+<script type="module">
+// Contoh peci tinggi Asep (peciStyle: "tinggi", peciTall)
+import * as T from './toon.js';
+const c=document.getElementById('c'), g=c.getContext('2d'); g.fillStyle="#f3ead8"; g.fillRect(0,0,1800,1000);
+const asep={ tunic:"#1c1d24", skin:"#d9a07a", hair:"#2a1a10", arms:"#1c1d24", legs:"#3a3f52", pants:"#3a3f52", peci:true, peciStyle:"tinggi" };
+const v=[["Tinggi pendek (0.8)",{peciTall:0.8}],["Tinggi (1)",{peciTall:1}],["Tinggi + belah tengah",{peciTall:1,hairStyle:"belahTengah"}],["Super tinggi (1.4)",{peciTall:1.4}]];
+v.forEach(([nm,o],i)=>{ g.save(); g.beginPath(); g.rect(i*450,0,450,1000); g.clip();
+  g.translate(i*450+225,330); g.scale(1.25,1.25); g.translate(-300,0);
+  T.romanFront(new T.Pen(g),{...asep,...o},{seed:3,expr:["smile","grin","stern","shock"][i],L:'down',R:'down',blink:0}); g.restore();
+  g.fillStyle="#fffaf0"; g.fillRect(i*450+30,920,390,60); g.fillStyle="#1a1410"; g.font="bold 34px sans-serif"; g.textAlign="center"; g.fillText(nm,i*450+225,962); });
+window.ready=true;
+</script></body></html>
