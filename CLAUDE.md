@@ -75,7 +75,7 @@ Hasilnya tersimpan di file tool-result. Ambil audionya dengan `json.loads(json.l
 ## Gaya video standar (terbaru)
 
 - **Durasi cerita maksimal 52 detik**, lalu tempel `video/Akhiran-YouTube-Asep.mp4` (5,9 detik) supaya total di bawah 60 detik. Versi siap upload diberi nama `*-YT.mp4`.
-- **Tempo cepat:** `atempo=1.12`, jeda antar kalimat 0,15–0,3 detik, ganti adegan di setiap kalimat, kamera zoom (kick) di punchline.
+- ~~Tempo cepat (ganti adegan tiap kalimat)~~ **diganti** oleh "Gaya sinematik baru" di bawah (mulai 3 Des 2026).
 - **Telop gaya "game-show"** (dari plugin lemo-opuscar), digambar di **overlay layar** (`overlayAt` di story, setelah efek lensa) supaya tajam:
   - papan subtitle berwarna per tokoh dengan label nama, kata aktif kuning (`fxTelop`, y≈1300–1430)
   - kata kunci dengan ledakan bintang (`fxJudge`)
@@ -94,12 +94,31 @@ Hasilnya tersimpan di file tool-result. Ambil audionya dengan `json.loads(json.l
 - **Kick kamera = zoom halus (mulai 17 Nov 2026):** di punchline kamera mendekat sebentar lalu kembali selama 12 frame, tanpa getar dan tanpa miring (`motion.js`). Getaran dan kemiringan lama membuat layar terlihat goyang dan tidak seimbang.
 - **Audio:** musik dan SFX sintetis di `audio.py`. `mix.py` menjaga musik di -6 dB terhadap suara, dan puncak SFX ≤ 0,7× puncak suara. Kalau SFX terlalu pelan, cari puncaknya lalu kecilkan bunyi yang paling keras.
 
+## Gaya sinematik baru (WAJIB mulai 3 Des 2026, disetujui pengguna)
+Alasan: pengguna menilai ritme & kamera lama terlalu cepat dan datar. Contoh acuan: `engine/story-tes-sinematik.js` (+ `video/tes/Tes-Gaya-Baru-Mode-Darurat.mp4` vs `Versi-Lama-20dtk.mp4`).
+- **Ritme:**
+  - Suara `atempo` 1,05–1,1 (bukan 1,2–1,3), `silenceremove stop_duration=0.45`.
+  - Jeda antar kalimat 0,4–0,6 dtk; **jeda 0,6–1 dtk sebelum punchline**; **tahan reaksi 0,8–1,4 dtk sesudahnya** (shot reaksi, bukan langsung kalimat berikutnya).
+  - Naskah 10–12 kalimat per video (cerita ≤52 dtk). Buang lelucon lemah.
+- **Shot:**
+  - 1 shot = 2–3 kalimat (3–8 dtk). Ganti shot hanya kalau ada alasan (pindah lokasi, punchline, reaksi).
+  - Pola: **wide/establishing → medium berdua dibiarkan jalan → close-up hanya di punchline & reaksi kaget**.
+  - Pendengar tetap di frame dan bereaksi (kaget, melirik, menoleh).
+- **Sudut kamera** (tokoh 2D: jangan putar kamera >±25° ke samping, nanti tokoh terlihat pipih):
+  - **Low angle** (kamera y≈1,2–1,5, menatap kepala) untuk tokoh yang berkuasa/marah.
+  - **High angle** (kamera y≈3,6, menatap lantai) untuk tokoh yang kalah/kecil/kasihan.
+  - **Foreground + kedalaman:** satu tokoh/benda dekat kamera (koran, pintu, kardus), tokoh lain di belakang; **pindah fokus** lewat `dofAt` (lerp jarak fokus).
+  - Gerak kamera pelan dan bermakna (push-in saat tegang, diam saat canggung). Kick hanya 1–2 per video, kecil (a 0,04–0,05). Tanpa flash tiap ganti shot.
+- **Akting:** tokoh masuk/keluar frame (siklus jalan), ancang-ancang, jeda sebelum menunjuk, *double take*, pose ganti di tengah kalimat.
+- **Latar:** 2–3 lokasi berbeda per video. Variasikan waktu (pagi/sore/malam) dan properti tiap episode. Cerita "di dalam rumah" jangan disyuting di halaman depan.
+- Overlay tetap (fxBigCap y1430, banner/timer di atas), tapi jangan menutupi kepala tokoh di shot high angle (pindahkan judge ke bawah, mis. y1080).
+
 ## Cara membuat video (pipeline)
 
 Folder kerja `/home/user/shorts/` ada di server sementara dan **tidak ikut tersimpan**. Template lengkapnya ada di `engine/pipeline-template/`.
 
 1. `cp -r engine/pipeline-template /home/user/shorts/<proyek>` lalu `cd` ke sana. Playwright sudah terpasang; kalau `import 'playwright'` gagal, jalankan `ln -s "$(npm root -g)" node_modules`.
-2. Buat suara per kalimat dengan Speko, simpan ke `lines/lNN.wav`, lalu `ffmpeg -af atempo=1.12` ke `fast/`.
+2. Buat suara per kalimat dengan Speko, simpan ke `lines/lNN.wav`, lalu `ffmpeg -af atempo=1.08` (gaya sinematik baru) ke `fast/`.
 3. Edit `assemble.py` (`spk`, `gap_after`, jumlah kalimat), lalu `python3 assemble.py`. Hasilnya `orig.wav` dan daftar `LINES` (frame mulai dan akhir tiap kalimat).
 4. `ffmpeg -i orig.wav -ar 48000 voice_full.wav` lalu `python3 tools/lips.py voice_full.wav TOTAL > web/lips.js`.
 5. Tulis `web/story_main.js`. Contoh terbaru ada di `engine/story-live.js`, `story-brownies.js`, dan `story-cabai.js`.

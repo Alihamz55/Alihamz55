@@ -32,6 +32,7 @@ Isi sebelum menulis naskah. Kalau pengguna tidak mengisi, Claude mengisi sendiri
 - Cerita garing atau tanpa eskalasi. Harus naik terus dan ada twist.
 - Pocong. Musik sintetis yang terlalu cepat. Garis bergetar (boil). Efek volume 2.5D. Kamera goyang/miring saat kick.
 - Adegan dan suara kaku. Pakai gaya natural (lihat catatan Voice Note Bapak di CLAUDE.md).
+- Ritme & kamera terlalu cepat dan datar, latar tidak ganti. Pakai "Gaya sinematik baru" di CLAUDE.md (shot lebih panjang, jeda sebelum punchline, low/high angle, foreground, 2–3 latar).
 
 ## Setelah upload: iterasi berdasarkan data (tip 7)
 Catat di `panduan/data-video.md` setelah 48 jam: views, % penonton yang lanjut menonton (swipe), rata-rata durasi ditonton, subscriber baru, share. Sebelum menulis ide baru, Claude membaca file itu dan menyebutkan pola yang menang dan yang kalah.
