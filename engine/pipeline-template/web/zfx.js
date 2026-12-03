@@ -1517,3 +1517,38 @@ export const fxLilin = (p, t = 0, broken = 0) => { const g = p.g; g.save(); g.li
     for (let i = 0; i < 3; i++) { g.fillStyle = `rgba(200,200,210,${0.5 - i * 0.15})`; g.beginPath(); g.arc(360 + i * 18, 560 - i * 60 - (t % 30) * 2, 18 + i * 8, 0, 7); g.fill(); }
   }
   g.restore(); };
+
+/* ---- "Malam Jumat Antre Kamar Mandi": pintu KM, pulau di kasur, kasur dijemur, sapu lidi, gayung, CTAK ---- */
+const _o = (g) => { g.lineJoin = "round"; g.lineCap = "round"; g.strokeStyle = "#14101a"; g.lineWidth = 9; };
+export const fxPintuKM = (p, open = 0, t = 0) => { const g = p.g; g.save(); _o(g);
+  g.fillStyle = "#e8e0cc"; g.beginPath(); g.roundRect(110, 60, 380, 940, 10); g.fill(); g.stroke();            // kusen
+  if (open > 0) { const gr = g.createLinearGradient(300, 90, 300, 1000); gr.addColorStop(0, "#ffffff"); gr.addColorStop(1, "#fff2b0"); g.fillStyle = gr; g.fillRect(140, 90, 320, 910);
+    g.save(); g.globalAlpha = 0.5 * open; g.fillStyle = "#fff6c8"; for (let k = -3; k <= 3; k++) { const a = k * 0.22 + 0.04 * Math.sin(t * 0.1 + k); g.beginPath(); g.moveTo(300, 500); g.lineTo(300 + Math.sin(a) * 900 - 60, 500 - Math.cos(a) * 900); g.lineTo(300 + Math.sin(a) * 900 + 60, 500 - Math.cos(a) * 900); g.closePath(); g.fill(); } g.restore();
+    const w = 320 * (1 - 0.75 * open); g.fillStyle = "#3a7ac0"; g.beginPath(); g.rect(140, 90, w, 910); g.fill(); g.stroke(); }
+  else { g.fillStyle = "#3a7ac0"; g.beginPath(); g.rect(140, 90, 320, 910); g.fill(); g.stroke(); g.fillStyle = "#2f66a8"; for (const y of [150, 560]) { g.beginPath(); g.roundRect(180, y, 240, 340, 12); g.fill(); g.stroke(); }
+    g.fillStyle = "#ffd84a"; g.beginPath(); g.arc(420, 560, 18, 0, 7); g.fill(); g.stroke(); }
+  g.fillStyle = "#ffffff"; g.beginPath(); g.roundRect(215, 0, 170, 90, 16); g.fill(); g.stroke(); g.font = '700 64px "Fredoka", sans-serif'; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#2f66a8"; g.fillText("KM", 300, 48);
+  g.restore(); };
+const _pulau = (g, cx, cy, sx) => { g.save(); g.fillStyle = "rgba(240,206,90,0.75)"; g.strokeStyle = "rgba(170,130,40,0.9)"; g.lineWidth = 6; g.beginPath();
+  for (let k = 0; k < 16; k++) { const a = k / 16 * 6.283, r = 1 + 0.22 * Math.sin(k * 2.3) + 0.12 * Math.cos(k * 3.7); g.lineTo(cx + Math.cos(a) * 120 * r * sx, cy + Math.sin(a) * 70 * r * sx); } g.closePath(); g.fill(); g.stroke();
+  // pohon kelapa mini (biar jadi "pulau")
+  g.strokeStyle = "#7a4a22"; g.lineWidth = 9 * sx; g.beginPath(); g.moveTo(cx + 10 * sx, cy + 10 * sx); g.quadraticCurveTo(cx + 30 * sx, cy - 50 * sx, cx + 12 * sx, cy - 100 * sx); g.stroke();
+  g.fillStyle = "#3aa84a"; g.strokeStyle = "#14101a"; g.lineWidth = 4; for (const a of [-2.6, -1.9, -1.2, -0.5, 0.2]) { g.beginPath(); g.ellipse(cx + 12 * sx + Math.cos(a) * 38 * sx, cy - 100 * sx + Math.sin(a) * 22 * sx, 40 * sx, 11 * sx, a, 0, 7); g.fill(); g.stroke(); }
+  g.restore(); };
+export const fxPulau = (p) => { _pulau(p.g, 300, 900, 1.6); };
+export const fxKasurJemur = (p, hit = 0, t = 0) => { const g = p.g; g.save(); _o(g);
+  const dx = hit ? 10 * Math.sin(t * 2.1) : 0; g.translate(dx, 0);
+  g.fillStyle = "#f2eee6"; g.beginPath(); g.roundRect(60, 180, 480, 640, 40); g.fill(); g.stroke();
+  g.fillStyle = "#8ab8e8"; for (let y = 240; y < 800; y += 80) for (let x = 110; x < 520; x += 80) { g.beginPath(); g.arc(x + ((y / 80) % 2) * 40, y, 10, 0, 7); g.fill(); }
+  _pulau(g, 300, 520, 1.5);
+  if (hit) { g.fillStyle = "rgba(220,210,190,0.7)"; for (let k = 0; k < 7; k++) { const a = k * 0.9 + t * 0.2, r = 40 + ((t * 7 + k * 23) % 160); g.beginPath(); g.arc(300 + Math.cos(a) * (200 + r), 500 + Math.sin(a) * (150 + r * 0.5), 22 + k % 3 * 8, 0, 7); g.fill(); } }
+  g.restore(); };
+export const fxSapuLidi = (p, ang = 0) => { const g = p.g; g.save(); g.translate(300, 560); g.rotate(ang); g.lineCap = "round";
+  g.strokeStyle = "#d8322f"; g.lineWidth = 26; g.beginPath(); g.moveTo(-14, -60); g.lineTo(14, -60); g.stroke();
+  g.strokeStyle = "#c8a050"; g.lineWidth = 5; for (let i = -12; i <= 12; i++) { g.beginPath(); g.moveTo(i * 2, -60); g.lineTo(i * 13, -480); g.stroke(); }
+  g.strokeStyle = "#8a6a3a"; g.lineWidth = 16; g.beginPath(); g.moveTo(0, -60); g.lineTo(0, 40); g.stroke(); g.restore(); };
+export const fxGayung = (p) => { const g = p.g; g.save(); _o(g); g.fillStyle = "#ff8a2a"; g.beginPath(); g.moveTo(170, 520); g.lineTo(380, 520); g.lineTo(355, 720); g.lineTo(195, 720); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#e06a12"; g.beginPath(); g.roundRect(370, 560, 170, 46, 20); g.fill(); g.stroke(); g.restore(); };
+export const fxCtak = (p, t = 0) => { const g = p.g; g.save(); const k = Math.min(1, t / 4), s = 0.6 + 0.5 * k; g.translate(300, 500); g.scale(s, s); g.rotate(-0.1);
+  g.fillStyle = "#ffe14a"; g.strokeStyle = "#14101a"; g.lineWidth = 10; g.beginPath(); for (let i = 0; i < 20; i++) { const a = i * Math.PI / 10, r = i % 2 ? 150 : 250; g.lineTo(Math.cos(a) * r, Math.sin(a) * r * 0.8); } g.closePath(); g.fill(); g.stroke();
+  g.font = '700 120px "Fredoka", sans-serif'; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 16; g.strokeText("CTAK!", 0, 6); g.fillStyle = "#ff3b3b"; g.fillText("CTAK!", 0, 6); g.restore(); };
