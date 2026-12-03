@@ -98,7 +98,8 @@
 `civA civB civC workA workB komik handuk rapi batik batikRun pengantin tante istri pejuang kartini bayi galau santai zainuddin santaiSweat hrd genit bule darman flanel sarung gunungA gunungU ujang ibuPasar asepKoki ibuDaster teman asepParkir darmanMotor ujangGorengan darmanKoko asepHoodie ibuDasterUngu darmanJeans ibuGamis asepMartabak asepJas darmanBatikUngu ibuKebayaHijau rina ibuMasker darmanSantai asepKurir asepMudik asepLapis darmanPetugas ibuKardigan asepPemandu buleTuris darmanPantai ibuPantai`
 
 ## Gaya rambut Asep (opsi `hairStyle`, 3 Des 2026)
-Tambahkan `hairStyle: "<nama>"` di outfit (atau `opts.hairStyle`). Kalau `hairStyle` diisi, peci otomatis tidak digambar. Contoh gambar: `panduan/contoh-rambut-asep.png`.
+Tambahkan `hairStyle: "<nama>"` di outfit (atau `opts.hairStyle`). Contoh gambar: `panduan/contoh-rambut-asep.png`.
+- **Dengan peci** (`peci: true` + `hairStyle`): bawaannya rambut tertutup peci, hanya pinggirnya yang kelihatan. Tambah `hairPop: true` supaya rambut nyembul dari peci (buat lucu). Lepas peci di tengah adegan: `opts.noPeci = 1`. Contoh: `panduan/contoh-rambut-asep-peci.png`.
 - `jambul`: jambul tinggi melengkung (gaya rockabilly/sok keren)
 - `mohawk`: sirip di tengah kepala (anak band/punk)
 - `belahTengah`: belah tengah ala oppa Korea

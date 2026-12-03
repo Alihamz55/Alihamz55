@@ -617,7 +617,7 @@ export const romanFront = (p, key, opts = {}) => {
     for (const [dx, dy, rot, c] of [[-0.75, 0.15, -0.9, "#3f8a3a"], [-0.35, -0.25, -0.4, "#5aa848"], [0.05, -0.38, 0.05, "#3f8a3a"], [0.45, -0.25, 0.45, "#6ab850"], [0.8, 0.12, 0.9, "#4a9a40"]]) {
       const x = cx + dx * H.a, y = top + dy * H.b; p.g.save(); p.g.translate(x, y); p.g.rotate(rot); p.ell(0, 0, 0.16 * H.a, 0.36 * H.b, c, ow * 0.5); p.g.restore();
       p.stroke([[x, y + 0.3 * H.b], [x + Math.sin(rot) * 0.3 * H.b, y - 0.25 * H.b]], 1.4 * u, "#1f4a1c"); } }
-  if (O.hairStyle || opts.hairStyle) { // gaya rambut tambahan (contoh: jambul, mohawk, belahTengah, spiky, kuncir, keriting, poniSamping, cepak)
+  const hairFn = () => { // gaya rambut tambahan (contoh: jambul, mohawk, belahTengah, spiky, kuncir, keriting, poniSamping, cepak)
     const st = opts.hairStyle || O.hairStyle, col = O.hair || "#2a1a10", hi = mix(col, "#ffffff", 0.4), dk = mix(col, "#000000", 0.35), lw = ow * 0.75, d = facing || 1, A = H.a, B = H.b;
     const P = (pts) => pts.map(([x, y]) => [cx + x * A * d, hc + y * B]);
     const smooth = (pts, k = 3) => { let q = pts; for (let n = 0; n < k; n++) { const r = []; for (let i = 0; i < q.length; i++) { const a = q[i], b = q[(i + 1) % q.length]; r.push([0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]], [0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]]); } q = r; } return q; };
@@ -652,8 +652,11 @@ export const romanFront = (p, key, opts = {}) => {
       p.poly(pts, col, lw); p.clip(pts, () => { for (let i = 0; i < 46; i++) p.dot(cx + (((i * 0.618) % 1) * 1.9 - 0.95) * A, hc - (0.6 + ((i * 0.37) % 1) * 0.5) * B, 1.3 * u, mix(col, "#ffffff", 0.22)); p.stroke(P([[-0.75, -1.02], [0.75, -1.02]]), 0.06 * B, hi); });
 
     }
+  };
+  if (O.hairStyle || opts.hairStyle) { // gaya rambut tambahan. Pakai peci: rambut tertutup (hanya pinggir) kecuali hairPop = rambut nyembul dari peci
+    if (O.peci && !opts.noPeci && !opts.afro && !(O.hairPop || opts.hairPop)) p.clip(ellPts(cx, hc - 0.02 * H.b, 1.08 * H.a, 1.07 * H.b, 0, 360, 0, 48), hairFn); else hairFn();
   }
-  if (O.peci && !opts.afro && !O.motoHelm && !(O.hairStyle || opts.hairStyle)) { const top = hc - 1.2 * H.b; p.poly(rrect(cx - 0.66 * H.a, top - 0.02 * H.b, cx + 0.66 * H.a, top + 0.5 * H.b, 6 * u), O.peciCol || "#101018", ow * 0.6); p.band([[cx - 0.64 * H.a, top + 0.4 * H.b], [cx + 0.64 * H.a, top + 0.4 * H.b]], "#e2b04a", 3 * u, 0); }
+  if (O.peci && !opts.afro && !O.motoHelm && !opts.noPeci) { const top = hc - 1.2 * H.b; p.poly(rrect(cx - 0.66 * H.a, top - 0.02 * H.b, cx + 0.66 * H.a, top + 0.5 * H.b, 6 * u), O.peciCol || "#101018", ow * 0.6); p.band([[cx - 0.64 * H.a, top + 0.4 * H.b], [cx + 0.64 * H.a, top + 0.4 * H.b]], "#e2b04a", 3 * u, 0); }
   if (O.bedhead) for (let i = 0; i < 7; i++) { const a = rad(-160 + i * 23), x0 = cx + Math.cos(a) * H.a * 0.85, y0 = hc + Math.sin(a) * H.b * 0.88, x1 = cx + Math.cos(a + (i % 2 ? 0.25 : -0.2)) * H.a * 1.28, y1 = hc + Math.sin(a + (i % 2 ? 0.25 : -0.2)) * H.b * 1.3;
     p.poly([[x0 - 9 * u, y0], [x1, y1], [x0 + 9 * u, y0]], O.hair, 2.4 * u); }
   if (O.wet) for (let i = 0; i < 4; i++) p.ell(cx + (i - 1.5) * 26 * u, hc - 0.7 * H.b + (i % 2) * 12 * u, 3.5 * u, 6 * u, "#9fd4ff", 1.6 * u);
