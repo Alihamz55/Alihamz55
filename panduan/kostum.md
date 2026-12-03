@@ -96,3 +96,15 @@
 ## Outfit yang sudah ada di `roman.js` (bisa jadi dasar varian baru)
 
 `civA civB civC workA workB komik handuk rapi batik batikRun pengantin tante istri pejuang kartini bayi galau santai zainuddin santaiSweat hrd genit bule darman flanel sarung gunungA gunungU ujang ibuPasar asepKoki ibuDaster teman asepParkir darmanMotor ujangGorengan darmanKoko asepHoodie ibuDasterUngu darmanJeans ibuGamis asepMartabak asepJas darmanBatikUngu ibuKebayaHijau rina ibuMasker darmanSantai asepKurir asepMudik asepLapis darmanPetugas ibuKardigan asepPemandu buleTuris darmanPantai ibuPantai`
+
+## Gaya rambut Asep (opsi `hairStyle`, 3 Des 2026)
+Tambahkan `hairStyle: "<nama>"` di outfit (atau `opts.hairStyle`). Kalau `hairStyle` diisi, peci otomatis tidak digambar. Contoh gambar: `panduan/contoh-rambut-asep.png`.
+- `jambul`: jambul tinggi melengkung (gaya rockabilly/sok keren)
+- `mohawk`: sirip di tengah kepala (anak band/punk)
+- `belahTengah`: belah tengah ala oppa Korea
+- `spiky`: duri-duri ala anime (cocok untuk adegan "mode serius")
+- `kuncir`: kuncir atas/man bun dengan karet merah (anak senja, seniman)
+- `keriting`: keriting kecil-kecil
+- `poniSamping`: poni lempar ke samping (galau/emo)
+- `cepak`: potongan pendek rata (tentara, habis potong rambut)
+Rambut boleh dipakai bergantian, tapi tetap ganti kostum tiap video.

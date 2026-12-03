@@ -1,0 +1,20 @@
+<!doctype html><html><body style="margin:0;background:#f3ead8"><canvas id="c" width="1800" height="1500"></canvas>
+<script type="module">
+// Lembar contoh gaya rambut Asep (opsi outfit hairStyle di roman.js)
+import * as T from './toon.js';
+const c=document.getElementById('c'), g=c.getContext('2d');
+g.fillStyle="#f3ead8"; g.fillRect(0,0,1800,1500);
+const asep={ tunic:"#3a7ad8", skin:"#d9a07a", hair:"#2a1a10", arms:"#d9a07a", legs:"#3a3f52", pants:"#3a3f52" };
+const gaya=[["(lama) Peci","peci"],["Jambul","jambul"],["Mohawk","mohawk"],["Belah Tengah","belahTengah"],["Spiky Anime","spiky"],["Kuncir Atas","kuncir"],["Keriting","keriting"],["Poni Samping","poniSamping"],["Cepak","cepak"]];
+const ex=["laugh","smile","grin","shock","grin","laugh","smile","whistle","stern"];
+const S=+(new URLSearchParams(location.search).get('s')||0.62), DY=+(new URLSearchParams(location.search).get('dy')||0);
+gaya.forEach(([nama,st],i)=>{ const col=i%3, row=Math.floor(i/3);
+  g.save(); g.beginPath(); g.rect(col*600,row*500,600,500); g.clip();
+  g.translate(col*600+300, row*500+DY); g.scale(S,S); g.translate(-300,0);
+  const p=new T.Pen(g); const O=st==="peci"?{...asep,peci:true}:{...asep,hairStyle:st};
+  try{ T.romanFront(p,O,{seed:3,expr:ex[i],L:'down',R:'down',blink:0}); }catch(e){ console.log(st,e.message) }
+  g.restore();
+  g.fillStyle="#fffaf0"; g.fillRect(col*600+120,row*500+440,360,58); g.fillStyle="#1a1410"; g.font="bold 40px sans-serif"; g.textAlign="center"; g.fillText((i)+". "+nama, col*600+300, row*500+485);
+});
+window.ready=true;
+</script></body></html>

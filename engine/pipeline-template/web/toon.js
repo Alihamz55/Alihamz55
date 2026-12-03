@@ -3101,7 +3101,43 @@ export const romanFront = (p, key, opts = {}) => {
     for (const [dx, dy, rot, c] of [[-0.75, 0.15, -0.9, "#3f8a3a"], [-0.35, -0.25, -0.4, "#5aa848"], [0.05, -0.38, 0.05, "#3f8a3a"], [0.45, -0.25, 0.45, "#6ab850"], [0.8, 0.12, 0.9, "#4a9a40"]]) {
       const x = cx + dx * H.a, y = top + dy * H.b; p.g.save(); p.g.translate(x, y); p.g.rotate(rot); p.ell(0, 0, 0.16 * H.a, 0.36 * H.b, c, ow * 0.5); p.g.restore();
       p.stroke([[x, y + 0.3 * H.b], [x + Math.sin(rot) * 0.3 * H.b, y - 0.25 * H.b]], 1.4 * u, "#1f4a1c"); } }
-  if (O.peci && !opts.afro && !O.motoHelm) { const top = hc - 1.2 * H.b; p.poly(rrect(cx - 0.66 * H.a, top - 0.02 * H.b, cx + 0.66 * H.a, top + 0.5 * H.b, 6 * u), O.peciCol || "#101018", ow * 0.6); p.band([[cx - 0.64 * H.a, top + 0.4 * H.b], [cx + 0.64 * H.a, top + 0.4 * H.b]], "#e2b04a", 3 * u, 0); }
+  if (O.hairStyle || opts.hairStyle) { // gaya rambut tambahan (contoh: jambul, mohawk, belahTengah, spiky, kuncir, keriting, poniSamping, cepak)
+    const st = opts.hairStyle || O.hairStyle, col = O.hair || "#2a1a10", hi = mix(col, "#ffffff", 0.4), dk = mix(col, "#000000", 0.35), lw = ow * 0.75, d = facing || 1, A = H.a, B = H.b;
+    const P = (pts) => pts.map(([x, y]) => [cx + x * A * d, hc + y * B]);
+    const smooth = (pts, k = 3) => { let q = pts; for (let n = 0; n < k; n++) { const r = []; for (let i = 0; i < q.length; i++) { const a = q[i], b = q[(i + 1) % q.length]; r.push([0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]], [0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]]); } q = r; } return q; };
+    const blob = (pts, c = col) => { const s = smooth(P(pts)); p.poly(s, c, lw); return s; };
+    if (st === "jambul") { // jambul tinggi melengkung ke depan (gaya rockabilly)
+      const s = blob([[-0.95, -0.45], [-0.85, -1.05], [-0.35, -1.55], [0.35, -1.75], [1.0, -1.5], [1.05, -1.15], [0.7, -1.2], [0.55, -0.95], [0.2, -0.85], [0.95, -0.5]]);
+      p.clip(s, () => { p.stroke(curve(...P([[-0.55, -1.0], [0, -1.6], [0.75, -1.4]])), 0.1 * B, hi); for (const k of [-0.3, 0.1, 0.5]) p.stroke(curve(...P([[k - 0.4, -0.7], [k, -1.4], [k + 0.45, -1.45]])), 1.6 * u, dk); });
+    } else if (st === "mohawk") { // mohawk: sirip tebal di tengah kepala
+      const sp = [[-0.42, -0.85]], fins = [[-0.5, -1.35], [-0.28, -1.62], [0.0, -1.78], [0.3, -1.62], [0.52, -1.35]], bs = [[-0.3, -1.15], [-0.1, -1.3], [0.18, -1.3], [0.36, -1.15]];
+      for (let i = 0; i < fins.length; i++) { sp.push(fins[i]); if (i < bs.length) sp.push(bs[i]); } sp.push([0.42, -0.85]);
+      const pts = P(sp); p.poly(pts, col, lw); p.clip(pts, () => { p.stroke(curve(...P([[-0.35, -1.15], [0, -1.55], [0.35, -1.2]])), 0.07 * B, hi); for (const k of [-0.2, 0, 0.2]) p.stroke(P([[k, -0.95], [k * 1.4, -1.5]]), 1.5 * u, dk); });
+    } else if (st === "belahTengah") { // rambut belah tengah ala oppa Korea (curtain)
+      for (const sd of [-1, 1]) { const s = smooth([[cx, hc - 1.12 * B], [cx + sd * 0.7 * A, hc - 1.05 * B], [cx + sd * 1.05 * A, hc - 0.6 * B], [cx + sd * 1.0 * A, hc - 0.2 * B], [cx + sd * 0.72 * A, hc - 0.42 * B], [cx + sd * 0.35 * A, hc - 0.5 * B], [cx + sd * 0.08 * A, hc - 0.85 * B]]);
+        p.poly(s, col, lw); p.clip(s, () => { p.stroke(curve([cx + sd * 0.15 * A, hc - 1.0 * B], [cx + sd * 0.6 * A, hc - 0.95 * B], [cx + sd * 0.85 * A, hc - 0.5 * B]), 0.07 * B, hi); p.stroke(curve([cx + sd * 0.1 * A, hc - 0.9 * B], [cx + sd * 0.45 * A, hc - 0.7 * B], [cx + sd * 0.55 * A, hc - 0.48 * B]), 1.5 * u, dk); }); }
+    } else if (st === "spiky") { // duri-duri ala anime
+      const sp = [[-1.0, -0.4]]; const tips = [[-1.25, -0.72], [-1.05, -1.3], [-0.55, -1.62], [0.05, -1.78], [0.62, -1.6], [1.1, -1.28], [1.28, -0.72]], bases = [[-0.95, -0.85], [-0.7, -1.2], [-0.25, -1.32], [0.35, -1.32], [0.78, -1.2], [0.98, -0.85]];
+      for (let i = 0; i < tips.length; i++) { sp.push(tips[i]); if (i < bases.length) sp.push(bases[i]); } sp.push([1.0, -0.4]);
+      const pts = P(sp); p.poly(pts, col, lw); p.clip(pts, () => p.stroke(curve(...P([[-0.6, -0.95], [0, -1.4], [0.6, -1.0]])), 0.08 * B, hi));
+    } else if (st === "kuncir") { // man bun / kuncir atas
+      p.ell(cx - 0.05 * A * d, hc - 1.28 * B, 0.36 * A, 0.28 * B, col, lw); p.stroke(curve([cx - 0.25 * A, hc - 1.38 * B], [cx - 0.05 * A, hc - 1.5 * B], [cx + 0.2 * A, hc - 1.4 * B]), 0.05 * B, hi);
+      p.band([[cx - 0.28 * A, hc - 1.04 * B], [cx + 0.18 * A, hc - 1.04 * B]], "#d8322f", 0.08 * B, 1.4 * u);
+      for (const k of [-0.6, -0.2, 0.2, 0.6]) p.stroke(curve([cx + k * A, hc - 0.45 * B], [cx + k * 0.6 * A, hc - 0.85 * B], [cx - 0.05 * A, hc - 1.05 * B]), 1.4 * u, dk);
+    } else if (st === "keriting") { // keriting kecil-kecil (kribo mini)
+      const cs = []; for (let r = 0; r < 3; r++) for (let i = 0; i < 9 - r * 2; i++) { const t = (i + 0.5) / (9 - r * 2), a = Math.PI * (1.08 + 0.84 * t); cs.push([cx + Math.cos(a) * (0.98 - r * 0.28) * A, hc - 0.2 * B + Math.sin(a) * (1.02 - r * 0.25) * B - r * 0.08 * B]); }
+      for (const [x, y] of cs) p.ell(x, y, 0.2 * A, 0.18 * B, col, lw * 0.8);
+      for (const [x, y] of cs) p.stroke(curve([x - 0.08 * A, y - 0.02 * B], [x, y - 0.1 * B], [x + 0.08 * A, y - 0.02 * B]), 1.6 * u, hi);
+    } else if (st === "poniSamping") { // poni lempar ke samping (emo / anak band)
+      const s = blob([[-1.02, -0.5], [-0.95, -1.05], [-0.2, -1.25], [0.6, -1.15], [1.05, -0.85], [1.1, -0.35], [0.85, -0.55], [0.55, -0.3], [0.45, -0.52], [0.05, -0.55], [-0.5, -0.6]]);
+      p.clip(s, () => { p.stroke(curve(...P([[-0.7, -0.95], [0.1, -1.1], [0.85, -0.75]])), 0.08 * B, hi); for (const k of [-0.4, 0, 0.4]) p.stroke(curve(...P([[k - 0.3, -1.05], [k + 0.2, -0.85], [k + 0.55, -0.5]])), 1.6 * u, dk); });
+    } else if (st === "cepak") { // cepak / potongan tentara: atas rata dan pendek
+      const pts = smooth(P([[-1.0, -0.4], [-1.0, -0.9], [-0.82, -1.1], [0.82, -1.1], [1.0, -0.9], [1.0, -0.4], [0.75, -0.55], [-0.75, -0.55]]), 2);
+      p.poly(pts, col, lw); p.clip(pts, () => { for (let i = 0; i < 46; i++) p.dot(cx + (((i * 0.618) % 1) * 1.9 - 0.95) * A, hc - (0.6 + ((i * 0.37) % 1) * 0.5) * B, 1.3 * u, mix(col, "#ffffff", 0.22)); p.stroke(P([[-0.75, -1.02], [0.75, -1.02]]), 0.06 * B, hi); });
+
+    }
+  }
+  if (O.peci && !opts.afro && !O.motoHelm && !(O.hairStyle || opts.hairStyle)) { const top = hc - 1.2 * H.b; p.poly(rrect(cx - 0.66 * H.a, top - 0.02 * H.b, cx + 0.66 * H.a, top + 0.5 * H.b, 6 * u), O.peciCol || "#101018", ow * 0.6); p.band([[cx - 0.64 * H.a, top + 0.4 * H.b], [cx + 0.64 * H.a, top + 0.4 * H.b]], "#e2b04a", 3 * u, 0); }
   if (O.bedhead) for (let i = 0; i < 7; i++) { const a = rad(-160 + i * 23), x0 = cx + Math.cos(a) * H.a * 0.85, y0 = hc + Math.sin(a) * H.b * 0.88, x1 = cx + Math.cos(a + (i % 2 ? 0.25 : -0.2)) * H.a * 1.28, y1 = hc + Math.sin(a + (i % 2 ? 0.25 : -0.2)) * H.b * 1.3;
     p.poly([[x0 - 9 * u, y0], [x1, y1], [x0 + 9 * u, y0]], O.hair, 2.4 * u); }
   if (O.wet) for (let i = 0; i < 4; i++) p.ell(cx + (i - 1.5) * 26 * u, hc - 0.7 * H.b + (i % 2) * 12 * u, 3.5 * u, 6 * u, "#9fd4ff", 1.6 * u);
