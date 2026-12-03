@@ -656,7 +656,11 @@ export const romanFront = (p, key, opts = {}) => {
   if (O.hairStyle || opts.hairStyle) { // gaya rambut tambahan. Pakai peci: rambut tertutup (hanya pinggir) kecuali hairPop = rambut nyembul dari peci
     if (O.peci && !opts.noPeci && !opts.afro && !(O.hairPop || opts.hairPop)) p.clip(ellPts(cx, hc - 0.02 * H.b, 1.08 * H.a, 1.07 * H.b, 0, 360, 0, 48), hairFn); else hairFn();
   }
-  if (O.peci && !opts.afro && !O.motoHelm && !opts.noPeci) { const top = hc - 1.2 * H.b; p.poly(rrect(cx - 0.66 * H.a, top - 0.02 * H.b, cx + 0.66 * H.a, top + 0.5 * H.b, 6 * u), O.peciCol || "#101018", ow * 0.6); p.band([[cx - 0.64 * H.a, top + 0.4 * H.b], [cx + 0.64 * H.a, top + 0.4 * H.b]], "#e2b04a", 3 * u, 0); }
+  if (O.peci && !opts.afro && !O.motoHelm && !opts.noPeci) { // peciSize: 1 = ukuran lama, 1.3 = besar
+    const k = opts.peciSize || O.peciSize || 1, bot = hc - (0.72 - 0.3 * (k - 1)) * H.b, ht = 0.52 * k * H.b, w = 0.66 * (1 + 0.6 * (k - 1)) * H.a, top = bot - ht, col = O.peciCol || "#101018";
+    const pp = rrect(cx - w, top, cx + w, bot, (6 + 4 * (k - 1)) * u); p.poly(pp, col, ow * 0.6);
+    if (k > 1) p.clip(pp, () => p.stroke([[cx - 0.75 * w, top + 0.22 * ht], [cx + 0.1 * w, top + 0.16 * ht]], 0.08 * ht, "rgba(255,255,255,0.13)"));
+    p.band([[cx - 0.97 * w, bot - 0.2 * ht], [cx + 0.97 * w, bot - 0.2 * ht]], "#e2b04a", 3 * u * (1 + 0.5 * (k - 1)), 0); }
   if (O.bedhead) for (let i = 0; i < 7; i++) { const a = rad(-160 + i * 23), x0 = cx + Math.cos(a) * H.a * 0.85, y0 = hc + Math.sin(a) * H.b * 0.88, x1 = cx + Math.cos(a + (i % 2 ? 0.25 : -0.2)) * H.a * 1.28, y1 = hc + Math.sin(a + (i % 2 ? 0.25 : -0.2)) * H.b * 1.3;
     p.poly([[x0 - 9 * u, y0], [x1, y1], [x0 + 9 * u, y0]], O.hair, 2.4 * u); }
   if (O.wet) for (let i = 0; i < 4; i++) p.ell(cx + (i - 1.5) * 26 * u, hc - 0.7 * H.b + (i % 2) * 12 * u, 3.5 * u, 6 * u, "#9fd4ff", 1.6 * u);

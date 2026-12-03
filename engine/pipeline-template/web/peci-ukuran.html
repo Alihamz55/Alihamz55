@@ -1,0 +1,14 @@
+<!doctype html><html><body style="margin:0"><canvas id="c" width="1800" height="1000"></canvas>
+<script type="module">
+// Perbandingan ukuran peci Asep (opsi peciSize)
+import * as T from './toon.js';
+const c=document.getElementById('c'), g=c.getContext('2d'); g.fillStyle="#f3ead8"; g.fillRect(0,0,1800,1000);
+const asep={ tunic:"#3a7ad8", skin:"#d9a07a", hair:"#2a1a10", arms:"#d9a07a", legs:"#3a3f52", pants:"#3a3f52", peci:true };
+const sz=[1,1.2,1.35,1.5], nm=["Lama (1)","Sedang (1.2)","Besar (1.35)","Jumbo (1.5)"];
+[0,1].forEach(row=>sz.forEach((k,i)=>{ g.save(); g.beginPath(); g.rect(i*450,row*500,450,500); g.clip();
+  g.translate(i*450+225,row*500-40); g.scale(1.0,1.0); g.translate(-300,0);
+  const O=row? {...asep,hairStyle:"belahTengah"}:asep;
+  T.romanFront(new T.Pen(g),O,{seed:3,expr:["smile","laugh","grin","shock"][i],L:'down',R:'down',blink:0,peciSize:k}); g.restore();
+  g.fillStyle="#fffaf0"; g.fillRect(i*450+75,row*500+440,300,54); g.fillStyle="#1a1410"; g.font="bold 36px sans-serif"; g.textAlign="center"; g.fillText(nm[i],i*450+225,row*500+480); }));
+window.ready=true;
+</script></body></html>

@@ -99,7 +99,7 @@
 
 ## Gaya rambut Asep (opsi `hairStyle`, 3 Des 2026)
 Tambahkan `hairStyle: "<nama>"` di outfit (atau `opts.hairStyle`). Contoh gambar: `panduan/contoh-rambut-asep.png`.
-- **Dengan peci** (`peci: true` + `hairStyle`): bawaannya rambut tertutup peci, hanya pinggirnya yang kelihatan. Tambah `hairPop: true` supaya rambut nyembul dari peci (buat lucu). Lepas peci di tengah adegan: `opts.noPeci = 1`. Contoh: `panduan/contoh-rambut-asep-peci.png`.
+- **Dengan peci** (`peci: true` + `hairStyle`): bawaannya rambut tertutup peci, hanya pinggirnya yang kelihatan. Tambah `hairPop: true` supaya rambut nyembul dari peci (buat lucu). Lepas peci di tengah adegan: `opts.noPeci = 1`. Ukuran peci: `peciSize` (1 = lama, 1.2 sedang, 1.35 besar, 1.5 jumbo), contoh `panduan/contoh-ukuran-peci.png`. Contoh: `panduan/contoh-rambut-asep-peci.png`.
 - `jambul`: jambul tinggi melengkung (gaya rockabilly/sok keren)
 - `mohawk`: sirip di tengah kepala (anak band/punk)
 - `belahTengah`: belah tengah ala oppa Korea
