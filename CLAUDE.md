@@ -38,6 +38,12 @@ Setiap kali menulis naskah, ide, atau materi komedi, **ikuti `panduan/master-com
 - **Aturan konten di atas tetap berlaku.** Panduan ini tidak membolehkan humor politik nyata, lelucon soal tragedi, atau merek.
 - Durasi tetap mengikuti format video: cerita maksimal 52 detik.
 
+## Menuju monetisasi (wajib, mulai 3 Des 2026)
+
+- Sebelum menulis naskah atau ide, isi **brief** di `panduan/brief-video.md`: tujuan (subscribe/share/tonton ulang), penonton, emosi, **3 opsi hook** (pilih 1 dan beri alasan), contoh video sukses, CTA, larangan. Tampilkan brief singkat di awal usulan.
+- Baca `panduan/data-video.md` dulu. Pengguna mengisi angka 48 jam setelah upload. Sebut pola yang menang dan kalah, lalu sesuaikan ide.
+- Target realistis: jalur 500 subscriber (3 juta views Shorts per 90 hari, aturannya tidak berubah). Syarat iklan naik mulai 1 Feb 2027 (8.000 jam / 20 juta views Shorts). Kompilasi panjang dipakai untuk jam tonton.
+
 ## Kostum baru setiap video (wajib)
 
 - Setiap video baru, buat **kostum baru yang cocok dengan cerita** untuk tokoh utama (minimal Asep) di `roman.js`, supaya penonton tidak bosan.
