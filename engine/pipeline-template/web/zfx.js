@@ -1680,3 +1680,28 @@ export const fxHPKecil = (p, glow = 1) => { const g = p.g; g.save(); g.translate
   g.beginPath(); g.roundRect(-110, -200, 220, 400, 30); g.fillStyle = "#1a1d22"; g.fill(); g.strokeStyle = "#14101a"; g.lineWidth = 12; g.stroke();
   g.beginPath(); g.roundRect(-92, -178, 184, 356, 18); g.fillStyle = glow ? "#bfe8d8" : "#22262e"; g.fill(); g.fillStyle = "#2f8a6a"; g.fillRect(-92, -178, 184, 50);
   g.restore(); };
+
+// Kursi cukur bagian DEPAN (dudukan merah + sandaran tangan krom + pijakan kaki): digambar di depan tokoh yang "duduk" (tokoh diturunkan SINK)
+export const fxKursiCukurDepan = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a";
+  const rr = (x, y, w, h, r, c) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = c; g.fill(); g.strokeStyle = INKC; g.lineWidth = 9; g.stroke(); };
+  rr(282, 800, 36, 150, 8, "#c8ccd4");                                   // tiang krom
+  rr(170, 930, 260, 34, 14, "#c8ccd4");                                 // kaki bundar
+  rr(110, 760, 380, 92, 26, "#c8323a"); g.fillStyle = "#e86a6a"; g.fillRect(140, 772, 320, 10);   // dudukan
+  for (const x of [70, 470]) { rr(x, 690, 60, 26, 12, "#c8ccd4"); rr(x + 18, 712, 24, 70, 6, "#a8acb4"); }   // sandaran tangan
+  rr(200, 880, 200, 22, 8, "#8a8e98");                                   // pijakan kaki
+  g.restore(); };
+
+// Mesin cukur di tangan: on=1 bergetar + garis bunyi
+export const fxMesinCukur = (p, t = 0, on = 1) => { const g = p.g; g.save(); g.translate(300 + (on ? 4 * Math.sin(t * 9) : 0), 500); g.rotate(-0.5); g.lineJoin = "round"; const INKC = "#14101a";
+  g.beginPath(); g.roundRect(-70, -190, 140, 330, 46); g.fillStyle = "#2b2b34"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 12; g.stroke();
+  g.beginPath(); g.roundRect(-78, -240, 156, 64, 12); g.fillStyle = "#d4d8e0"; g.fill(); g.stroke();
+  for (let i = -5; i <= 5; i++) { g.fillStyle = "#8a8e98"; g.fillRect(i * 13 - 3, -262, 7, 26); }
+  g.fillStyle = on ? "#7dff8a" : "#555"; g.beginPath(); g.arc(0, 40, 14, 0, 7); g.fill();
+  if (on) { g.strokeStyle = "#ffffff"; g.lineWidth = 9; g.lineCap = "round"; for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) { const r = 120 + k * 34 + (t * 6 % 20); g.beginPath(); g.arc(0, -210, r, sd > 0 ? -0.5 : Math.PI - 0.3, sd > 0 ? 0.3 : Math.PI + 0.5); g.stroke(); } }
+  g.restore(); };
+
+// Gumpalan rambut berjatuhan (t naik = jatuh)
+export const fxRambutJatuh = (p, t = 0, col = "#2a1a10") => { const g = p.g; g.save(); g.lineCap = "round"; g.strokeStyle = col; g.lineWidth = 10;
+  for (let i = 0; i < 9; i++) { const x0 = 150 + ((i * 97) % 300), y = 150 + ((t * (14 + i * 3) + i * 90) % 760), x = x0 + 30 * Math.sin(t * 0.2 + i), a = t * 0.15 + i;
+    g.beginPath(); g.moveTo(x - 26 * Math.cos(a), y - 12 * Math.sin(a)); g.quadraticCurveTo(x, y + 14, x + 26 * Math.cos(a), y + 12 * Math.sin(a)); g.stroke(); }
+  g.restore(); };

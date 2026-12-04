@@ -22,6 +22,7 @@
 
 | Video | Asep | Pak Darman | Ibu | Lainnya |
 |---|---|---|---|---|
+| Tipisin Dikit, Kang (4 Des) | `asepRaglanCukur` (kaos raglan kuning-hitam + kain cukur biru bergaris, rambut jambul → spiky → mohawk → cepak) + `asepRaglanBasah` (cepak, basah) **baru** | `darmanPoloCepak` (polo cokelat, cepak, kacamata) **baru** | `ibuDasterBatikMalam` (daster biru batik emas, jepit pink) **baru** | Mang Ujang `ujangTukangCukur` (kemeja putih + rompi hitam + sisir, handuk merah) **baru**; opsi baru `barberCape` (+`clippings`, `noCape`), `barberVest`; FX `fxKursiCukurDepan`, `fxMesinCukur`, `fxRambutJatuh` |
 | Ibu Minta Diajarin HP (4 Des) | `asepKaosOblongAbu` (kaos oblong abu, kolor biru, rambut jambul) **baru** | `darmanKemejaPagi` (kemeja garis krem, peci, kacamata) **baru** | `ibuDasterArisan` (daster ungu bunga putih, sanggul, klip rambut kuning, kacamata) **baru** | FX baru `fxHPArisan` (layar grup arisan: klip/selfie/resep), `fxKlipRambut`, `fxHPKecil` |
 | Bapak Tidur Tapi Lagi Nonton (3 Des) | `asepPiyamaHijau` (piyama hijau garis, poni samping) **baru** | `darmanSingletMerah` (singlet, sarung merah bata, handuk kecil kuning) **baru** | `ibuDasterMasker` (daster biru bunga pink + masker wajah hijau) **baru** | FX baru `fxTVMalam` (berita/kartun/off), `fxSofaDepan` (tokoh duduk di sofa), `fxHPTidur` |
 | Sendal Jumatan (3 Des) | `asepKokoIslami` (koko biru motif islami, peci beludru super tinggi 1.4, rambut belah tengah) | `darmanKokoKrem` (koko krem + selempang hijau, peci 1.2) | `ibuDasterHijauJumat` (daster hijau bunga kuning) | |

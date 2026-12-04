@@ -2686,6 +2686,11 @@ export const OUTFITS = {
   asepPiyamaHijau: { tunic: "#4f9a5a", skin: "#d9a07a", hair: "#2a1a10", arms: "#4f9a5a", legs: "#3f8a4a", pants: "#3f8a4a", stripes: "#dff2c8", hairStyle: "poniSamping" },
   darmanSingletMerah: { tunic: "#f6f3ec", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#9a3a2a", plaid: "#5a1e16", moustache: "#3a2a20", neckTowel: "#ffd84a" },
   ibuDasterMasker: { tunic: "#3a5aa0", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#3a5aa0", floral: "#ffc0d8", bun: true, faceMask: "#b8dc9a" },
+  asepRaglanCukur: { tunic: "#f2c232", skin: "#d9a07a", hair: "#2a1a10", arms: "#2b2b30", legs: "#d9a07a", pants: "#2b2b30", hairStyle: "jambul", barberCape: "#3a6ab8", capeStripe: "#e8eef8" },
+  ujangTukangCukur: { tunic: "#f4f1ea", skin: "#c99067", hair: "#1e1714", arms: "#f4f1ea", legs: "#3a3f52", pants: "#3a3f52", moustache: "#2a1d18", barberVest: "#2b2b34", neckTowel: "#d84a4a" },
+  darmanPoloCepak: { tunic: "#8a5a32", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#3a3a40", pants: "#3a3a40", moustache: "#3a2a20", glasses: true, hairStyle: "cepak" },
+  ibuDasterBatikMalam: { tunic: "#2a4a8a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#2a4a8a", batik: "#e2b04a", bun: true, glasses: true, flowerClip: "#ff8ac0" },
+  asepRaglanBasah: { tunic: "#f2c232", skin: "#d9a07a", hair: "#2a1a10", arms: "#2b2b30", legs: "#d9a07a", pants: "#2b2b30", hairStyle: "cepak", wet: true },
   asepKaosOblongAbu: { tunic: "#9aa2ac", skin: "#d9a07a", hair: "#2a1a10", arms: "#d9a07a", legs: "#d9a07a", pants: "#3a5aa0", hairStyle: "jambul" },
   ibuDasterArisan: { tunic: "#7a4aa8", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#7a4aa8", floral: "#ffffff", bun: true, glasses: true, flowerClip: "#ffd84a" },
   darmanKemejaPagi: { tunic: "#e8dcc0", skin: "#dca27a", hair: "#4e4844", arms: "#e8dcc0", legs: "#5a4a3a", pants: "#5a4a3a", stripes: "#c8a878", peci: true, moustache: "#3a2a20", glasses: true },
@@ -3026,6 +3031,22 @@ export const romanFront = (p, key, opts = {}) => {
     p.ell(sx, sy, 13 * u, 13 * u, "#e6c068", 2.2 * u);
     p.inkRing(sp, ow, thick);
   }
+  if (O.barberVest) { // rompi tukang cukur: terbuka di depan + sisir di saku dada
+    for (const sd of [-1, 1]) { const vp = [[tcx + sd * 0.16 * T.a, chin + 0.04 * HH], [tcx + sd * 0.9 * T.a, chin + 0.1 * HH], [tcx + sd * 1.0 * T.a, torsoBot + 0.04 * HH], [tcx + sd * 0.18 * T.a, torsoBot + 0.08 * HH]];
+      p.poly(vp, O.barberVest, 1.8 * u); }
+    p.poly(rrect(tcx - 0.62 * T.a, chin + 0.3 * HH, tcx - 0.3 * T.a, chin + 0.42 * HH, 2 * u), mul(O.barberVest, [0.75, 0.75, 0.75]), 1.2 * u);
+    for (let k = 0; k < 5; k++) p.stroke([[tcx - 0.58 * T.a + k * 0.07 * T.a, chin + 0.18 * HH], [tcx - 0.58 * T.a + k * 0.07 * T.a, chin + 0.31 * HH]], 1.6 * u, "#e8e2d2");
+    for (const y of [0.55, 0.72]) p.dot(tcx + 0.25 * T.a, chin + y * HH, 2.4 * u, "#e2b04a"); }
+  if ((opts.barberCape || O.barberCape) && !opts.noCape) { // kain cukur: menutup badan & tangan, kerah putih, potongan rambut menempel
+    const bc = opts.barberCape || O.barberCape, top = chin + 0.04 * HH, bot = torsoBot + 0.5 * HH;
+    const cp = [[tcx - 0.42 * T.a, top], [tcx + 0.42 * T.a, top], [tcx + 1.42 * T.a, bot - 0.1 * HH], [tcx + 1.1 * T.a, bot + 0.04 * HH], [tcx, bot], [tcx - 1.1 * T.a, bot + 0.04 * HH], [tcx - 1.42 * T.a, bot - 0.1 * HH]];
+    p.gradFill(cp, bc, mul(bc, [0.7, 0.7, 0.78]), light);
+    p.clip(cp, () => { for (let k = -6; k <= 6; k++) p.band([[tcx + k * 0.24 * T.a, top - 0.1 * HH], [tcx + k * 0.36 * T.a, bot + 0.2 * HH]], O.capeStripe || "#ffffff", 0.05 * HH, 0);
+      const n = Math.round((opts.clippings || 0) * 40); for (let i = 0; i < n; i++) { const rx_ = ((i * 37) % 100) / 100, ry_ = ((i * 61) % 100) / 100;
+        const x = tcx + (rx_ - 0.5) * 2.2 * T.a, y = top + 0.15 * HH + ry_ * (bot - top - 0.2 * HH), a = i * 1.7;
+        p.stroke([[x, y], [x + Math.cos(a) * 5 * u, y + Math.sin(a) * 5 * u]], 1.8 * u, O.hair || "#2a1a10"); } });
+    p.inkRing(cp, ow * 0.8, thick);
+    p.band([[tcx - 0.5 * T.a, top + 0.02 * HH], [tcx, top + 0.08 * HH], [tcx + 0.5 * T.a, top + 0.02 * HH]], "#f4f1ea", 0.07 * HH, 1.2 * u); }
   // ---- head ----
   const [cpx, cpy] = rotAbout([cx, chin], rad(tilt), [cx, hipY]);
   const Ah = tilt + headTilt;
@@ -5015,4 +5036,29 @@ export const fxKlipRambut = (p) => { const g = p.g; g.save(); g.translate(300, 5
 export const fxHPKecil = (p, glow = 1) => { const g = p.g; g.save(); g.translate(300, 500); g.rotate(-0.12); g.lineJoin = "round";
   g.beginPath(); g.roundRect(-110, -200, 220, 400, 30); g.fillStyle = "#1a1d22"; g.fill(); g.strokeStyle = "#14101a"; g.lineWidth = 12; g.stroke();
   g.beginPath(); g.roundRect(-92, -178, 184, 356, 18); g.fillStyle = glow ? "#bfe8d8" : "#22262e"; g.fill(); g.fillStyle = "#2f8a6a"; g.fillRect(-92, -178, 184, 50);
+  g.restore(); };
+
+// Kursi cukur bagian DEPAN (dudukan merah + sandaran tangan krom + pijakan kaki): digambar di depan tokoh yang "duduk" (tokoh diturunkan SINK)
+export const fxKursiCukurDepan = (p) => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a";
+  const rr = (x, y, w, h, r, c) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = c; g.fill(); g.strokeStyle = INKC; g.lineWidth = 9; g.stroke(); };
+  rr(282, 800, 36, 150, 8, "#c8ccd4");                                   // tiang krom
+  rr(170, 930, 260, 34, 14, "#c8ccd4");                                 // kaki bundar
+  rr(110, 760, 380, 92, 26, "#c8323a"); g.fillStyle = "#e86a6a"; g.fillRect(140, 772, 320, 10);   // dudukan
+  for (const x of [70, 470]) { rr(x, 690, 60, 26, 12, "#c8ccd4"); rr(x + 18, 712, 24, 70, 6, "#a8acb4"); }   // sandaran tangan
+  rr(200, 880, 200, 22, 8, "#8a8e98");                                   // pijakan kaki
+  g.restore(); };
+
+// Mesin cukur di tangan: on=1 bergetar + garis bunyi
+export const fxMesinCukur = (p, t = 0, on = 1) => { const g = p.g; g.save(); g.translate(300 + (on ? 4 * Math.sin(t * 9) : 0), 500); g.rotate(-0.5); g.lineJoin = "round"; const INKC = "#14101a";
+  g.beginPath(); g.roundRect(-70, -190, 140, 330, 46); g.fillStyle = "#2b2b34"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 12; g.stroke();
+  g.beginPath(); g.roundRect(-78, -240, 156, 64, 12); g.fillStyle = "#d4d8e0"; g.fill(); g.stroke();
+  for (let i = -5; i <= 5; i++) { g.fillStyle = "#8a8e98"; g.fillRect(i * 13 - 3, -262, 7, 26); }
+  g.fillStyle = on ? "#7dff8a" : "#555"; g.beginPath(); g.arc(0, 40, 14, 0, 7); g.fill();
+  if (on) { g.strokeStyle = "#ffffff"; g.lineWidth = 9; g.lineCap = "round"; for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) { const r = 120 + k * 34 + (t * 6 % 20); g.beginPath(); g.arc(0, -210, r, sd > 0 ? -0.5 : Math.PI - 0.3, sd > 0 ? 0.3 : Math.PI + 0.5); g.stroke(); } }
+  g.restore(); };
+
+// Gumpalan rambut berjatuhan (t naik = jatuh)
+export const fxRambutJatuh = (p, t = 0, col = "#2a1a10") => { const g = p.g; g.save(); g.lineCap = "round"; g.strokeStyle = col; g.lineWidth = 10;
+  for (let i = 0; i < 9; i++) { const x0 = 150 + ((i * 97) % 300), y = 150 + ((t * (14 + i * 3) + i * 90) % 760), x = x0 + 30 * Math.sin(t * 0.2 + i), a = t * 0.15 + i;
+    g.beginPath(); g.moveTo(x - 26 * Math.cos(a), y - 12 * Math.sin(a)); g.quadraticCurveTo(x, y + 14, x + 26 * Math.cos(a), y + 12 * Math.sin(a)); g.stroke(); }
   g.restore(); };

@@ -582,6 +582,71 @@ class Card {
 }
 const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());
 
+// ===== PANGKAS RAMBUT (x=840), sore hujan: lantai catur, dinding toska, jendela hujan, tiang spiral, kursi cukur merah, neon (tanpa merek) =====
+const BBX = 840;
+const MCK = { floor: texM(P.checker(171, '#f4f1ea', '#2b2b30'), 1, 1), wall: texM(P.plaster(172, 175), 1, 1, '#7ac8c0'), wallLow: texM(P.planks(173), 1, 1, '#a87a52'),
+  ceil: texM(P.plaster(174, 40), 1, 1, '#ece6da'), chrome: toon({ color: '#c8ccd4' }), red: toon({ color: '#c8323a' }), redD: toon({ color: '#8a1e26' }), black: toon({ color: '#26262c' }),
+  frame: toon({ color: '#f4f1ea' }), wood: toon({ color: '#8a5a32' }), shelf: toon({ color: '#e8e2d2' }) };
+add(tbox(14, 1.0, 12, 1.0), MCK.floor, BBX, 0, -1.5, world, { cast: false });                 // lantai catur, atas y=0.5
+add(tbox(14, 4.4, 0.3, 1.6), MCK.wall, BBX, 2.7, -2.6, world);                                // dinding belakang
+add(tbox(14, 1.0, 0.1, 0.6), MCK.wallLow, BBX, 1.0, -2.42, world);                            // lambris kayu
+add(tbox(14, 0.08, 0.12, 1), MCK.frame, BBX, 1.52, -2.4, world);
+for (const sd of [-1, 1]) add(tbox(0.3, 4.4, 7, 1.6), MCK.wall, BBX + sd * 4.6, 2.7, 0.8, world);
+add(tbox(9.5, 0.14, 7, 1.2), MCK.ceil, BBX, 4.4, 0.8, world, { cast: false });
+// jendela besar kiri: jalan basah + hujan
+{ const sk = document.createElement('canvas'); sk.width = 256; sk.height = 256; const g = sk.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, '#5a6a7e'); gr.addColorStop(0.62, '#8a98a6'); gr.addColorStop(0.63, '#4a525c'); gr.addColorStop(1, '#3a4048'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 6; i++) { g.fillStyle = ['#6a7480', '#727c88', '#606a76'][i % 3]; const h = 50 + (i * 37) % 50; g.fillRect(i * 46 - 8, 160 - h, 40, h); }
+  for (let i = 0; i < 5; i++) { g.fillStyle = 'rgba(255,220,150,0.55)'; g.fillRect(14 + i * 50, 200 + (i % 2) * 14, 22, 4); }
+  plane(2.6, 1.9, new THREE.MeshBasicMaterial({ map: P.tex(sk), fog: false }), BBX - 2.4, 2.55, -2.44); }
+{ const rw = plane(2.6, 1.9, new THREE.MeshBasicMaterial({ map: rainTex, transparent: true, opacity: 0.9, depthWrite: false, fog: false }), BBX - 2.4, 2.55, -2.43); rw.userData.ndSkip = true;
+  const fg = document.createElement('canvas'); fg.width = 128; fg.height = 128; const g = fg.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 128);
+  gr.addColorStop(0, 'rgba(230,240,245,0.05)'); gr.addColorStop(1, 'rgba(230,240,245,0.4)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 30; i++) { g.fillStyle = 'rgba(255,255,255,0.5)'; g.beginPath(); g.ellipse((i * 41) % 128, (i * 67) % 128, 1.6, 2.6, 0, 0, 7); g.fill(); }
+  const em = plane(2.6, 1.9, new THREE.MeshBasicMaterial({ map: P.tex(fg), transparent: true, depthWrite: false, fog: false }), BBX - 2.4, 2.55, -2.42); em.userData.ndSkip = true; }
+for (const [w, h, x, y] of [[2.8, 0.12, -2.4, 3.55], [2.8, 0.12, -2.4, 1.56], [0.12, 2.1, -3.75, 2.55], [0.12, 2.1, -1.05, 2.55], [0.07, 1.9, -2.4, 2.55]]) add(tbox(w, h, 0.12, 1), MCK.frame, BBX + x, y, -2.38, world);
+// tiang spiral (berputar) di samping jendela
+const poleC = document.createElement('canvas'); poleC.width = 128; poleC.height = 256;
+{ const g = poleC.getContext('2d'); g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 128, 256); const cols = ['#d8323a', '#f4f1ea', '#2f5ab8', '#f4f1ea'];
+  for (let i = -8; i < 16; i++) { g.fillStyle = cols[((i % 4) + 4) % 4]; g.beginPath(); g.moveTo(0, i * 32); g.lineTo(128, i * 32 - 64); g.lineTo(128, i * 32 - 32); g.lineTo(0, i * 32 + 32); g.fill(); } }
+const poleTex = P.tex(poleC, 1, 1);
+{ cyl(0.16, 0.16, 1.2, new THREE.MeshBasicMaterial({ map: poleTex, fog: false }), BBX - 0.6, 2.75, -2.25, world, 20);
+  for (const y of [2.1, 3.4]) cyl(0.2, 0.2, 0.12, MCK.chrome, BBX - 0.6, y, -2.25, world, 16);
+  add(new THREE.SphereGeometry(0.17, 12, 8), MCK.chrome, BBX - 0.6, 3.5, -2.25, world); }
+// papan nama + poster gaya rambut buatan tangan
+plane(2.6, 0.55, basic(P.sign('PANGKAS RAMBUT', { font: 104, bg: '#f4f1ea', fg: '#c8323a', glow: '#ffffff', border: '#2f5ab8' }), { fog: false }), BBX + 1.5, 3.9, -2.43);
+{ const pc = document.createElement('canvas'); pc.width = 512; pc.height = 340; const g = pc.getContext('2d'); g.fillStyle = '#fff6e0'; g.fillRect(0, 0, 512, 340);
+  g.strokeStyle = '#3a3030'; g.lineWidth = 6; g.strokeRect(6, 6, 500, 328); g.fillStyle = '#c8323a'; g.font = 'bold 40px sans-serif'; g.textAlign = 'center'; g.fillText('PILIH GAYA', 256, 50);
+  const hs = ['#2a1a10']; for (let i = 0; i < 4; i++) { const x = 68 + i * 125, y = 170; g.fillStyle = '#e0b088'; g.beginPath(); g.arc(x, y, 42, 0, 7); g.fill(); g.fillStyle = hs[0];
+    if (i === 0) { g.beginPath(); g.ellipse(x + 6, y - 44, 44, 24, -0.3, 0, 7); g.fill(); } if (i === 1) { g.fillRect(x - 44, y - 46, 88, 20); } if (i === 2) { g.beginPath(); g.ellipse(x, y - 40, 46, 18, 0, 0, 7); g.fill(); g.fillStyle = '#e0b088'; g.fillRect(x - 3, y - 58, 6, 22); } if (i === 3) { for (let k = -3; k <= 3; k++) { g.beginPath(); g.moveTo(x + k * 12 - 6, y - 36); g.lineTo(x + k * 12, y - 70); g.lineTo(x + k * 12 + 6, y - 36); g.fill(); } }
+    g.fillStyle = '#3a3030'; g.beginPath(); g.arc(x - 14, y, 4, 0, 7); g.arc(x + 14, y, 4, 0, 7); g.fill(); g.fillStyle = '#3a3030'; g.font = 'bold 34px sans-serif'; g.fillText('ABCD'[i], x, y + 90); }
+  plane(1.5, 1.0, new THREE.MeshBasicMaterial({ map: P.tex(pc) }), BBX + 2.9, 2.55, -2.43); }
+// rak botol tanpa label + gunting & sisir di meja
+add(tbox(2.2, 0.06, 0.32, 1), MCK.shelf, BBX + 1.3, 2.25, -2.3, world);
+for (let k = 0; k < 6; k++) cyl(0.07, 0.08, 0.26 + (k % 3) * 0.06, toon({ color: ['#4aa0d8', '#f2b632', '#5aa04a', '#d8645a', '#e8e2d2', '#7a5aa6'][k] }), BBX + 0.45 + k * 0.34, 2.42, -2.3, world, 10);
+add(tbox(2.4, 0.08, 0.6, 1), MCK.wood, BBX + 1.3, 1.45, -2.05, world); add(tbox(2.4, 0.9, 0.55, 1), MCK.frame, BBX + 1.3, 0.96, -2.08, world);
+add(tbox(0.5, 0.06, 0.25, 1), MCK.black, BBX + 0.6, 1.52, -1.95, world); add(tbox(0.3, 0.12, 0.12, 1), MCK.black, BBX + 1.6, 1.55, -1.95, world);
+// neon panjang di plafon
+{ const nm = add(tbox(2.4, 0.08, 0.14, 1), glow('#f0fbff'), BBX + 0.3, 4.28, 0.2, world, { cast: false }); nm.userData.ndSkip = false;
+  const nh = add(new THREE.SphereGeometry(1.4, 16, 10), new THREE.MeshBasicMaterial({ map: P.tex(P.radial('210,240,255', 0.22)), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }), BBX + 0.3, 4.1, 0.2, world); nh.userData.ndSkip = true; nh.scale.set(1.6, 0.5, 1); }
+// kursi cukur (sandaran di belakang tokoh; dudukan di depan = fxKursiCukurDepan di story)
+const barberChair = (x, z) => {
+  cyl(0.32, 0.4, 0.12, MCK.chrome, x, 0.56, z, world, 20); cyl(0.09, 0.09, 0.5, MCK.chrome, x, 0.84, z, world, 12);
+  add(tbox(0.78, 1.15, 0.16, 1), MCK.red, x, 1.75, z - 0.3, world); add(tbox(0.8, 0.08, 0.18, 1), MCK.chrome, x, 2.36, z - 0.3, world);
+  add(tbox(0.5, 0.22, 0.12, 1), MCK.redD, x, 2.52, z - 0.28, world); };
+barberChair(BBX, -0.2); barberChair(BBX + 2.6, -0.6);
+{ const x = BBX + 2.6, z = -0.6; add(tbox(0.82, 0.18, 0.62, 1), MCK.red, x, 1.12, z, world); for (const sd of [-1, 1]) add(tbox(0.1, 0.1, 0.55, 1), MCK.chrome, x + sd * 0.44, 1.38, z + 0.02, world); }
+// bangku tunggu + koran
+add(tbox(1.8, 0.1, 0.45, 1), MCK.wood, BBX - 3.3, 1.0, -1.9, world); for (const dx of [-0.8, 0.8]) add(tbox(0.08, 0.5, 0.4, 1), MCK.black, BBX - 3.3 + dx, 0.75, -1.9, world);
+add(tbox(0.5, 0.03, 0.34, 1), toon({ color: '#e8e2d2' }), BBX - 3.6, 1.07, -1.9, world);
+
+// genangan habis hujan di depan rumah No.17 (worldAt wet: 1)
+const wetG = new THREE.Group(); world.add(wetG); wetG.visible = false;
+{ const pm = new THREE.MeshBasicMaterial({ color: '#2a3a5a', transparent: true, opacity: 0.55, depthWrite: false });
+  for (const [x, z, sx, sz] of [[-1.6, 1.6, 1.2, 0.5], [0.9, 2.1, 1.6, 0.6], [2.6, 1.3, 0.8, 0.35], [-0.2, 3.2, 2.0, 0.7]]) {
+    const m = add(new THREE.CircleGeometry(0.5, 24), pm, 240 + x, 0.535, z, wetG, { cast: false }); m.rotation.x = -Math.PI / 2; m.scale.set(sx, sz * 2, 1);
+    const hl = add(new THREE.CircleGeometry(0.5, 20), new THREE.MeshBasicMaterial({ color: '#ffe2a8', transparent: true, opacity: 0.35, depthWrite: false }), 240 + x + 0.15, 0.537, z - 0.05, wetG, { cast: false }); hl.rotation.x = -Math.PI / 2; hl.scale.set(sx * 0.25, sz * 0.4, 1); } }
+
 // ---------- render targets & post ----------
 const rtColor = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
 const rtNd = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
@@ -653,6 +718,7 @@ function worldState(S, f) {
   beamMat.opacity = 0.11 + 0.02 * Math.sin(f * 0.2);
   seaTex.offset.set((f * 0.0004) % 1, (f * 0.0011) % 1);
   rainTex.offset.y = (f * 0.045) % 1; rainTex.offset.x = (f * 0.004) % 1;
+  poleTex.offset.y = (f * 0.012) % 1; wetG.visible = !!S.wet;
   const cu = S.curtain ?? 1;
   audG.children.forEach((g) => { g.position.y = (S.laugh || 0) * Math.abs(Math.sin(f * 0.45 + g.userData.ph)) * 0.07; });
   frontCurtain.forEach((g) => { g.visible = cu < 0.999; g.position.x = g.userData.sd * cu * 5.2; });

@@ -1,6 +1,6 @@
 # Tipisin Dikit, Kang
 
-**Status:** draf ide (4 Des 2026), belum diproduksi.
+**Status:** sudah diproduksi (4 Des 2026): `video/Tipisin-Dikit-Kang-YT.mp4`.
 
 ## Brief
 - **Tujuan:** SHARE (semua orang pernah pulang dari tukang cukur dengan rambut "bukan yang diminta").
