@@ -2686,6 +2686,9 @@ export const OUTFITS = {
   asepPiyamaHijau: { tunic: "#4f9a5a", skin: "#d9a07a", hair: "#2a1a10", arms: "#4f9a5a", legs: "#3f8a4a", pants: "#3f8a4a", stripes: "#dff2c8", hairStyle: "poniSamping" },
   darmanSingletMerah: { tunic: "#f6f3ec", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#9a3a2a", plaid: "#5a1e16", moustache: "#3a2a20", neckTowel: "#ffd84a" },
   ibuDasterMasker: { tunic: "#3a5aa0", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#3a5aa0", floral: "#ffc0d8", bun: true, faceMask: "#b8dc9a" },
+  asepKaosOblongAbu: { tunic: "#9aa2ac", skin: "#d9a07a", hair: "#2a1a10", arms: "#d9a07a", legs: "#d9a07a", pants: "#3a5aa0", hairStyle: "jambul" },
+  ibuDasterArisan: { tunic: "#7a4aa8", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#7a4aa8", floral: "#ffffff", bun: true, glasses: true, flowerClip: "#ffd84a" },
+  darmanKemejaPagi: { tunic: "#e8dcc0", skin: "#dca27a", hair: "#4e4844", arms: "#e8dcc0", legs: "#5a4a3a", pants: "#5a4a3a", stripes: "#c8a878", peci: true, moustache: "#3a2a20", glasses: true },
   kunti: { tunic: "#f4f2ee", skin: "#e6e2ea", hair: "#0e0a10", arms: "#f4f2ee", dress: "#f4f2ee", longHair: true },
   tuyul: { tunic: "#c9946a", skin: "#c9946a", hair: "#c9946a", arms: "#c9946a", legs: "#c9946a", pants: "#f4f2ee" },
   rinaPengantin: { tunic: "#fbf7ee", skin: "#f2c6a0", hair: "#2a1a14", arms: "#fbf7ee", dress: "#fbf7ee", bun: true, crown: true, kebaya: "#f2dcae" },
@@ -4966,4 +4969,50 @@ export const fxSofaDepan = (p, col = "#b0503a") => { const g = p.g; g.save(); g.
   const rr = (x, y, w, h, r, c) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = c; g.fill(); g.strokeStyle = INKC; g.lineWidth = 9; g.stroke(); };
   rr(60, 790, 480, 130, 24, col); rr(10, 700, 90, 230, 36, dk); rr(500, 700, 90, 230, 36, dk);
   for (const x of [70, 530]) { g.fillStyle = "#3a2418"; g.fillRect(x - 12, 925, 24, 50); }
+  g.restore(); };
+
+// HP besar (overlay) grup "ARISAN RT": mode "klip" (ikon klip disorot), "selfie" (foto muka Ibu terkirim), "resep" (resep dari Bu RT diteruskan balik)
+export const fxHPArisan = (p, mode = "klip", t = 0) => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a";
+  const R = (x, y, w, h, r, c, st) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = c; g.fill(); if (st) { g.strokeStyle = INKC; g.lineWidth = st; g.stroke(); } };
+  const T = (s, x, y, px, c, al = "left", w = 700) => { g.font = `${w} ${px}px ${GF}`; g.fillStyle = c; g.textAlign = al; g.textBaseline = "middle"; g.fillText(s, x, y); };
+  R(90, 40, 420, 860, 54, "#1a1d22", 12); R(108, 62, 384, 816, 38, "#efe6da");
+  R(108, 62, 384, 92, 0, "#2f8a6a"); g.fillStyle = "#2f8a6a"; g.beginPath(); g.roundRect(108, 62, 384, 60, [38, 38, 0, 0]); g.fill();
+  g.beginPath(); g.arc(152, 108, 22, 0, 7); g.fillStyle = "#ffd27a"; g.fill(); T("GRUP ARISAN RT", 186, 100, 26, "#ffffff"); T("38 anggota", 186, 128, 17, "#d8f2e6", "left", 500);
+  // gambar resep (dipakai di bubble)
+  const resep = (x, y, w, h) => { R(x, y, w, h, 12, "#fff6e0", 3); g.fillStyle = "#8a3a1a"; g.beginPath(); g.ellipse(x + w / 2, y + h * 0.58, w * 0.32, h * 0.22, 0, 0, 7); g.fill();
+    g.fillStyle = "#c86a2a"; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(x + w * (0.3 + k * 0.1), y + h * 0.55 + (k % 2) * 8, 9, 0, 7); g.fill(); } T("RESEP RENDANG", x + w / 2, y + 24, 18, "#8a3a1a", "center"); };
+  if (mode === "klip") {
+    R(126, 180, 250, 66, 16, "#ffffff"); T("Bu RT: Selamat pagi ibu2 🙏", 140, 213, 17, "#333");
+    R(126, 260, 290, 66, 16, "#ffffff"); T("Bu Tini: Arisan hari Minggu ya", 140, 293, 17, "#333");
+    R(108, 800, 384, 78, 0, "#ffffff"); R(126, 815, 270, 48, 24, "#f2f2f2"); T("Ketik pesan", 146, 839, 18, "#999", "left", 500);
+    const pul = 1 + 0.12 * Math.sin(t * 0.5); g.save(); g.translate(430, 839); g.scale(pul, pul);
+    g.beginPath(); g.arc(0, 0, 32, 0, 7); g.fillStyle = "rgba(255,216,74,0.55)"; g.fill(); g.lineWidth = 6; g.strokeStyle = "#ff3b3b"; g.stroke();
+    g.strokeStyle = "#555"; g.lineWidth = 5; g.lineCap = "round"; g.beginPath(); g.moveTo(-6, 12); g.lineTo(-6, -10); g.arc(0, -10, 6, Math.PI, 0); g.lineTo(6, 8); g.arc(0, 8, 4, 0, Math.PI); g.lineTo(-2, -6); g.stroke(); g.restore();
+    T("📎 ← INI KLIPNYA, BU", 300, 760, 24, "#d83a3a", "center"); }
+  else if (mode === "selfie") {
+    R(126, 180, 250, 66, 16, "#ffffff"); T("Bu Tini: Arisan hari Minggu ya", 140, 213, 17, "#333");
+    R(222, 300, 252, 330, 18, "#d6f5c8"); R(236, 314, 224, 260, 12, "#c8b8e8");
+    g.fillStyle = "#f0c49c"; g.beginPath(); g.arc(348, 470, 92, 0, 7); g.fill(); g.strokeStyle = INKC; g.lineWidth = 5; g.stroke();
+    g.fillStyle = "#2b211c"; g.beginPath(); g.arc(348, 430, 92, Math.PI * 1.08, Math.PI * 1.92); g.fill(); g.beginPath(); g.arc(348, 352, 30, 0, 7); g.fill();
+    g.strokeStyle = INKC; g.lineWidth = 5; for (const dx of [-34, 34]) { g.beginPath(); g.arc(348 + dx, 470, 22, 0, 7); g.stroke(); g.beginPath(); g.arc(348 + dx, 470, 5, 0, 7); g.fillStyle = INKC; g.fill(); }
+    g.beginPath(); g.arc(348, 510, 26, 0.15, Math.PI - 0.15); g.stroke(); g.fillStyle = "#ffd84a"; g.beginPath(); g.arc(282, 404, 13, 0, 7); g.fill();
+    T("19.42 ✓✓", 460, 606, 16, "#5a8a5a", "right", 600);
+    R(160, 660, 300, 60, 16, "#ffffff"); T("Bu RT: Cantik bu 😂😂", 176, 690, 18, "#333"); }
+  else {
+    T("2 hari lalu", 300, 176, 16, "#888", "center", 600);
+    R(126, 196, 250, 270, 18, "#ffffff"); T("Bu RT", 142, 220, 18, "#d86a2a"); resep(140, 240, 222, 200);
+    T("HARI INI", 300, 500, 16, "#888", "center", 600);
+    R(222, 520, 252, 300, 18, "#d6f5c8"); T("↪ Diteruskan", 238, 546, 17, "#6a6a6a", "left", 600); resep(236, 566, 224, 200); T("Ibu2, ini resep rendang 😍", 238, 792, 16, "#333", "left", 600); }
+  g.restore(); };
+
+// klip rambut kuning (dipegang Ibu / ditempel ke HP)
+export const fxKlipRambut = (p) => { const g = p.g; g.save(); g.translate(300, 500); g.rotate(-0.3); g.lineJoin = "round";
+  g.beginPath(); g.moveTo(-170, -40); g.quadraticCurveTo(0, -110, 170, -40); g.lineTo(170, 10); g.quadraticCurveTo(0, -50, -170, 10); g.closePath(); g.fillStyle = "#ffd84a"; g.fill(); g.strokeStyle = "#14101a"; g.lineWidth = 12; g.stroke();
+  for (let i = -4; i <= 4; i++) { g.beginPath(); g.moveTo(i * 36, -30 - 30 * Math.cos(i / 5)); g.lineTo(i * 40, 60); g.lineWidth = 10; g.stroke(); }
+  g.restore(); };
+
+// HP kecil di tangan (dunia)
+export const fxHPKecil = (p, glow = 1) => { const g = p.g; g.save(); g.translate(300, 500); g.rotate(-0.12); g.lineJoin = "round";
+  g.beginPath(); g.roundRect(-110, -200, 220, 400, 30); g.fillStyle = "#1a1d22"; g.fill(); g.strokeStyle = "#14101a"; g.lineWidth = 12; g.stroke();
+  g.beginPath(); g.roundRect(-92, -178, 184, 356, 18); g.fillStyle = glow ? "#bfe8d8" : "#22262e"; g.fill(); g.fillStyle = "#2f8a6a"; g.fillRect(-92, -178, 184, 50);
   g.restore(); };

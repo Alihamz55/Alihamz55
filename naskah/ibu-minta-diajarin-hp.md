@@ -1,6 +1,6 @@
 # Ibu Minta Diajarin HP: "Sebentar Aja" (Malam Komedi), DRAF 4 Des 2026
 
-**Status:** draf ide, belum diproduksi.
+**Status:** sudah diproduksi (4 Des 2026): `video/Ibu-Minta-Diajarin-HP-YT.mp4`.
 
 ## Brief
 - **Tujuan:** SHARE (semua anak pernah ngajarin ortu pakai HP; gampang dikirim ke grup keluarga/teman).
