@@ -1705,3 +1705,24 @@ export const fxRambutJatuh = (p, t = 0, col = "#2a1a10") => { const g = p.g; g.s
   for (let i = 0; i < 9; i++) { const x0 = 150 + ((i * 97) % 300), y = 150 + ((t * (14 + i * 3) + i * 90) % 760), x = x0 + 30 * Math.sin(t * 0.2 + i), a = t * 0.15 + i;
     g.beginPath(); g.moveTo(x - 26 * Math.cos(a), y - 12 * Math.sin(a)); g.quadraticCurveTo(x, y + 14, x + 26 * Math.cos(a), y + 12 * Math.sin(a)); g.stroke(); }
   g.restore(); };
+
+// Kipas angin berdiri: baling-baling berputar (t), kepala menghadap kanan sedikit
+export const fxKipasAngin = (p, t = 0, on = 1) => { const g = p.g; g.save(); g.lineJoin = "round"; const INKC = "#14101a";
+  g.fillStyle = "#e8eef4"; g.strokeStyle = INKC; g.lineWidth = 10;
+  g.beginPath(); g.ellipse(300, 930, 120, 34, 0, 0, 7); g.fill(); g.stroke();
+  g.beginPath(); g.roundRect(285, 420, 30, 510, 10); g.fill(); g.stroke();
+  g.save(); g.translate(300, 330);
+  g.beginPath(); g.arc(0, 0, 175, 0, 7); g.fillStyle = "rgba(200,230,255,0.35)"; g.fill(); g.stroke();
+  const a0 = on ? t * 1.3 : 0; g.fillStyle = "#4aa0d8";
+  for (let k = 0; k < 3; k++) { g.save(); g.rotate(a0 + k * 2.094); g.beginPath(); g.ellipse(0, -85, 46, 82, 0.3, 0, 7); g.fill(); g.lineWidth = 7; g.stroke(); g.restore(); }
+  g.strokeStyle = "#9aa4b0"; g.lineWidth = 4; for (let k = 0; k < 12; k++) { g.beginPath(); g.moveTo(0, 0); g.lineTo(175 * Math.cos(k * 0.5236), 175 * Math.sin(k * 0.5236)); g.stroke(); }
+  g.beginPath(); g.arc(0, 0, 32, 0, 7); g.fillStyle = "#e8eef4"; g.fill(); g.strokeStyle = INKC; g.lineWidth = 8; g.stroke(); g.restore();
+  if (on) { g.strokeStyle = "rgba(255,255,255,0.9)"; g.lineWidth = 8; g.lineCap = "round"; for (let k = 0; k < 3; k++) { const y = 260 + k * 70, o = (t * 9 + k * 40) % 90; g.beginPath(); g.moveTo(500 + o, y); g.quadraticCurveTo(540 + o, y - 20, 580 + o, y); g.stroke(); } }
+  g.restore(); };
+
+// Baju basah di tangan (dikucek): warna + kucek t
+export const fxBajuCucian = (p, col = "#4aa0d8", t = 0) => { const g = p.g; g.save(); g.translate(300 + 10 * Math.sin(t * 0.8), 500); g.rotate(0.2 * Math.sin(t * 0.8)); g.lineJoin = "round";
+  g.beginPath(); g.moveTo(-140, -110); g.lineTo(-60, -140); g.quadraticCurveTo(0, -110, 60, -140); g.lineTo(140, -110); g.lineTo(120, -40); g.lineTo(80, -50); g.lineTo(90, 130); g.lineTo(-90, 130); g.lineTo(-80, -50); g.lineTo(-120, -40); g.closePath();
+  g.fillStyle = col; g.fill(); g.strokeStyle = "#14101a"; g.lineWidth = 10; g.stroke();
+  g.fillStyle = "rgba(255,255,255,0.85)"; for (let k = 0; k < 6; k++) { g.beginPath(); g.arc(-80 + (k * 47) % 170, -60 + (k * 61) % 160, 12 + (k % 3) * 6, 0, 7); g.fill(); }
+  g.restore(); };

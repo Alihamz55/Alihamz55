@@ -1,6 +1,10 @@
 # Ibu Demam Drama India: Kucek-Kucek Hota Hai
 
-**Status:** draf ide (4 Des 2026), belum diproduksi.
+**Status:** sudah diproduksi (4 Des 2026), 2 versi:
+- `video/Ibu-Demam-Drama-India-YT.mp4`: pakai potongan lagu "Kuch Kuch Hota Hai" kiriman pengguna (lirik + terjemahan di layar). **Risiko hak cipta:** bisa kena klaim Content ID (iklan ke pemilik lagu) atau diblokir di sebagian negara. File lagunya tidak disimpan di repo.
+- `video/Ibu-Demam-Drama-India-TanpaLagu-YT.mp4`: tanpa lagu dan tanpa kartu lirik (musik santai CC0). Disarankan untuk upload; lagu resmi bisa ditambahkan lewat fitur suara di aplikasi TikTok/Shorts.
+
+Catatan: versi produksi memakai lagu asli kiriman pengguna, bukan lagu orisinal "Kucek-Kucek Cinta" di bawah.
 
 ## Brief
 - **Tujuan:** SHARE (semua orang punya ibu/tante yang kebawa drama habis nonton).
