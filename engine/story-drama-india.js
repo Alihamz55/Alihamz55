@@ -134,7 +134,7 @@ export const overlayAt = (f, g, T) => {
   lirik(g, f); dhan(g, f);
   if (f < 106) put(g, 420, 165, 1.15, popk(f, 0, 106), (p) => T.fxBanner(p, 'IBU HABIS NONTON DRAMA INDIA', '#c8203a', '#ffffff', false, f));
   for (const [a, b_, t, fill, y] of JUDGE) put(g, 540, y, 0.66, popk(f, a, b_), (p) => T.fxJudge(p, t, fill, '#ff5d8f', f));
-  if (f >= CARD) { g.fillStyle = '#3a0a24'; g.fillRect(0, 0, 1080, 1920); put(g, 540, 820, 1.2, pop(f, CARD), (p) => T.fxRoundCard(p, 'KUCEK-KUCEK HOTA HAI', 'ROMANTIS = NYUCI BERDUA', '#ffb03a', Math.min(40, f - CARD))); }
+  if (f >= CARD) { g.fillStyle = '#3a0a24'; g.fillRect(0, 0, 1080, 1920); put(g, 540, 820, 1.2, pop(f, CARD), (p) => T.fxRoundCard(p, 'KUCEK-KUCEK HOTA HAI', 'ROMANTIS = NYUCI BERDUA', '#ffb03a', 40)); }
   if (f < CARD) for (let n = LINES.length - 1; n >= 0; n--) { const [who, a, b] = LINES[n]; if (f < a - 1 || f > b + 10) continue;
     const W = TXT[n].split(' '), wt = W.map((w) => w.replace(/[^A-Z0-9]/g, '').length + 2), tot = wt.reduce((x, y) => x + y, 0); let acc = 0, idx = 0;
     W.forEach((w, k) => { if (f >= a + (b - a) * acc / tot) idx = k; acc += wt[k]; });
