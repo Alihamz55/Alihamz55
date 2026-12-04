@@ -155,6 +155,12 @@ plane(1.7, 1.4, new THREE.MeshBasicMaterial({ map: P.tex(nightC), fog: false }),
 const rainC = document.createElement('canvas'); rainC.width = 128; rainC.height = 256;
 { const g = rainC.getContext('2d'); g.strokeStyle = 'rgba(200,225,255,0.85)'; g.lineCap = 'round'; for (let i = 0; i < 40; i++) { const x = (i * 37) % 128, y = (i * 71) % 256; g.lineWidth = 1.5 + (i % 3); g.beginPath(); g.moveTo(x, y); g.lineTo(x - 5, y + 26); g.stroke(); } }
 const rainTex = P.tex(rainC, 2, 1);
+// jendela siang (worldAt dayWin: 1): langit biru + awan + atap tetangga
+const dayC = document.createElement('canvas'); dayC.width = 256; dayC.height = 256;
+{ const g = dayC.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#5aa8f0'); gr.addColorStop(1, '#d8ecff'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = '#ffffff'; for (const [x, y, r] of [[60, 60, 22], [84, 54, 28], [110, 64, 20], [190, 96, 16], [208, 90, 20]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  for (let i = 0; i < 9; i++) { const h = 50 + ((i * 53) % 60); g.fillStyle = ['#c8643a', '#b85a3a', '#d8a070'][i % 3]; g.fillRect(i * 30 - 4, 256 - h, 26, h); g.fillStyle = '#8a3a2a'; g.beginPath(); g.moveTo(i * 30 - 8, 256 - h); g.lineTo(i * 30 + 9, 256 - h - 16); g.lineTo(i * 30 + 26, 256 - h); g.fill(); } }
+const dayWin = plane(1.7, 1.4, new THREE.MeshBasicMaterial({ map: P.tex(dayC), fog: false }), RX + 0.75, 2.55, -2.435); dayWin.userData.ndSkip = true; dayWin.visible = false;
 const rainWin = plane(1.7, 1.4, new THREE.MeshBasicMaterial({ map: rainTex, transparent: true, depthWrite: false, fog: false }), RX + 0.75, 2.55, -2.43); rainWin.userData.ndSkip = true; rainWin.visible = false;
 for (const [w, h, x, y] of [[1.9, 0.12, 0.75, 3.3], [1.9, 0.12, 0.75, 1.8], [0.12, 1.6, -0.15, 2.55], [0.12, 1.6, 1.65, 2.55], [0.07, 1.4, 0.75, 2.55], [1.7, 0.07, 0.75, 2.55]]) add(tbox(w, h, 0.1, 1), MR.frame, RX + x, y, -2.4, world);
 add(tbox(2.1, 0.1, 0.3, 1), MR.frame, RX + 0.75, 1.72, -2.3, world);
@@ -724,6 +730,7 @@ function worldState(S, f) {
   frontCurtain.forEach((g) => { g.visible = cu < 0.999; g.position.x = g.userData.sd * cu * 5.2; });
   gangG.visible = !!S.gang; if (S.gang) { const on = (S.led ?? 0) && f % 30 < 15; gangG.userData.led.visible = gangG.userData.ledHalo.visible = !!on; }
   MRm.glass.color.set(S.gang ? '#1c2440' : '#9fd4ee'); if (deskGlow) deskGlow.visible = !S.blackout;
+  dayWin.visible = !!S.dayWin;
   starsG.visible = !!S.night; starsG.userData.big.visible = !S.noBig; starsG.userData.big.rotation.y = f * 0.05; starsG.userData.big.scale.setScalar(1 + 0.15 * Math.sin(f * 0.3));
 }
 

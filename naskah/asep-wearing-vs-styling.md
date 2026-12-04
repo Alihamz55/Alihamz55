@@ -1,6 +1,6 @@
 # Asep Wearing vs Styling: Satu Sarung Sekeluarga
 
-**Status:** draf naskah (4 Des 2026), belum diproduksi.
+**Status:** sudah diproduksi (4 Des 2026): `video/Asep-Wearing-vs-Styling-YT.mp4`. Kalimat 2, 5, 6, 12 dipadatkan supaya cerita ≤52 dtk (lihat tabel).
 **Tren:** format "Wearing vs Styling" yang lagi viral di TikTok (Des 2026). Kita pakai **formatnya saja**: tanpa nama, wajah, atau gaya kreator aslinya.
 
 ## Brief
@@ -21,21 +21,21 @@
 1. **Kamar Asep, pagi hari Jumat** (-40): HP di tripod + ring light generik, cahaya pagi dari jendela. Asep "syuting konten".
 2. **Halaman depan rumah No.17, siang** (240): jalan setapak jadi "runway", jemuran di belakang, Ibu catwalk. Pak Darman keluar dari pintu.
 
-## Naskah (12 kalimat, ±48 dtk)
+## Naskah (12 kalimat, 51,7 dtk)
 | # | Tokoh | Kalimat |
 |---|---|---|
 | 1 | Asep | *(ke kamera HP, datar)* Wearing: sarung. *(WUSH, sarung jadi jubah)* Styling... SUPERHERO! |
-| 2 | Asep | Styling dua: turban. Styling tiga: ransel. Satu sarung, lima outfit. Hemat, euy! |
+| 2 | Asep | Styling dua: turban. Tiga: ransel. Hemat, euy! |
 | 3 | Ibu | *(dari pintu)* Sep, itu sarung Bapak. Buat Jumatan. |
 | 4 | Asep | Bu, ini tren! Anak Sunda lagi go internasional! |
-| 5 | Ibu | Halah. Ibu juga bisa. Rekam, Sep! |
-| 6 | Ibu | *(catwalk di halaman)* Wearing: daster. Styling: daster... plus handuk di kepala... plus sendal beda warna. Gaya Paris. |
+| 5 | Ibu | Halah, Ibu juga bisa. Rekam! |
+| 6 | Ibu | *(catwalk di halaman)* Wearing: daster. Styling: daster, plus handuk, plus sendal beda warna. Gaya Paris. |
 | 7 | Asep | Bu, itu mah gaya abis mandi... belum nemu sendal. |
 | 8 | Pak Darman | *(keluar pintu, panik)* Sep! Sarung Bapak mana? Udah mau Jumatan! |
 | 9 | Asep | *(jeda, melirik ke bawah)* Pak... itu Bapak pake apa? |
 | 10 | Pak Darman | *(pose bangga, low angle)* Wearing: gorden. Styling: gorden... diiket. |
 | 11 | Ibu | PAK! Itu gorden ruang tamu! |
-| 12 | Asep | *(ke kamera)* Wearing vs styling... edisi keluarga yang sarungnya cuma satu. |
+| 12 | Asep | *(ke kamera)* Wearing versus styling... edisi sarung cuma satu. |
 
 - **Punchline utama:** #10, Pak Darman ikut format tren tanpa sadar: sarungnya diambil Asep, jadi dia pakai gorden bunga ruang tamu.
 - **Tag:** #11, Ibu sadar itu gorden ruang tamu (rumah kelihatan "telanjang" di belakang).

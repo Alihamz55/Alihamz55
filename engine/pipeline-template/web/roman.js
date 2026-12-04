@@ -203,6 +203,14 @@ export const OUTFITS = {
   darmanSingletMerah: { tunic: "#f6f3ec", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#9a3a2a", plaid: "#5a1e16", moustache: "#3a2a20", neckTowel: "#ffd84a" },
   ibuDasterMasker: { tunic: "#3a5aa0", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#3a5aa0", floral: "#ffc0d8", bun: true, faceMask: "#b8dc9a" },
   asepKurtaRompi: { tunic: "#f6f3ec", skin: "#d9a07a", hair: "#2a1a10", arms: "#f6f3ec", legs: "#f6f3ec", pants: "#f6f3ec", hairStyle: "belahTengah", koko: "#e2b04a", barberVest: "#e8a62a", scarf: "#d8323a" },
+  asepKaosOOTD: { tunic: "#1d1d22", skin: "#d9a07a", hair: "#2a1a10", arms: "#d9a07a", legs: "#d9a07a", sarung: "#3a8a4a", plaid: "#f2c232", hairStyle: "jambul", shadesUp: true, sandalL: "#2b2b30", sandalR: "#2b2b30" },
+  asepOOTDJubah: { tunic: "#1d1d22", skin: "#d9a07a", hair: "#2a1a10", arms: "#d9a07a", legs: "#c8b48a", pants: "#c8b48a", hairStyle: "jambul", shadesUp: true, cape: "#3a8a4a", capePlaid: "#f2c232", sandalL: "#2b2b30", sandalR: "#2b2b30" },
+  asepOOTDTurban: { tunic: "#1d1d22", skin: "#d9a07a", hair: "#2a1a10", arms: "#d9a07a", legs: "#c8b48a", pants: "#c8b48a", turban: "#3a8a4a", sandalL: "#2b2b30", sandalR: "#2b2b30" },
+  asepOOTDRansel: { tunic: "#1d1d22", skin: "#d9a07a", hair: "#2a1a10", arms: "#d9a07a", legs: "#c8b48a", pants: "#c8b48a", hairStyle: "jambul", shadesUp: true, ransel: "#3a8a4a", capePlaid: "#f2c232", sandalL: "#2b2b30", sandalR: "#2b2b30" },
+  asepOOTD: { tunic: "#1d1d22", skin: "#d9a07a", hair: "#2a1a10", arms: "#d9a07a", legs: "#c8b48a", pants: "#c8b48a", hairStyle: "jambul", shadesUp: true, sandalL: "#2b2b30", sandalR: "#2b2b30" },
+  ibuDasterParis: { tunic: "#7a4aa8", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#7a4aa8", floral: "#ffffff", glasses: true, turban: "#ff9ac0", sandalL: "#d8322f", sandalR: "#2f6ad8" },
+  ibuDasterParisPolos: { tunic: "#7a4aa8", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#7a4aa8", floral: "#ffffff", glasses: true, bun: true },
+  darmanGordenBunga: { tunic: "#f6f3ec", skin: "#dca27a", hair: "#4e4844", arms: "#f6f3ec", legs: "#dca27a", sarung: "#e8e4c8", sarungFloral: "#e86a8a", koko: "#d8d2c0", peci: true, moustache: "#3a2a20" },
   ibuSelendangBollywood: { tunic: "#f08a2a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#f08a2a", floral: "#ffd84a", bun: true, glasses: true, sash: "#c8203a", flowerClip: "#ffd84a" },
   darmanHandukCucian: { tunic: "#f6f3ec", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#3a6a4a", plaid: "#1e4430", moustache: "#3a2a20", turban: "#f4f1ea" },
   asepRaglanCukur: { tunic: "#f2c232", skin: "#d9a07a", hair: "#2a1a10", arms: "#2b2b30", legs: "#d9a07a", pants: "#2b2b30", hairStyle: "jambul", barberCape: "#3a6ab8", capeStripe: "#e8eef8" },
@@ -295,7 +303,18 @@ export const romanFront = (p, key, opts = {}) => {
   // ---- cape behind everything ----
   if (O.cape) {
     const cp = [[cx - 0.48 * W, chin + 0.08 * HH], [cx + 0.48 * W, chin + 0.08 * HH], [cx + 0.62 * W, sole - 0.55 * HH], [cx + 0.2 * W, sole - 0.45 * HH], [cx - 0.2 * W, sole - 0.5 * HH], [cx - 0.62 * W, sole - 0.55 * HH]];
-    p.gradFill(cp, O.cape, mul(O.cape, [0.6, 0.6, 0.7]), light); p.inkRing(cp, ow * 0.8, thick);
+    p.gradFill(cp, O.cape, mul(O.cape, [0.6, 0.6, 0.7]), light);
+    if (O.capePlaid) p.clip(cp, () => { for (let i = -6; i <= 6; i++) p.band([[cx + i * 0.16 * W, chin], [cx + i * 0.16 * W + 0.05 * W, sole]], O.capePlaid, 4 * u, 0);
+      for (let k = 0; k < 9; k++) p.band([[cx - W, chin + 0.2 * HH + k * 0.22 * HH], [cx + W, chin + 0.2 * HH + k * 0.22 * HH]], O.capePlaid, 4 * u, 0); });
+    p.inkRing(cp, ow * 0.8, thick);
+  }
+  if (O.ransel) { // ransel dari sarung: buntelan di punggung, menyembul di kiri-kanan bahu
+    const rb = [[cx - 0.5 * W, chin + 0.02 * HH], [cx + 0.5 * W, chin + 0.02 * HH], [cx + 0.56 * W, chin + 0.95 * HH], [cx - 0.56 * W, chin + 0.95 * HH]];
+    p.gradFill(rb, O.ransel, mul(O.ransel, [0.6, 0.6, 0.7]), light);
+    if (O.capePlaid) p.clip(rb, () => { for (let i = -4; i <= 4; i++) p.band([[cx + i * 0.14 * W, chin], [cx + i * 0.14 * W, chin + HH]], O.capePlaid, 4 * u, 0);
+      for (let k = 0; k < 5; k++) p.band([[cx - W, chin + 0.12 * HH + k * 0.2 * HH], [cx + W, chin + 0.12 * HH + k * 0.2 * HH]], O.capePlaid, 4 * u, 0); });
+    p.inkRing(rb, ow * 0.8, thick);
+    p.ell(cx, chin - 0.06 * HH, 0.16 * W, 0.08 * HH, O.ransel, ow * 0.7); // simpul di atas
   }
   // ---- legs ----
   const dress = !!O.dress;
@@ -308,14 +327,14 @@ export const romanFront = (p, key, opts = {}) => {
       const h = d < 2 * l ? Math.sqrt(l * l - (d / 2) * (d / 2)) : 0; let nx = -dy / d, ny = dx / d; const kd = opts.vol ? WD : side; if (nx * kd < 0) { nx = -nx; ny = -ny; }
       const kn = [m[0] + nx * h, m[1] + ny * h];
       p.stroke([hip, kn, ft], 5.8 * u, legCol);
-      const toe = lift > 0 ? 0.25 : 0, sandal = O.helmet ? LEATHER : "#5a3b2a";
+      const toe = lift > 0 ? 0.25 : 0, sandal = O.helmet ? LEATHER : ((side < 0 ? O.sandalL : O.sandalR) || "#5a3b2a");
       p.stroke([[ft[0] - WD * 4 * u, ft[1]], [ft[0] + WD * 14 * u, ft[1] + toe * 6 * u]], 7.5 * u + 3, INK);
       p.stroke([[ft[0] - WD * 4 * u, ft[1]], [ft[0] + WD * 14 * u, ft[1] + toe * 6 * u]], 7.5 * u, sandal);
       continue; }
     const up = Math.max(0, Math.sin(Math.PI * 2 * (step + (side > 0 ? 0.5 : 0)))) * 30 * (step ? 1 : 0);
     const hx = cx + side * 16 * u, fx = cx + side * 22 * u, fy = sole - 4 * u - up;
     p.stroke(curve([hx, hipY], [(hx + fx) / 2 + side * 2 * u, (hipY + fy) / 2], [fx, fy]), 5.8 * u, legCol);
-    const sandal = O.helmet ? LEATHER : "#5a3b2a";
+    const sandal = O.helmet ? LEATHER : ((side < 0 ? O.sandalL : O.sandalR) || "#5a3b2a");
     p.stroke([[fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u]], 7.5 * u + 3, INK);
     p.stroke([[fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u]], 7.5 * u, sandal);
     if (O.helmet) for (let k = 1; k <= 3; k++) p.stroke([[fx - 4 * u, fy - k * 0.07 * HH], [fx + 4 * u, fy - k * 0.07 * HH - 2 * u]], 2 * u, LEATHER);
@@ -414,10 +433,15 @@ export const romanFront = (p, key, opts = {}) => {
   } else if (O.sarung) {
     const sk = [[tcx - 0.98 * T.a, torsoBot - 0.24 * HH], [tcx + 0.98 * T.a, torsoBot - 0.24 * HH], [tcx + 1.12 * T.a, sole - 0.3 * HH], [tcx - 1.12 * T.a, sole - 0.3 * HH]];
     p.gradFill(sk, O.sarung, mul(O.sarung, SH_CLOTH), light);
+    if (O.sarungFloral) { p.clip(sk, () => { for (let r = 0; r < 6; r++) for (let i = -4; i <= 4; i++) { const fx = tcx + (i + (r % 2) * 0.5) * 0.36 * T.a, fy = torsoBot + (r * 0.2 - 0.1) * HH;
+        for (let k = 0; k < 5; k++) { const a = k * 1.2566; p.dot(fx + Math.cos(a) * 6 * u, fy + Math.sin(a) * 6 * u, 4.2 * u, O.sarungFloral); } p.dot(fx, fy, 3 * u, "#f2c232");
+        p.dot(fx + 10 * u, fy + 9 * u, 3.2 * u, "#5a9a4a"); } });
+      p.poly(sk, null, ow * 0.8); const yb = sole - 0.3 * HH; for (let i = -6; i <= 6; i++) p.ell(tcx + i * 0.18 * T.a, yb + 3 * u, 5 * u, 5 * u, "#fbf8f0", 1.4 * u, 0, 180);
+    } else {
     p.clip(sk, () => { for (let i = -5; i <= 5; i++) p.band([[tcx + i * 0.32 * T.a, torsoBot - 0.3 * HH], [tcx + i * 0.32 * T.a, sole]], O.plaid, 4 * u, 0);
       for (let k = 0; k < 7; k++) p.band([[tcx - 1.3 * T.a, torsoBot + (k * 0.2) * HH], [tcx + 1.3 * T.a, torsoBot + (k * 0.2) * HH]], O.plaid, 4 * u, 0);
       p.band([[tcx - 1.3 * T.a, torsoBot - 0.12 * HH], [tcx + 1.3 * T.a, torsoBot - 0.12 * HH]], "#e2b04a", 6 * u, 0); });
-    p.poly(sk, null, ow * 0.8);
+    p.poly(sk, null, ow * 0.8); }
   } else if (!dress) {
     const sk = [[tcx - 0.92 * T.a, torsoBot - 0.2 * HH], [tcx + 0.92 * T.a, torsoBot - 0.2 * HH], [tcx + 1.0 * T.a, torsoBot + 0.3 * HH], [tcx - 1.0 * T.a, torsoBot + 0.3 * HH]];
     p.gradFill(sk, O.tunic, mul(O.tunic, SH_CLOTH), light); p.poly(sk, null, ow * 0.8);
@@ -484,6 +508,7 @@ export const romanFront = (p, key, opts = {}) => {
   if (O.sash) { // selendang batik: diagonal band shoulder -> hip with dots
     p.band([[tcx - 1.05 * T.a, chin + 0.02 * HH], [tcx + 0.95 * T.a, torsoBot - 0.05 * HH]], O.sash, 0.22 * HH, 1.6 * u);
     for (let i = 0; i < 7; i++) { const k = (i + 0.5) / 7; p.dot(tcx - 1.05 * T.a + k * 2.0 * T.a, chin + 0.02 * HH + k * (torsoBot - 0.07 * HH - chin), 2.6 * u, "#e2b04a"); } }
+  if (O.ransel) for (const sd of [-1, 1]) p.band([[tcx + sd * 0.55 * T.a, chin + 0.02 * HH], [tcx + sd * 0.4 * T.a, chin + 0.5 * HH], [tcx + sd * 0.75 * T.a, torsoBot - 0.1 * HH]], O.ransel, 0.07 * HH, 1.4 * u);
   if (O.neckTowel) { // small striped towel over the shoulders, ends hanging on the chest
     p.band([[tcx - 0.75 * T.a, chin + 0.06 * HH], [tcx, chin + 0.16 * HH], [tcx + 0.75 * T.a, chin + 0.06 * HH]], O.neckTowel, 0.11 * HH, 1.4 * u);
     for (const sd of [-1, 1]) { p.band([[tcx + sd * 0.42 * T.a, chin + 0.1 * HH], [tcx + sd * 0.48 * T.a, chin + 0.62 * HH]], O.neckTowel, 0.12 * HH, 1.4 * u);
@@ -649,6 +674,9 @@ export const romanFront = (p, key, opts = {}) => {
     p.stroke(curve([cx - 0.62 * H.a, chin + 0.02 * HH], [cx, chin + 0.13 * HH], [cx + 0.62 * H.a, chin + 0.02 * HH]), 0.085 * HH, sc);
     const tx = cx + 0.3 * H.a; p.poly([[tx - 9 * u, chin + 0.1 * HH], [tx + 9 * u, chin + 0.1 * HH], [tx + 12 * u, chin + 0.42 * HH], [tx - 4 * u, chin + 0.44 * HH]], sc, ow * 0.6);
     for (const yy of [0.36, 0.4]) p.stroke([[tx - 3 * u, chin + yy * HH], [tx + 10 * u, chin + (yy - 0.01) * HH]], 1.6 * u, sd); }
+  if (O.shadesUp && !O.turban) { const sy = hc - 0.62 * H.b; // kacamata hitam di atas kepala
+    p.stroke([[cx - 34 * u, sy + 2 * u], [cx + 34 * u, sy + 2 * u]], 2.4 * u, "#141218");
+    for (const sd of [-1, 1]) p.ell(cx + sd * 16 * u, sy, 14 * u, 8 * u, "#141218", 2.2 * u); p.ell(cx - 20 * u, sy - 2 * u, 4 * u, 2 * u, "#ffffff66", 0); }
   if (O.turban) { const top = hc - 0.85 * H.b; p.ell(cx, top, 1.08 * H.a, 0.62 * H.b, O.turban, ow * 0.7); p.ell(cx + 0.15 * H.a, top - 0.45 * H.b, 0.62 * H.a, 0.42 * H.b, O.turban, ow * 0.7);
     for (const k of [-0.5, 0, 0.5]) p.stroke([[cx + k * H.a - 10 * u, top - 0.1 * H.b], [cx + k * H.a + 10 * u, top + 0.2 * H.b]], 1.6 * u, "#d8dde4"); }
   if (O.hardhat) { const top = hc - 0.75 * H.b; p.ell(cx, top, 0.98 * H.a, 0.62 * H.b, O.hardhat, ow * 0.7); p.band([[cx - 1.18 * H.a, top + 0.42 * H.b], [cx + 1.18 * H.a, top + 0.42 * H.b]], O.hardhat, 0.14 * H.b, ow * 0.6);
