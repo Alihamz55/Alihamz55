@@ -211,6 +211,8 @@ export const OUTFITS = {
   ibuDasterParis: { tunic: "#7a4aa8", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#7a4aa8", floral: "#ffffff", glasses: true, turban: "#ff9ac0", sandalL: "#d8322f", sandalR: "#2f6ad8" },
   ibuDasterParisPolos: { tunic: "#7a4aa8", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#7a4aa8", floral: "#ffffff", glasses: true, bun: true },
   darmanGordenBunga: { tunic: "#f6f3ec", skin: "#dca27a", hair: "#4e4844", arms: "#f6f3ec", legs: "#dca27a", sarung: "#e8e4c8", sarungFloral: "#e86a8a", koko: "#d8d2c0", peci: true, moustache: "#3a2a20" },
+  asepMagang: { tunic: "#a8dcc8", skin: "#d9a07a", hair: "#1a120c", arms: "#a8dcc8", legs: "#22304a", pants: "#22304a", tie: "#f2c232", slick: true, idCard: "#d8322f" },
+  bosMilenial: { tunic: "#f8f8f4", skin: "#e0aa82", hair: "#2a1d18", arms: "#5a5f6a", legs: "#3a3a40", pants: "#3a3a40", puffer: "#5a5f6a", glasses: true, hairStyle: "belahTengah", moustache: "#2a1d18", idCard: "#2f6ab8" },
   ibuSelendangBollywood: { tunic: "#f08a2a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#f08a2a", floral: "#ffd84a", bun: true, glasses: true, sash: "#c8203a", flowerClip: "#ffd84a" },
   darmanHandukCucian: { tunic: "#f6f3ec", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#3a6a4a", plaid: "#1e4430", moustache: "#3a2a20", turban: "#f4f1ea" },
   asepRaglanCukur: { tunic: "#f2c232", skin: "#d9a07a", hair: "#2a1a10", arms: "#2b2b30", legs: "#d9a07a", pants: "#2b2b30", hairStyle: "jambul", barberCape: "#3a6ab8", capeStripe: "#e8eef8" },
@@ -543,10 +545,20 @@ export const romanFront = (p, key, opts = {}) => {
   if (O.floral) for (let i = 0; i < 14; i++) { const x = tcx + ((i * 0.37) % 1 - 0.5) * 1.7 * T.a, y = chin + (0.15 + ((i * 0.61) % 1) * 0.85) * (torsoBot - chin + 0.3 * HH);
     for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283; p.dot(x + Math.cos(a) * 3.2 * u, y + Math.sin(a) * 3.2 * u, 2.2 * u, O.floral); } p.dot(x, y, 1.6 * u, "#ffe14a"); }
   if (O.bowtie) { for (const sd of [-1, 1]) p.poly([[tcx, chin + 0.08 * HH], [tcx + sd * 16 * u, chin + 0.01 * HH], [tcx + sd * 16 * u, chin + 0.15 * HH]], O.bowtie, 1.4 * u); p.ell(tcx, chin + 0.08 * HH, 4.5 * u, 4.5 * u, O.bowtie, 1.4 * u); }
+  if (O.puffer) { // rompi puffer: depan terbuka, jahitan horizontal menggembung
+    for (const sd of [-1, 1]) { const vp = [[tcx + sd * 0.2 * T.a, chin + 0.02 * HH], [tcx + sd * 0.95 * T.a, chin + 0.08 * HH], [tcx + sd * 1.06 * T.a, torsoBot + 0.03 * HH], [tcx + sd * 0.24 * T.a, torsoBot + 0.06 * HH]];
+      p.poly(vp, O.puffer, 1.8 * u);
+      for (const k of [0.22, 0.44, 0.66, 0.86]) { const y = chin + k * (torsoBot - chin); p.stroke([[tcx + sd * 0.24 * T.a, y], [tcx + sd * 0.6 * T.a, y + 0.015 * HH], [tcx + sd * 1.0 * T.a, y]], 1.4 * u, mul(O.puffer, [0.72, 0.72, 0.76])); }
+      p.stroke([[tcx + sd * 0.22 * T.a, chin + 0.06 * HH], [tcx + sd * 0.25 * T.a, torsoBot + 0.04 * HH]], 1.6 * u, "#c9c4bb"); } }
   if (O.tie) { p.poly([[tcx - 5 * u, chin + 0.05 * HH], [tcx + 5 * u, chin + 0.05 * HH], [tcx + 3 * u, chin + 0.12 * HH], [tcx - 3 * u, chin + 0.12 * HH]], O.tie, 1.4 * u);
     p.poly([[tcx - 3 * u, chin + 0.12 * HH], [tcx + 3 * u, chin + 0.12 * HH], [tcx + 7 * u, chin + 0.62 * HH], [tcx, chin + 0.72 * HH], [tcx - 7 * u, chin + 0.62 * HH]], O.tie, 1.4 * u);
     for (const sd of [-1, 1]) p.stroke([[tcx + sd * 0.1 * T.a, chin + 0.04 * HH], [tcx + sd * 0.42 * T.a, chin + 0.62 * HH]], 2 * u, mul(O.tunic, [0.7, 0.7, 0.75]));
     for (let i = 0; i < 2; i++) p.dot(tcx + 0.25 * T.a, chin + (0.7 + i * 0.16) * HH, 3 * u, "#e2b04a"); }
+  if (O.idCard) { // ID card + tali lanyard
+    p.stroke([[tcx - 0.32 * T.a, chin + 0.01 * HH], [tcx - 0.02 * T.a, chin + 0.5 * HH], [tcx + 0.02 * T.a, chin + 0.5 * HH], [tcx + 0.32 * T.a, chin + 0.01 * HH]], 2.6 * u, O.idCard);
+    const cx0 = tcx - 11 * u, cy0 = chin + 0.5 * HH; p.poly(rrect(cx0, cy0, cx0 + 22 * u, cy0 + 30 * u, 3 * u), "#f8f8f4", 1.6 * u);
+    p.poly(rrect(cx0 + 4 * u, cy0 + 4 * u, cx0 + 18 * u, cy0 + 16 * u, 2 * u), O.idCard, 0);
+    for (const k of [20, 25]) p.stroke([[cx0 + 4 * u, cy0 + k * u], [cx0 + 18 * u, cy0 + k * u]], 1.6 * u, "#8a8f9a"); }
   if (O.layers) { // 7 lapis jaket: kerah bertumpuk + ujung jaket berlapis di bawah
     O.layers.forEach((c, i) => { const k = O.layers.length - 1 - i;
       p.band([[tcx - (0.5 + k * 0.06) * T.a, chin + (0.02 + k * 0.035) * HH], [tcx, chin + (0.14 + k * 0.035) * HH], [tcx + (0.5 + k * 0.06) * T.a, chin + (0.02 + k * 0.035) * HH]], c, 0.06 * HH, 1.2 * u);

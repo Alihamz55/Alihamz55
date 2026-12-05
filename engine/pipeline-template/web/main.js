@@ -646,6 +646,64 @@ barberChair(BBX, -0.2); barberChair(BBX + 2.6, -0.6);
 add(tbox(1.8, 0.1, 0.45, 1), MCK.wood, BBX - 3.3, 1.0, -1.9, world); for (const dx of [-0.8, 0.8]) add(tbox(0.08, 0.5, 0.4, 1), MCK.black, BBX - 3.3 + dx, 0.75, -1.9, world);
 add(tbox(0.5, 0.03, 0.34, 1), toon({ color: '#e8e2d2' }), BBX - 3.6, 1.07, -1.9, world);
 
+// ===== KANTOR COWORKING (x=920), pagi: open space (kiri), ruang meeting (tengah), pojok colokan + AC (kanan); tanpa merek =====
+const OFX = 920;
+const MOF = { floor: texM(P.planks(181), 1, 1, '#d8c0a0'), wall: texM(P.plaster(182, 30), 1, 1, '#f2efe8'), accent: texM(P.plaster(183, 120), 1, 1, '#9cc8b0'),
+  ceil: texM(P.plaster(184, 40), 1, 1, '#f4f2ee'), desk: toon({ color: '#e8dcc4' }), leg: toon({ color: '#2b2b30' }), grey: toon({ color: '#9aa0aa' }), dark: toon({ color: '#3a3d44' }),
+  white: toon({ color: '#f8f8f4' }), pot: toon({ color: '#c8704a' }), leaf: toon({ color: '#4a9a4a' }), chair: toon({ color: '#3a6ab8' }), blue: toon({ color: '#6ab0e0' }), ac: toon({ color: '#eef0f2' }) };
+add(tbox(14, 1.0, 12, 1.0), MOF.floor, OFX, 0, -1.5, world, { cast: false });
+add(tbox(14, 4.4, 0.3, 1.6), MOF.wall, OFX, 2.7, -2.6, world);
+add(tbox(4.2, 4.4, 0.1, 1.6), MOF.accent, OFX + 1.0, 2.7, -2.42, world);                    // dinding aksen ruang meeting
+for (const sd of [-1, 1]) add(tbox(0.3, 4.4, 7, 1.6), MOF.wall, OFX + sd * 6.6, 2.7, 0.8, world);
+add(tbox(13.5, 0.14, 7, 1.2), MOF.ceil, OFX, 4.6, 0.8, world, { cast: false });
+// jendela besar kiri: gedung kota pagi
+{ const sk = document.createElement('canvas'); sk.width = 512; sk.height = 256; const g = sk.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, '#8ec8f0'); gr.addColorStop(1, '#d8eef8'); g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
+  for (let i = 0; i < 10; i++) { const w = 40 + (i * 23) % 30, h = 90 + (i * 53) % 120, x = i * 52 - 10; g.fillStyle = ['#a8b8c8', '#b8c4d0', '#98a8bc'][i % 3]; g.fillRect(x, 256 - h, w, h);
+    g.fillStyle = 'rgba(255,255,255,0.55)'; for (let yy = 256 - h + 10; yy < 250; yy += 16) for (let xx = x + 6; xx < x + w - 6; xx += 12) g.fillRect(xx, yy, 6, 8); }
+  plane(3.6, 2.2, new THREE.MeshBasicMaterial({ map: P.tex(sk), fog: false }), OFX - 3.6, 2.7, -2.44); }
+for (const [w, h, x, y] of [[3.8, 0.12, -3.6, 3.8], [3.8, 0.12, -3.6, 1.6], [0.12, 2.3, -5.45, 2.7], [0.12, 2.3, -1.75, 2.7], [0.07, 2.2, -3.6, 2.7]]) add(tbox(w, h, 0.12, 1), MOF.dark, OFX + x, y, -2.38, world);
+// open space: meja panjang + 2 laptop + monitor + tanaman + kursi
+const desk = (x, z) => { add(tbox(2.6, 0.08, 0.9, 1), MOF.desk, x, 1.42, z, world); for (const dx of [-1.2, 1.2]) for (const dz of [-0.38, 0.38]) add(tbox(0.06, 0.92, 0.06, 1), MOF.leg, x + dx, 0.96, z + dz, world); };
+desk(OFX - 3.2, -1.6);
+const wallC = (cols) => { const c = document.createElement('canvas'); c.width = 128; c.height = 80; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 128, 80);
+  gr.addColorStop(0, cols[0]); gr.addColorStop(1, cols[1]); g.fillStyle = gr; g.fillRect(0, 0, 128, 80); g.fillStyle = 'rgba(255,255,255,0.6)'; g.beginPath(); g.arc(90, 30, 14, 0, 7); g.fill(); return c; };
+const laptop = (x, z, cols, ry = 0) => { const gL = new THREE.Group(); gL.position.set(x, 1.47, z); gL.rotation.y = ry; world.add(gL);
+  add(tbox(0.6, 0.03, 0.4, 1), MOF.grey, 0, 0, 0, gL); const sc = add(tbox(0.6, 0.4, 0.03, 1), MOF.dark, 0, 0.2, -0.2, gL); sc.rotation.x = -0.2;
+  const s = plane(0.54, 0.34, new THREE.MeshBasicMaterial({ map: P.tex(wallC(cols)), fog: false }), 0, 0.2, -0.18, gL); s.rotation.x = -0.2; };
+laptop(OFX - 3.8, -1.55, ['#ff8ac0', '#7a5ae0']); laptop(OFX - 2.5, -1.7, ['#4ac8a0', '#2a6ab8']);
+add(tbox(0.7, 0.45, 0.04, 1), MOF.dark, OFX - 3.0, 1.95, -1.95, world); add(tbox(0.05, 0.3, 0.05, 1), MOF.dark, OFX - 3.0, 1.6, -1.95, world);
+cyl(0.16, 0.12, 0.3, MOF.pot, OFX - 4.3, 1.6, -1.8, world, 12); add(new THREE.SphereGeometry(0.28, 10, 8), MOF.leaf, OFX - 4.3, 1.95, -1.8);
+// pot besar di lantai
+cyl(0.3, 0.24, 0.6, MOF.pot, OFX - 5.6, 0.8, -1.9, world, 14); for (let i = 0; i < 5; i++) add(new THREE.SphereGeometry(0.38 - i * 0.03, 10, 8), MOF.leaf, OFX - 5.6 + Math.sin(i * 2) * 0.15, 1.4 + i * 0.32, -1.9);
+// galon + dispenser di pojok kiri depan rak
+{ const gx = OFX - 1.3, gz = -2.1; add(tbox(0.45, 1.0, 0.45, 1), MOF.white, gx, 1.0, gz, world); cyl(0.2, 0.2, 0.5, new THREE.MeshToonMaterial({ color: '#8ad0f0', transparent: true, opacity: 0.8 }), gx, 1.78, gz, world, 16);
+  for (const [c, dx] of [['#d8322f', -0.08], ['#3a6ab8', 0.08]]) add(tbox(0.05, 0.06, 0.05, 1), toon({ color: c }), gx + dx, 1.2, gz + 0.24, world); }
+// kursi kantor (dudukan biru + kaki)
+const oChair = (x, z) => { cyl(0.04, 0.04, 0.45, MOF.leg, x, 0.75, z, world, 8); add(tbox(0.55, 0.1, 0.5, 1), MOF.chair, x, 1.02, z, world); add(tbox(0.55, 0.6, 0.08, 1), MOF.chair, x, 1.38, z - 0.25, world); };
+oChair(OFX - 4.4, -0.9);
+// ruang meeting: meja bulat + papan tulis "Q4" + sticky notes + jam dinding
+cyl(0.8, 0.8, 0.07, MOF.white, OFX + 1.0, 1.42, -1.4, world, 28); cyl(0.07, 0.25, 0.9, MOF.leg, OFX + 1.0, 0.96, -1.4, world, 12);
+{ const c = document.createElement('canvas'); c.width = 512; c.height = 300; const g = c.getContext('2d'); g.fillStyle = '#fbfbf8'; g.fillRect(0, 0, 512, 300);
+  g.strokeStyle = '#8a8f9a'; g.lineWidth = 8; g.strokeRect(4, 4, 504, 292); g.fillStyle = '#2f5ab8'; g.font = 'bold 64px sans-serif'; g.fillText('Q4', 30, 80);
+  g.strokeStyle = '#d8322f'; g.lineWidth = 6; g.beginPath(); g.moveTo(40, 250); g.lineTo(140, 200); g.lineTo(230, 230); g.lineTo(330, 140); g.lineTo(440, 90); g.stroke();
+  g.fillStyle = '#3a3d44'; g.font = 'bold 34px sans-serif'; g.fillText('SINERGI', 170, 70); g.fillText('???', 400, 260);
+  plane(2.2, 1.3, new THREE.MeshBasicMaterial({ map: P.tex(c) }), OFX + 1.0, 2.75, -2.35); }
+for (let i = 0; i < 8; i++) plane(0.22, 0.22, glow(['#ffe066', '#ff9ac0', '#9ae0a0', '#8ad0f0'][i % 4]), OFX + 2.45 + (i % 2) * 0.3, 2.2 + Math.floor(i / 2) * 0.3, -2.36);
+{ const c = document.createElement('canvas'); c.width = 128; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.lineWidth = 8; g.strokeStyle = '#2b2b30'; g.stroke();
+  g.lineWidth = 6; g.beginPath(); g.moveTo(64, 64); g.lineTo(64, 22); g.moveTo(64, 64); g.lineTo(92, 74); g.stroke();
+  const ck = plane(0.5, 0.5, new THREE.MeshBasicMaterial({ map: P.tex(c), transparent: true }), OFX - 0.6, 3.7, -2.4); }
+// pojok colokan: AC di dinding + stop kontak berisi banyak charger + bean bag
+{ const ax = OFX + 4.4; add(tbox(1.5, 0.45, 0.32, 1), MOF.ac, ax, 3.85, -2.3, world); add(tbox(1.3, 0.05, 0.04, 1), MOF.grey, ax, 3.66, -2.13, world);
+  plane(0.18, 0.08, glow('#4ae08a'), ax + 0.55, 3.9, -2.135);
+  add(tbox(0.9, 0.16, 0.08, 1), MOF.white, ax, 1.75, -2.42, world);
+  for (let k = 0; k < 5; k++) { add(tbox(0.1, 0.14, 0.08, 1), toon({ color: ['#2b2b30', '#f8f8f4', '#2b2b30', '#d8322f', '#f8f8f4'][k] }), ax - 0.34 + k * 0.17, 1.75, -2.35, world);
+  }
+  const bb = add(new THREE.SphereGeometry(0.55, 16, 12), toon({ color: '#f2b632' }), ax + 1.2, 0.85, -1.5); bb.scale.set(1, 0.6, 1); }
+// lampu gantung
+for (const lx of [-3.2, 1.0, 4.4]) { cyl(0.01, 0.01, 0.6, MOF.dark, OFX + lx, 4.3, -0.6, world, 6); cyl(0.12, 0.34, 0.26, MOF.dark, OFX + lx, 3.9, -0.6, world, 16);
+  const h = add(new THREE.SphereGeometry(1.0, 16, 10), new THREE.MeshBasicMaterial({ map: P.tex(P.radial('255,230,180', 0.18)), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }), OFX + lx, 3.7, -0.6); h.userData.ndSkip = true; h.scale.set(1.2, 0.6, 1); }
+
 // genangan habis hujan di depan rumah No.17 (worldAt wet: 1)
 const wetG = new THREE.Group(); world.add(wetG); wetG.visible = false;
 { const pm = new THREE.MeshBasicMaterial({ color: '#2a3a5a', transparent: true, opacity: 0.55, depthWrite: false });
