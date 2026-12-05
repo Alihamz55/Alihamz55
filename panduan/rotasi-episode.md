@@ -12,7 +12,7 @@ Permintaan pengguna: setiap episode ganti tokoh pendamping dan latar, jangan cum
 
 ## Bank latar
 - **Sudah ada:** kantor coworking 920 (open space, ruang meeting, pojok colokan + AC), panggung 0, kamar -40, gedung nikah 40, pos ronda 120, pantai 200, rumah No.17 240, gunung 320, pasar 400, dapur 480, bandara 560, gang malam (rumah), teras masjid 760, pangkas rambut 840.
-- **Ide latar baru:** warung kopi, kantor/coworking, kampus/kelas, stasiun & gerbong KRL, minimarket (tanpa merek), lapangan futsal, bengkel motor, rumah sakit (lucu, bukan tragedi), studio foto, kos-kosan.
+- **Ide latar baru:** warung kopi, kantor/coworking, kampus/kelas, minimarket (tanpa merek), lapangan futsal, bengkel motor, rumah sakit (lucu, bukan tragedi), studio foto, kos-kosan.
 
 ## Bank tokoh
 - **Sudah ada:** Bos `bosMilenial` (suara Orus, bos sok milenial), Ibu, Pak Darman, Ucup, Pocong, Mang Ujang, adik bayi, Kunti, Tuyul, Nona Ambon, Neng.
@@ -21,6 +21,7 @@ Permintaan pengguna: setiap episode ganti tokoh pendamping dan latar, jangan cum
 ## Riwayat (terbaru di atas)
 | Tanggal | Video | Pendamping utama | Lokasi utama |
 |---|---|---|---|
+| 5 Des | Asep Ketiduran di KRL, Muter Seharian | Ucup (+ suara pengumuman) | gerbong kereta komuter (set baru) |
 | 5 Des | Setahun Ngapain Aja? (Evaluasi Akhir Tahun) | Bos (tokoh baru) | kantor coworking (set baru) |
 | 4 Des | Asep Wearing vs Styling | Ibu + Pak Darman | kamar + halaman rumah |
 | 4 Des | Ibu Demam Drama India | Ibu | rumah |

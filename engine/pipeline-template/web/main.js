@@ -704,6 +704,51 @@ for (let i = 0; i < 8; i++) plane(0.22, 0.22, glow(['#ffe066', '#ff9ac0', '#9ae0
 for (const lx of [-3.2, 1.0, 4.4]) { cyl(0.01, 0.01, 0.6, MOF.dark, OFX + lx, 4.3, -0.6, world, 6); cyl(0.12, 0.34, 0.26, MOF.dark, OFX + lx, 3.9, -0.6, world, 16);
   const h = add(new THREE.SphereGeometry(1.0, 16, 10), new THREE.MeshBasicMaterial({ map: P.tex(P.radial('255,230,180', 0.18)), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }), OFX + lx, 3.7, -0.6); h.userData.ndSkip = true; h.scale.set(1.2, 0.6, 1); }
 
+// ===== GERBONG KERETA KOMUTER (x=1000), fiktif tanpa logo: bangku panjang, tiang, gantungan tangan, rak tas, jendela dengan pemandangan bergerak =====
+// worldAt: krlSky = warna langit jendela ('#ffffff' siang, '#ffc890' sore, '#3a4268' malam, '#7a8ab0' subuh); krlMove = kecepatan (0 = berhenti)
+const KX2 = 1000;
+const MKR = { floor: texM(P.plaster(191, 60), 1, 1, '#9a9ea6'), wall: texM(P.plaster(192, 20), 1, 1, '#e8eaee'), seat: toon({ color: '#4a7ab8' }), seatD: toon({ color: '#3a5a8a' }),
+  chrome: toon({ color: '#c8ccd4' }), dark: toon({ color: '#3a3d44' }), strap: toon({ color: '#f2c232' }), door: toon({ color: '#cfd4dc' }), red: toon({ color: '#d8322f' }) };
+add(tbox(10, 1.0, 6, 1.0), MKR.floor, KX2, 0, -0.5, world, { cast: false });
+add(tbox(10, 4.0, 0.3, 1.6), MKR.wall, KX2, 2.4, -2.1, world);
+for (const sd of [-1, 1]) add(tbox(0.3, 4.0, 5, 1.6), MKR.wall, KX2 + sd * 4.6, 2.4, 0.3, world);
+add(tbox(9.5, 0.14, 5, 1.2), MKR.wall, KX2, 4.15, 0.3, world, { cast: false });
+for (const lx of [-2.5, 0, 2.5]) { const lm = add(tbox(1.8, 0.06, 0.3, 1), glow('#f4fbff'), KX2 + lx, 4.06, 0.3, world, { cast: false }); }
+// jendela: pemandangan bergerak (tekstur digeser di worldState)
+const krlC = document.createElement('canvas'); krlC.width = 1024; krlC.height = 256;
+{ const g = krlC.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#8ec8f0'); gr.addColorStop(1, '#e0f0f8'); g.fillStyle = gr; g.fillRect(0, 0, 1024, 256);
+  for (let i = 0; i < 22; i++) { const w = 30 + (i * 37) % 50, h = 60 + (i * 71) % 110, x = i * 48; g.fillStyle = ['#a8b8c8', '#b8c4d0', '#98a8bc', '#c8b8a8'][i % 4]; g.fillRect(x, 200 - h, w, h);
+    g.fillStyle = 'rgba(255,255,230,0.7)'; for (let yy = 200 - h + 8; yy < 195; yy += 14) for (let xx = x + 5; xx < x + w - 5; xx += 10) if ((xx + yy + i) % 3) g.fillRect(xx, yy, 5, 7); }
+  g.fillStyle = '#5a9a4a'; for (let i = 0; i < 40; i++) { g.beginPath(); g.arc(i * 26 + 10, 205, 16 + (i % 3) * 6, 0, 7); g.fill(); }
+  g.fillStyle = '#6a6a72'; g.fillRect(0, 222, 1024, 34); g.fillStyle = '#3a3a40'; for (let x = 0; x < 1024; x += 64) g.fillRect(x, 222, 6, 34); }
+const krlTex = P.tex(krlC, 1, 1); krlTex.wrapS = THREE.RepeatWrapping; krlTex.repeat.set(0.35, 1);
+const krlWinMat = new THREE.MeshBasicMaterial({ map: krlTex, fog: false });
+for (const wx of [-2.8, -0.6, 1.6]) { plane(1.7, 1.0, krlWinMat, KX2 + wx, 2.55, -1.94);
+  for (const [w, h, x, y] of [[1.85, 0.08, 0, 0.54], [1.85, 0.08, 0, -0.54], [0.08, 1.1, -0.9, 0], [0.08, 1.1, 0.9, 0]]) add(tbox(w, h, 0.1, 1), MKR.dark, KX2 + wx + x, 2.55 + y, -1.9, world); }
+// pintu geser kanan (dengan kaca kecil)
+for (const dx of [-0.42, 0.42]) { add(tbox(0.8, 2.9, 0.08, 1), MKR.door, KX2 + 3.55 + dx, 1.95, -1.92, world); plane(0.4, 0.9, krlWinMat, KX2 + 3.55 + dx, 2.7, -1.87); }
+add(tbox(0.06, 2.9, 0.1, 1), MKR.dark, KX2 + 3.55, 1.95, -1.88, world);
+// bangku panjang di bawah jendela
+add(tbox(6.4, 0.18, 0.6, 1), MKR.seat, KX2 - 0.6, 1.05, -1.6, world); add(tbox(6.4, 0.55, 0.5, 1), MKR.dark, KX2 - 0.6, 0.72, -1.65, world);
+add(tbox(6.4, 0.75, 0.12, 1), MKR.seatD, KX2 - 0.6, 1.55, -1.88, world);
+// rak tas (di atas jendela): rangka + jeruji
+add(tbox(6.6, 0.05, 0.55, 1), MKR.chrome, KX2 - 0.6, 3.3, -1.68, world);
+for (let k = 0; k < 14; k++) add(tbox(0.03, 0.18, 0.5, 1), MKR.chrome, KX2 - 3.8 + k * 0.49, 3.2, -1.68, world);
+add(tbox(6.6, 0.04, 0.04, 1), MKR.chrome, KX2 - 0.6, 3.3, -1.42, world);
+// peta rute fiktif
+{ const c = document.createElement('canvas'); c.width = 1024; c.height = 96; const g = c.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 1024, 96);
+  g.fillStyle = '#e0303a'; g.fillRect(60, 44, 904, 8); const st = ['PONDOK MENTOK', 'KALI BINGUNG', 'CIPUTER', 'KANTOR ASEP', 'UJUNG BANGET'];
+  st.forEach((s, i) => { const x = 60 + i * 226; g.fillStyle = '#ffffff'; g.strokeStyle = '#e0303a'; g.lineWidth = 6; g.beginPath(); g.arc(x, 48, 12, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = '#2b2b30'; g.font = 'bold 20px sans-serif'; g.textAlign = 'center'; g.fillText(s, x, 88); });
+  plane(4.6, 0.43, new THREE.MeshBasicMaterial({ map: P.tex(c) }), KX2 - 0.6, 3.68, -1.94); }
+// tiang pegangan + palang + gantungan tangan
+for (const px of [-2.4, -0.3, 2.0]) cyl(0.04, 0.04, 3.6, MKR.chrome, KX2 + px, 2.3, 0.2, world, 10);
+{ const bar = cyl(0.03, 0.03, 8, MKR.chrome, KX2, 3.62, 0.2, world, 8); bar.rotation.z = Math.PI / 2; }
+for (let k = 0; k < 12; k++) { const sx = KX2 - 3.6 + k * 0.62; add(tbox(0.04, 0.32, 0.03, 1), MKR.strap, sx, 3.44, 0.2, world);
+  const r = add(new THREE.TorusGeometry(0.09, 0.02, 6, 16), MKR.strap, sx, 3.2, 0.2); }
+// tombol darurat merah kecil + stiker kursi prioritas (generik)
+add(tbox(0.12, 0.12, 0.04, 1), MKR.red, KX2 + 2.9, 2.0, -1.92, world);
+
 // genangan habis hujan di depan rumah No.17 (worldAt wet: 1)
 const wetG = new THREE.Group(); world.add(wetG); wetG.visible = false;
 { const pm = new THREE.MeshBasicMaterial({ color: '#2a3a5a', transparent: true, opacity: 0.55, depthWrite: false });
@@ -789,6 +834,7 @@ function worldState(S, f) {
   gangG.visible = !!S.gang; if (S.gang) { const on = (S.led ?? 0) && f % 30 < 15; gangG.userData.led.visible = gangG.userData.ledHalo.visible = !!on; }
   MRm.glass.color.set(S.gang ? '#1c2440' : '#9fd4ee'); if (deskGlow) deskGlow.visible = !S.blackout;
   dayWin.visible = !!S.dayWin;
+  krlTex.offset.x = (f * 0.006 * (S.krlMove ?? 1)) % 1; krlWinMat.color.set(S.krlSky || '#ffffff');
   starsG.visible = !!S.night; starsG.userData.big.visible = !S.noBig; starsG.userData.big.rotation.y = f * 0.05; starsG.userData.big.scale.setScalar(1 + 0.15 * Math.sin(f * 0.3));
 }
 
