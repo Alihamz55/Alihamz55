@@ -215,6 +215,8 @@ export const OUTFITS = {
   bosMilenial: { tunic: "#f8f8f4", skin: "#e0aa82", hair: "#2a1d18", arms: "#5a5f6a", legs: "#3a3a40", pants: "#3a3a40", puffer: "#5a5f6a", glasses: true, hairStyle: "belahTengah", moustache: "#2a1d18", idCard: "#2f6ab8" },
   asepCommuter: { tunic: "#3a6ab8", skin: "#d9a07a", hair: "#1a120c", arms: "#3a6ab8", legs: "#3a3f52", pants: "#3a3f52", zipJacket: true, ransel: "#ff8a2a", earbuds: true, bedhead: true },
   ucupBatikPagi: { tunic: "#2f5a6a", skin: "#d9a07a", hair: "#3a2418", arms: "#2f5a6a", legs: "#1d1d22", pants: "#1d1d22", batik: "#e8d8a8", slick: true },
+  asepGymPemula: { tunic: "#ffd23a", skin: "#d9a07a", hair: "#1a120c", arms: "#d9a07a", legs: "#d9a07a", pants: "#2a2c3a", headband: "#3a8fd5", sweat: true, neckTowel: "#f4f1ea" },
+  coachOtot: { tunic: "#d8322f", skin: "#b97a50", hair: "#1a120c", arms: "#b97a50", legs: "#22242a", pants: "#22242a", whistle: "#f2c232", hairStyle: "cepak" },
   ibuSelendangBollywood: { tunic: "#f08a2a", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#f08a2a", floral: "#ffd84a", bun: true, glasses: true, sash: "#c8203a", flowerClip: "#ffd84a" },
   darmanHandukCucian: { tunic: "#f6f3ec", skin: "#dca27a", hair: "#4e4844", arms: "#dca27a", legs: "#dca27a", sarung: "#3a6a4a", plaid: "#1e4430", moustache: "#3a2a20", turban: "#f4f1ea" },
   asepRaglanCukur: { tunic: "#f2c232", skin: "#d9a07a", hair: "#2a1a10", arms: "#2b2b30", legs: "#d9a07a", pants: "#2b2b30", hairStyle: "jambul", barberCape: "#3a6ab8", capeStripe: "#e8eef8" },

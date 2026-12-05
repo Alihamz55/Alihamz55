@@ -11,16 +11,17 @@ Permintaan pengguna: setiap episode ganti tokoh pendamping dan latar, jangan cum
 6. Sebelum mengusulkan naskah, cek tabel di bawah, lalu tulis rencana **tokoh + latar** di brief. Setelah video jadi, tambah satu baris di sini.
 
 ## Bank latar
-- **Sudah ada:** kantor coworking 920 (open space, ruang meeting, pojok colokan + AC), panggung 0, kamar -40, gedung nikah 40, pos ronda 120, pantai 200, rumah No.17 240, gunung 320, pasar 400, dapur 480, bandara 560, gang malam (rumah), teras masjid 760, pangkas rambut 840.
+- **Sudah ada:** kantor coworking 920 (open space, ruang meeting, pojok colokan + AC), panggung 0, kamar -40, gedung nikah 40, pos ronda 120, pantai 200, rumah No.17 240, gunung 320, pasar 400, dapur 480, bandara 560, gang malam (rumah), teras masjid 760, pangkas rambut 840, gerbong kereta komuter 1000, gym 1100.
 - **Ide latar baru:** warung kopi, kantor/coworking, kampus/kelas, minimarket (tanpa merek), lapangan futsal, bengkel motor, rumah sakit (lucu, bukan tragedi), studio foto, kos-kosan.
 
 ## Bank tokoh
-- **Sudah ada:** Bos `bosMilenial` (suara Orus, bos sok milenial), Ibu, Pak Darman, Ucup, Pocong, Mang Ujang, adik bayi, Kunti, Tuyul, Nona Ambon, Neng.
+- **Sudah ada:** Bos `bosMilenial` (suara Orus, bos sok milenial), Coach Bang Otot `coachOtot` (suara Alnilam, pelatih gym yang selalu teriak), Ibu, Pak Darman, Ucup, Pocong, Mang Ujang, adik bayi, Kunti, Tuyul, Nona Ambon, Neng.
 - **Ide tokoh baru (fiktif):** Bos kantor yang sok milenial, Bang Ojol yang filosofis, Teteh kasir minimarket, Pak RT tukang pengumuman, Dosen killer, Mbak barista, Kang bengkel, teman kos dari Medan.
 
 ## Riwayat (terbaru di atas)
 | Tanggal | Video | Pendamping utama | Lokasi utama |
 |---|---|---|---|
+| 5 Des | Asep Pertama Kali Nge-Gym | Coach Bang Otot (tokoh baru) | gym "Otot Jaya" (set baru) |
 | 5 Des | Asep Ketiduran di KRL, Muter Seharian | Ucup (+ suara pengumuman) | gerbong kereta komuter (set baru) |
 | 5 Des | Setahun Ngapain Aja? (Evaluasi Akhir Tahun) | Bos (tokoh baru) | kantor coworking (set baru) |
 | 4 Des | Asep Wearing vs Styling | Ibu + Pak Darman | kamar + halaman rumah |

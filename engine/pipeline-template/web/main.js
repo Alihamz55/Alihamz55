@@ -749,6 +749,57 @@ for (let k = 0; k < 12; k++) { const sx = KX2 - 3.6 + k * 0.62; add(tbox(0.04, 0
 // tombol darurat merah kecil + stiker kursi prioritas (generik)
 add(tbox(0.12, 0.12, 0.04, 1), MKR.red, KX2 + 2.9, 2.0, -1.92, world);
 
+// ===== GYM "OTOT JAYA" (x=1100), fiktif tanpa merek: lantai karet, dinding gelap + garis kuning, cermin besar, rak dumbel, squat rack, treadmill & sepeda statis latar, samsak gantung, papan "DILARANG BAWA GORENGAN" =====
+// zona (relatif GX): pintu masuk -4.4, barbel -2.4, treadmill +0.6, samsak +2.9, sepeda +4.4
+const GX = 1100;
+const MGY = { floor: texM(P.plaster(201, 0), 1, 1, '#4a4d55'), wall: texM(P.plaster(202, 220), 1, 1, '#3a3f4a'), wall2: texM(P.plaster(203, 30), 1, 1, '#d8d2c8'),
+  yel: toon({ color: '#f2c232' }), steel: toon({ color: '#b8bec8' }), black: toon({ color: '#22242a' }), red: toon({ color: '#d8322f' }), blue: toon({ color: '#2f6ac8' }),
+  green: toon({ color: '#3aa86a' }), mirror: toon({ color: '#9fb4c8' }), wood: toon({ color: '#a8743a' }), mat: toon({ color: '#2a2c32' }) };
+add(tbox(12, 1.0, 7, 1.0), MGY.floor, GX, 0, -0.5, world, { cast: false });
+// garis sambungan matras lantai
+for (let k = -5; k <= 5; k++) { const ln = add(tbox(0.02, 0.01, 7, 1), MGY.mat, GX + k, 0.505, -0.5, world, { cast: false }); }
+for (let k = -3; k <= 2; k++) add(tbox(12, 0.01, 0.02, 1), MGY.mat, GX, 0.505, k, world, { cast: false });
+add(tbox(12, 4.2, 0.3, 1.6), MGY.wall, GX, 2.5, -2.7, world);
+for (const sd of [-1, 1]) add(tbox(0.3, 4.2, 6, 1.6), MGY.wall, GX + sd * 5.6, 2.5, 0.2, world);
+add(tbox(11.5, 0.14, 6, 1.2), MGY.black, GX, 4.45, 0.2, world, { cast: false });
+add(tbox(12, 0.22, 0.05, 1), MGY.yel, GX, 1.3, -2.53, world, { cast: false });          // garis kuning di dinding
+for (const lx of [-3.6, -1.2, 1.2, 3.6]) add(tbox(1.6, 0.06, 0.28, 1), glow('#f4f8ff'), GX + lx, 4.36, 0.0, world, { cast: false });
+// cermin besar (bingkai hitam)
+add(tbox(3.2, 2.0, 0.04, 1), MGY.mirror, GX + 0.6, 2.5, -2.52, world, { cast: false });
+for (const [w, h, x, y] of [[3.3, 0.08, 0, 1.0], [3.3, 0.08, 0, -1.0], [0.08, 2.1, -1.62, 0], [0.08, 2.1, 1.62, 0]]) add(tbox(w, h, 0.06, 1), MGY.black, GX + 0.6 + x, 2.5 + y, -2.5, world);
+{ const hl = plane(0.5, 1.8, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.18 }), GX + 0.1, 2.5, -2.49); hl.rotation.z = -0.35; hl.userData.ndSkip = true; }
+// papan nama gym + papan larangan (tulisan fiktif)
+const gymSign = (txt, sub, bg, fg, w, h) => { const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * h / w); const g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); g.strokeStyle = fg; g.lineWidth = 10; g.strokeRect(8, 8, c.width - 16, c.height - 16);
+  g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `bold ${Math.round(c.height * (sub ? 0.36 : 0.5))}px sans-serif`; g.fillText(txt, 256, c.height * (sub ? 0.4 : 0.52));
+  if (sub) { g.font = `bold ${Math.round(c.height * 0.2)}px sans-serif`; g.fillText(sub, 256, c.height * 0.76); } return new THREE.MeshBasicMaterial({ map: P.tex(c) }); };
+plane(2.6, 0.62, gymSign('OTOT JAYA', 'GYM • BUKA 24 JAM', '#22242a', '#f2c232', 2.6, 0.62), GX - 2.4, 3.6, -2.53);
+plane(1.3, 0.85, gymSign('DILARANG', 'BAWA GORENGAN', '#fff4e0', '#d8322f', 1.3, 0.85), GX + 3.0, 2.65, -2.53);
+plane(1.0, 0.7, gymSign('NO PAIN', 'NO GAIN', '#2f6ac8', '#ffffff', 1.0, 0.7), GX + 4.5, 2.7, -2.53);
+// pintu masuk (kiri) + keset
+add(tbox(1.2, 2.5, 0.08, 1), MGY.wall2, GX - 4.4, 1.75, -2.5, world);
+add(tbox(0.06, 0.4, 0.08, 1), MGY.steel, GX - 3.95, 1.75, -2.42, world);
+plane(0.9, 0.4, gymSign('MASUK', '', '#3aa86a', '#ffffff', 0.9, 0.4), GX - 4.4, 3.25, -2.45);
+add(tbox(1.2, 0.03, 0.7, 1), MGY.red, GX - 4.4, 0.52, -1.6, world, { cast: false });
+// rak dumbel (belakang zona barbel)
+add(tbox(2.4, 0.08, 0.6, 1), MGY.black, GX - 2.4, 0.95, -2.2, world); add(tbox(2.4, 0.08, 0.6, 1), MGY.black, GX - 2.4, 1.45, -2.2, world);
+for (const lx of [-1.15, 1.15]) add(tbox(0.08, 1.2, 0.6, 1), MGY.black, GX - 2.4 + lx, 1.1, -2.2, world);
+for (let k = 0; k < 8; k++) for (const ry of [1.05, 1.55]) { const dx = GX - 3.4 + k * 0.28, col = [MGY.red, MGY.blue, MGY.yel, MGY.green][(k + (ry > 1.2 ? 1 : 0)) % 4];
+  const h = cyl(0.025, 0.025, 0.36, MGY.steel, dx, ry, -2.15, world, 8); h.rotation.x = Math.PI / 2;
+  for (const dz of [-0.15, 0.15]) { const b = cyl(0.07 + k * 0.006, 0.07 + k * 0.006, 0.06, col, dx, ry, -2.15 + dz, world, 12); b.rotation.x = Math.PI / 2; } }
+// treadmill latar (2 buah)
+for (const tx of [1.2, 2.2]) { add(tbox(0.7, 0.18, 1.6, 1), MGY.black, GX + tx, 0.6, -1.8, world); add(tbox(0.6, 0.02, 1.4, 1), MGY.mat, GX + tx, 0.7, -1.8, world);
+  for (const sx of [-0.3, 0.3]) add(tbox(0.05, 1.0, 0.05, 1), MGY.steel, GX + tx + sx, 1.2, -1.1, world);
+  add(tbox(0.7, 0.3, 0.12, 1), MGY.black, GX + tx, 1.75, -1.1, world); add(tbox(0.4, 0.14, 0.02, 1), glow('#7ad8ff'), GX + tx, 1.78, -1.03, world, { cast: false }); }
+// samsak gantung (rantai ke plafon)
+cyl(0.015, 0.015, 1.0, MGY.steel, GX + 2.9, 3.95, -0.7, world, 6);
+cyl(0.32, 0.32, 1.5, MGY.red, GX + 2.9, 2.7, -0.7, world, 20);
+cyl(0.33, 0.33, 0.12, MGY.black, GX + 2.9, 3.4, -0.7, world, 20); cyl(0.33, 0.33, 0.12, MGY.black, GX + 2.9, 2.0, -0.7, world, 20);
+// sepeda statis latar
+for (const bx of [4.0, 4.9]) { add(tbox(0.12, 0.08, 1.0, 1), MGY.black, GX + bx, 0.56, -1.9, world); const p_ = add(tbox(0.08, 0.9, 0.08, 1), MGY.steel, GX + bx, 1.0, -1.65, world); p_.rotation.x = -0.3;
+  add(tbox(0.2, 0.06, 0.3, 1), MGY.black, GX + bx, 1.45, -1.6, world); const q_ = add(tbox(0.06, 1.0, 0.06, 1), MGY.steel, GX + bx, 1.1, -2.25, world); q_.rotation.x = 0.25;
+  add(tbox(0.4, 0.05, 0.08, 1), MGY.black, GX + bx, 1.62, -2.35, world); const fw = cyl(0.22, 0.22, 0.08, MGY.black, GX + bx, 0.8, -2.2, world, 18); fw.rotation.z = Math.PI / 2; }
+
 // genangan habis hujan di depan rumah No.17 (worldAt wet: 1)
 const wetG = new THREE.Group(); world.add(wetG); wetG.visible = false;
 { const pm = new THREE.MeshBasicMaterial({ color: '#2a3a5a', transparent: true, opacity: 0.55, depthWrite: false });
