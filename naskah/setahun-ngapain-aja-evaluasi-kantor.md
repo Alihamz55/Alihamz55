@@ -1,6 +1,6 @@
 # Setahun Ngapain Aja? (Evaluasi Akhir Tahun)
 
-**Status:** sedang diproduksi (5 Des 2026): `video/Setahun-Ngapain-Aja-YT.mp4`.
+**Status:** sudah diproduksi (5 Des 2026): `video/Setahun-Ngapain-Aja-YT.mp4`.
 **Tren:** kalimat "setahun gw ngapain aja ya, tiba-tiba Desember" yang meledak di TikTok sejak 1 Des 2026. Kita pakai kalimatnya saja sebagai premis (tanpa sound atau kreator aslinya).
 **Rotasi (aturan baru):** latar **kantor coworking** (set baru), lawan main **Bos** (tokoh baru). Tanpa rumah, tanpa Ibu/Pak Darman.
 
