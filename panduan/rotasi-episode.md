@@ -1,0 +1,32 @@
+# Rotasi Tokoh & Latar (wajib mulai 5 Des 2026)
+
+Permintaan pengguna: setiap episode ganti tokoh pendamping dan latar, jangan cuma kehidupan di rumah, supaya penonton tidak bosan.
+
+## Aturan
+1. **Asep tetap tokoh utama** (wajah channel). Yang berganti adalah **tokoh pendamping utama** (lawan main).
+2. **Pendamping utama tidak boleh sama dengan episode sebelumnya.** Ibu atau Pak Darman paling banyak jadi pendamping utama **1 dari 3 episode**.
+3. **Lokasi utama tidak boleh mengulang dari 3 episode terakhir.** Rumah (kamar, ruang tengah, dapur, halaman No.17) paling banyak **1 dari 3 episode**.
+4. Boleh (dan dianjurkan) membuat **tokoh fiktif baru** (wajah, suara, dan ciri tetap). Catat di tabel tokoh di `CLAUDE.md` supaya bisa dipakai lagi jadi tokoh berulang.
+5. Latar baru dibuat di `main.js` (x baru, jangan bentrok), lalu dicatat di daftar latar di `CLAUDE.md`.
+6. Sebelum mengusulkan naskah, cek tabel di bawah, lalu tulis rencana **tokoh + latar** di brief. Setelah video jadi, tambah satu baris di sini.
+
+## Bank latar
+- **Sudah ada:** panggung 0, kamar -40, gedung nikah 40, pos ronda 120, pantai 200, rumah No.17 240, gunung 320, pasar 400, dapur 480, bandara 560, gang malam (rumah), teras masjid 760, pangkas rambut 840.
+- **Ide latar baru:** warung kopi, kantor/coworking, kampus/kelas, stasiun & gerbong KRL, minimarket (tanpa merek), lapangan futsal, bengkel motor, rumah sakit (lucu, bukan tragedi), studio foto, kos-kosan.
+
+## Bank tokoh
+- **Sudah ada:** Ibu, Pak Darman, Ucup, Pocong, Mang Ujang, adik bayi, Kunti, Tuyul, Nona Ambon, Neng.
+- **Ide tokoh baru (fiktif):** Bos kantor yang sok milenial, Bang Ojol yang filosofis, Teteh kasir minimarket, Pak RT tukang pengumuman, Dosen killer, Mbak barista, Kang bengkel, teman kos dari Medan.
+
+## Riwayat (terbaru di atas)
+| Tanggal | Video | Pendamping utama | Lokasi utama |
+|---|---|---|---|
+| 4 Des | Asep Wearing vs Styling | Ibu + Pak Darman | kamar + halaman rumah |
+| 4 Des | Ibu Demam Drama India | Ibu | rumah |
+| 4 Des | Tipisin Dikit, Kang | tukang cukur | pangkas rambut |
+| 4 Des | Ibu Minta Diajarin HP | Ibu | kamar |
+| 3 Des | Bapak Tidur Tapi Lagi Nonton | Pak Darman | ruang tengah |
+| 3 Des | Sendal Jumatan | Pak Darman | teras masjid |
+| 3 Des | Malam Jumat Antre Kamar Mandi | Kunti & Tuyul | rumah (lorong mimpi) |
+
+**Status sekarang:** 5 dari 7 video terakhir berlatar rumah dengan Ibu/Pak Darman. Episode berikutnya **wajib di luar rumah** dan **tanpa Ibu/Pak Darman** sebagai pendamping utama.

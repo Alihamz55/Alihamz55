@@ -54,6 +54,7 @@ Setiap kali menulis naskah, ide, atau materi komedi, **ikuti `panduan/master-com
 ## Channel dan tren
 
 - YouTube **@malamkomedi** (sekitar 100 subscriber per November 2026). Video terlaris: Handphone Baru (24 ribu) dan Diundang ke Nikahan Mantan (23 ribu). Keduanya bertema relate sehari-hari.
+- **Rotasi tokoh & latar (wajib, mulai 5 Des 2026):** Asep tetap tokoh utama, tapi pendamping utama & lokasi berganti tiap episode (Ibu/Pak Darman & rumah maks. 1 dari 3 episode; lokasi tidak mengulang dari 3 episode terakhir; boleh buat tokoh fiktif & latar baru). Aturan, bank ide, dan riwayat di **`panduan/rotasi-episode.md`**: cek sebelum usul naskah, isi setelah video jadi.
 - Strategi: **seri dengan tokoh tetap**, tema relate dan lagi tren (cari lewat Firecrawl), upload 1 video per hari jam 18.00–21.00 WIB.
 - Website **https://malam-komedi.vercel.app**: proyek Vercel `malam-komedi`, tim `team_vpElMlyQBcpuyBLecPx3Pkgj`, kode di `site/`. Terverifikasi di Google Search Console (tag meta di `site/index.html`, jangan dihapus). Gambar kartu diambil lewat jsDelivr dari repo ini.
 
