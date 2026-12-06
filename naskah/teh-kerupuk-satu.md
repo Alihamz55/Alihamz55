@@ -42,7 +42,7 @@
 4. **Punchline utama:** "Totalnya... delapan ratus empat puluh tujuh ribu, Kak." → "Urang cuma bawa dua rebu."
 5. **Tag:** "Bisa kok, Kak. Kerupuknya aja." lalu "Sekalian pulsanya, Kak?" (Asep kabur).
 6. **Callback penutup:** kerupuknya ketinggalan di meja kasir, yang kebawa cuma struk 1,2 km.
-7. **Estimasi durasi:** 43 dtk + akhiran 5,9 dtk = ±49 dtk.
+7. **Estimasi durasi:** 43 dtk + akhiran 5,9 dtk = 48,9 dtk.
 8. **Intonasi & jeda:** Teteh cepat, ramah, tanpa napas (kontras dengan "Totalnya..." yang pelan); Asep gengsi lalu lemas. Montase 2,4 dtk sebelum total; tahan wajah Asep high angle ±1 dtk sesudahnya; jeda 1,7 dtk untuk adegan kabur.
 
 ## Kostum
