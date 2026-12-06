@@ -860,6 +860,50 @@ for (const [x, z, a, b] of [[-8, -9, '#e86aa6', '#f4f1ea'], [-4, -10, '#3aa86a',
   const c = add(new THREE.ConeGeometry(1.4, 1.3, 4), stripeM(a, b), PMX + x, 2.4, z, world, { cast: false }); c.rotation.y = 0.78; add(tbox(1.9, 1.3, 1.9, 1), MPM.wht, PMX + x, 1.15, z, world, { cast: false }); }
 for (let k = 0; k < 9; k++) { const tx = -12 + k * 3.1, tz = -17 - (k % 3); add(new THREE.SphereGeometry(1.6 + (k % 2) * 0.5, 10, 8), MPM.tree, PMX + tx, 2.6 + (k % 2), tz, world, { cast: false }); }
 
+// ===== MINIMARKET "SERBA MURAH 24 JAM" (x=1300), fiktif tanpa merek: lantai keramik putih, meja kasir + mesin kasir + printer struk, rak produk warna-warni,
+// rak voucher di belakang kasir, kulkas minuman menyala, pintu kaca kanan (malam di luar), lampu neon plafon. Zona (relatif MMX): kasir -0.3 (Teteh z -1.35, pembeli z 0.45), rak kiri -3.5, kulkas +2.8, pintu +4.6
+const MMX = 1300;
+const MMM = { floor: texM(P.checker(301, '#f6f6f2', '#e6e8e8'), 8, 6), wall: texM(P.plaster(302, 10), 1, 1, '#f4f2ec'), red: toon({ color: '#d8322f' }), blu: toon({ color: '#2f6ac8' }),
+  yel: toon({ color: '#f2c232' }), wht: toon({ color: '#f8f8f4' }), grey: toon({ color: '#9aa2ac' }), dark: toon({ color: '#2a2c32' }), steel: toon({ color: '#c8ccd4' }), counter: toon({ color: '#e8e4dc' }) };
+add(tbox(12, 1.0, 9, 1.0), MMM.floor, MMX, 0, -0.5, world, { cast: false });
+add(tbox(12, 4.4, 0.3, 1.6), MMM.wall, MMX, 2.6, -2.85, world);
+add(tbox(0.3, 4.4, 8, 1.6), MMM.wall, MMX - 5.6, 2.6, 0.5, world);
+add(tbox(11.5, 0.14, 8, 1.2), MMM.wht, MMX, 4.6, 0.5, world, { cast: false });
+add(tbox(12, 0.5, 0.05, 1), MMM.red, MMX, 3.9, -2.68, world, { cast: false }); add(tbox(12, 0.12, 0.05, 1), MMM.yel, MMX, 3.6, -2.68, world, { cast: false });
+for (const lx of [-3.6, -1.2, 1.2, 3.6]) for (const lz of [-1.2, 1.2]) add(tbox(1.6, 0.06, 0.22, 1), glow('#f6fbff'), MMX + lx, 4.5, lz, world, { cast: false });
+plane(3.2, 0.62, gymSign('SERBA MURAH', 'MINIMARKET • 24 JAM', '#d8322f', '#ffffff', 3.2, 0.62), MMX - 0.3, 3.15, -2.68);
+plane(1.4, 0.9, gymSign('PROMO!', 'BELI 2 GRATIS 1', '#f2c232', '#d8322f', 1.4, 0.9), MMX - 3.4, 3.1, -2.68);
+// rak voucher/pulsa di belakang kasir (kartu-kartu warna)
+add(tbox(2.4, 1.6, 0.35, 1), MMM.dark, MMX - 0.3, 1.75, -2.55, world);
+for (let r = 0; r < 4; r++) for (let k = 0; k < 10; k++) add(tbox(0.17, 0.28, 0.03, 1), [MMM.red, MMM.blu, MMM.yel, MMM.wht, toon({ color: '#3aa86a' })][(k + r * 2) % 5], MMX - 1.3 + k * 0.22, 1.12 + r * 0.38, -2.36, world, { cast: false });
+plane(1.0, 0.32, gymSign('PULSA', '', '#2f6ac8', '#ffffff', 1.0, 0.32), MMX - 0.3, 2.75, -2.36);
+// meja kasir
+add(tbox(3.0, 1.0, 0.8, 1), MMM.counter, MMX - 0.3, 1.0, -0.65, world);
+add(tbox(3.1, 0.06, 0.9, 1), MMM.grey, MMX - 0.3, 1.53, -0.65, world);
+add(tbox(3.0, 0.12, 0.05, 1), MMM.red, MMX - 0.3, 1.2, -0.24, world, { cast: false });
+// mesin kasir + layar + printer struk (struknya digambar di story)
+add(tbox(0.5, 0.18, 0.42, 1), MMM.dark, MMX - 0.75, 1.65, -0.75, world);
+{ const sc = add(tbox(0.42, 0.3, 0.04, 1), MMM.dark, MMX - 0.75, 1.98, -0.85, world); sc.rotation.x = -0.25; add(tbox(0.36, 0.24, 0.01, 1), glow('#7ad8ff'), MMX - 0.75, 1.985, -0.825, world, { cast: false }).rotation.x = -0.25; }
+add(tbox(0.26, 0.2, 0.3, 1), MMM.dark, MMX + 0.15, 1.66, -0.7, world);
+add(tbox(0.18, 0.02, 0.05, 1), MMM.wht, MMX + 0.15, 1.77, -0.56, world, { cast: false });
+// rak permen kecil di ujung meja
+add(tbox(0.5, 0.5, 0.3, 1), MMM.steel, MMX + 0.95, 1.8, -0.75, world);
+for (let k = 0; k < 6; k++) add(tbox(0.12, 0.14, 0.06, 1), [MMM.red, MMM.yel, MMM.blu][k % 3], MMX + 0.8 + (k % 3) * 0.15, 1.7 + Math.floor(k / 3) * 0.22, -0.58, world, { cast: false });
+// rak produk kiri (2 baris, menghadap kamera)
+const prodC = ['#d8322f', '#f2c232', '#2f6ac8', '#3aa86a', '#e86aa6', '#f08a2a', '#f8f8f4', '#7a4aa8'].map((c) => toon({ color: c }));
+for (const [rx, rz] of [[-3.6, -1.9], [-3.6, 0.4]]) { add(tbox(2.6, 2.0, 0.6, 1), MMM.wht, MMX + rx, 1.5, rz, world);
+  for (let s_ = 0; s_ < 4; s_++) { add(tbox(2.6, 0.04, 0.66, 1), MMM.grey, MMX + rx, 0.75 + s_ * 0.45, rz + 0.02, world, { cast: false });
+    for (let k = 0; k < 9; k++) add(tbox(0.22, 0.28 + ((k + s_) % 3) * 0.04, 0.12, 1), prodC[(k * 3 + s_) % 8], MMX + rx - 1.12 + k * 0.28, 0.92 + s_ * 0.45, rz + 0.33, world, { cast: false }); } }
+// kulkas minuman menyala (belakang kanan)
+for (const kx of [2.3, 3.4]) { add(tbox(1.05, 2.4, 0.7, 1), MMM.dark, MMX + kx, 1.7, -2.3, world); add(tbox(0.9, 2.1, 0.02, 1), glow('#dff4ff', 0.9), MMX + kx, 1.75, -1.94, world, { cast: false });
+  for (let s_ = 0; s_ < 4; s_++) for (let k = 0; k < 5; k++) cyl(0.06, 0.06, 0.26, prodC[(k + s_ + (kx > 3 ? 2 : 0)) % 8], MMX + kx - 0.32 + k * 0.16, 0.95 + s_ * 0.5, -1.98, world, 8); }
+// dinding kaca + pintu (kanan), malam di luar
+add(tbox(0.12, 4.4, 8, 1), MMM.dark, MMX + 5.6, 2.6, 0.5, world);
+plane(7.6, 3.6, new THREE.MeshBasicMaterial({ color: '#1c2a48' }), MMX + 5.5, 2.3, 0.5).rotation.y = -Math.PI / 2;
+for (const z of [-2.2, -0.2, 1.8, 3.8]) add(tbox(0.16, 3.8, 0.1, 1), MMM.steel, MMX + 5.45, 2.4, z, world);
+plane(0.9, 0.3, gymSign('KELUAR', '', '#3aa86a', '#ffffff', 0.9, 0.3), MMX + 5.4, 3.75, 0.8).rotation.y = -Math.PI / 2;
+for (const [x, z, r] of [[5.48, -1.2, 0.3], [5.48, 2.6, 0.25]]) { const l = add(new THREE.SphereGeometry(r, 10, 8), glow('#ffd27a', 0.8), MMX + x + 0.1, 3.2, z, world, { cast: false }); l.userData.ndSkip = true; }
+
 // genangan habis hujan di depan rumah No.17 (worldAt wet: 1)
 const wetG = new THREE.Group(); world.add(wetG); wetG.visible = false;
 { const pm = new THREE.MeshBasicMaterial({ color: '#2a3a5a', transparent: true, opacity: 0.55, depthWrite: false });
