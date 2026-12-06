@@ -22,6 +22,7 @@
 
 | Video | Asep | Pak Darman | Ibu | Lainnya |
 |---|---|---|---|---|
+| Kiper Paling Sakti Se-RT (6 Des) | `asepKiper` (jersey kiper hijau stabilo garis hijau tua, celana pendek hitam, ikat kepala pink, rambut mohawk) **baru** | | | tokoh baru **Bang Kapten** `kaptenFutsal` (jersey merah garis putih, celana putih, ikat kepala kuning, cepak; suara Sadachbia) **baru**; striker `strikerLawan` (jersey biru garis kuning, spiky) **baru**; set baru lapangan futsal (x=1400) |
 | Teh, Kerupuk Satu (6 Des) | `asepBeliKerupuk` (kaos kuning garis oranye, sarung ungu kotak pink, sandal jepit beda warna hijau/pink, rambut poni samping) **baru** | | `ibuDasterKerupuk` (daster toska bunga putih, rol rambut kuning) **baru** | tokoh baru **Teteh Kasir** `tehKasir` (polo merah, celemek biru, ID card kuning, cepol + jepit bunga, anting; suara Laomedeia) **baru**; set baru minimarket (x=1300) |
 | Asep Naik Mobil Terbang (6 Des) | `asepVlogger` (jaket zip oranye, celana biru tua, kacamata di atas kepala, rambut spiky, pegang HP live) **baru** | | | tokoh baru **Mang Wahana** `mangWahana` (kaos hijau, topi merah, kumis, handuk kuning di leher; suara Iapetus) **baru**; bocah antre `bocahAntre1/2/3` (skala 0,62) **baru**; set baru pasar malam (x=1200) |
 | Asep Pertama Kali Nge-Gym (5 Des) | `asepGymPemula` (kaos tanpa lengan kuning, celana pendek gelap, ikat kepala biru, handuk leher, keringetan) **baru** | | | tokoh baru **Coach** `coachOtot` (kaos tanpa lengan merah, celana hitam, peluit kuning, cepak; skala 1,1; suara Alnilam) **baru**; set baru gym (x=1100) |

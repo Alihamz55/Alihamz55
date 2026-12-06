@@ -904,6 +904,41 @@ for (const z of [-2.2, -0.2, 1.8, 3.8]) add(tbox(0.16, 3.8, 0.1, 1), MMM.steel, 
 plane(0.9, 0.3, gymSign('KELUAR', '', '#3aa86a', '#ffffff', 0.9, 0.3), MMX + 5.4, 3.75, 0.8).rotation.y = -Math.PI / 2;
 for (const [x, z, r] of [[5.48, -1.2, 0.3], [5.48, 2.6, 0.25]]) { const l = add(new THREE.SphereGeometry(r, 10, 8), glow('#ffd27a', 0.8), MMX + x + 0.1, 3.2, z, world, { cast: false }); l.userData.ndSkip = true; }
 
+// ===== LAPANGAN FUTSAL INDOOR "GOR RT 05" (x=1400), malam, fiktif tanpa merek: lantai vinil hijau + garis putih, gawang (tiang putih, jaring), dinding biru tua + jaring pengaman,
+// spanduk "FUTSAL CUP RT 05", papan skor kosong (angka di overlay), bangku cadangan kiri (galon di atasnya digambar di story), lampu sorot. Zona (relatif FSX): gawang x 0 (garis gawang z -2, jaring belakang z -3), kiper z -1.2, bangku x -4.3
+const FSX = 1400;
+const MFS = { floor: texM(P.plaster(401, 0), 1, 1, '#2f8a4a'), floor2: toon({ color: '#2a7a42' }), line: toon({ color: '#f4f4ee' }), wall: texM(P.plaster(402, 200), 1, 1, '#24345a'),
+  post: toon({ color: '#f8f8f4' }), red: toon({ color: '#d8322f' }), yel: toon({ color: '#f2c232' }), dark: toon({ color: '#1d222c' }), wood: toon({ color: '#b07a42' }), steel: toon({ color: '#9aa2ac' }) };
+add(tbox(16, 1.0, 14, 1.0), MFS.floor, FSX, 0, 0.5, world, { cast: false });
+for (let k = -7; k <= 7; k += 2) add(tbox(1, 0.004, 14, 1), MFS.floor2, FSX + k, 0.502, 0.5, world, { cast: false });
+const fline = (w, d, x, z) => add(tbox(w, 0.01, d, 1), MFS.line, FSX + x, 0.506, z, world, { cast: false });
+fline(12, 0.07, 0, -2.0); fline(0.07, 9, -6, 2.5); fline(0.07, 9, 6, 2.5);
+{ const arc = add(new THREE.TorusGeometry(2.6, 0.035, 4, 48, Math.PI), MFS.line, FSX, 0.507, -2.0, world, { cast: false }); arc.rotation.x = Math.PI / 2; arc.scale.z = 0.02; }
+{ const sp = add(new THREE.CircleGeometry(0.08, 16), MFS.line, FSX, 0.508, 1.0, world, { cast: false }); sp.rotation.x = -Math.PI / 2; }
+// gawang: tiang + mistar putih bergaris merah, jaring (tekstur kisi transparan)
+for (const sx of [-1.5, 1.5]) { cyl(0.045, 0.045, 2.0, MFS.post, FSX + sx, 1.5, -2.0, world, 10); for (let k = 0; k < 4; k++) cyl(0.047, 0.047, 0.18, MFS.red, FSX + sx, 0.75 + k * 0.5, -2.0, world, 10); }
+{ const cb = cyl(0.045, 0.045, 3.09, MFS.post, FSX, 2.5, -2.0, world, 10); cb.rotation.z = Math.PI / 2; }
+const netTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.strokeStyle = 'rgba(250,250,250,0.85)'; g.lineWidth = 3;
+  for (let i = 0; i <= 256; i += 21) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(256, i); g.stroke(); } const t = P.tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
+const netM = (rx, ry) => { const t = netTex.clone(); t.needsUpdate = true; t.repeat.set(rx, ry); return new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide, depthWrite: false }); };
+{ const b = plane(3.0, 2.0, netM(6, 4), FSX, 1.5, -3.0); b.userData.ndSkip = true;
+  const tp = plane(3.0, 1.0, netM(6, 2), FSX, 2.5, -2.5); tp.rotation.x = Math.PI / 2; tp.userData.ndSkip = true;
+  for (const sx of [-1.5, 1.5]) { const sd = plane(1.0, 2.0, netM(2, 4), FSX + sx, 1.5, -2.5); sd.rotation.y = Math.PI / 2; sd.userData.ndSkip = true; }
+  for (const sx of [-1.5, 1.5]) { const bar = cyl(0.02, 0.02, 1.0, MFS.steel, FSX + sx, 0.52, -2.5, world, 6); bar.rotation.x = Math.PI / 2; } cyl(0.02, 0.02, 3.0, MFS.steel, FSX, 0.52, -3.0, world, 6).rotation.z = Math.PI / 2; }
+// dinding, jaring pengaman, spanduk, papan skor
+add(tbox(16, 6, 0.3, 1.6), MFS.wall, FSX, 3.4, -4.2, world);
+for (const sd of [-1, 1]) add(tbox(0.3, 6, 12, 1.6), MFS.wall, FSX + sd * 7.6, 3.4, 1.0, world);
+add(tbox(16, 0.9, 0.06, 1), MFS.dark, FSX, 0.95, -4.0, world, { cast: false });
+{ const sn = plane(14, 3.6, netM(40, 10), FSX, 3.3, -3.95); sn.userData.ndSkip = true; }
+plane(4.6, 0.8, gymSign('FUTSAL CUP RT 05', 'MALAM MINGGU • JUARA DAPET GALON', '#d8322f', '#ffffff', 4.6, 0.8), FSX - 0.2, 4.3, -3.9);
+add(tbox(2.6, 1.0, 0.12, 1), MFS.dark, FSX + 4.2, 4.2, -3.9, world); plane(2.4, 0.22, gymSign('SKOR', '', '#1d222c', '#f2c232', 2.4, 0.22), FSX + 4.2, 4.58, -3.83);
+for (const sx of [-0.62, 0.62]) add(tbox(0.9, 0.5, 0.02, 1), glow('#ff5a3a', 0.9), FSX + 4.2 + sx, 4.1, -3.83, world, { cast: false });
+// bangku cadangan kiri
+add(tbox(2.4, 0.08, 0.5, 1), MFS.wood, FSX - 4.3, 0.95, -1.0, world); for (const lx of [-1.0, 1.0]) add(tbox(0.08, 0.45, 0.45, 1), MFS.steel, FSX - 4.3 + lx, 0.72, -1.0, world);
+// lampu sorot di plafon
+add(tbox(15, 0.12, 10, 1), MFS.dark, FSX, 6.3, 0.5, world, { cast: false });
+for (const lx of [-4.5, -1.5, 1.5, 4.5]) for (const lz of [-2.0, 2.0]) { add(tbox(0.9, 0.18, 0.5, 1), MFS.dark, FSX + lx, 6.1, lz, world); add(tbox(0.8, 0.03, 0.4, 1), glow('#f8fbff'), FSX + lx, 6.0, lz, world, { cast: false }); }
+
 // genangan habis hujan di depan rumah No.17 (worldAt wet: 1)
 const wetG = new THREE.Group(); world.add(wetG); wetG.visible = false;
 { const pm = new THREE.MeshBasicMaterial({ color: '#2a3a5a', transparent: true, opacity: 0.55, depthWrite: false });
