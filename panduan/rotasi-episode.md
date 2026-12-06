@@ -21,6 +21,7 @@ Permintaan pengguna: setiap episode ganti tokoh pendamping dan latar, jangan cum
 ## Riwayat (terbaru di atas)
 | Tanggal | Video | Pendamping utama | Lokasi utama |
 |---|---|---|---|
+| 6 Des | Bapak Bisa Benerin Sendiri | Pak Darman | rumah: dapur pagi + halaman No.17 sore |
 | 6 Des | Kiper Paling Sakti Se-RT | Bang Kapten (tokoh baru) + striker lawan | lapangan futsal indoor (set baru) |
 | 6 Des | Teh, Kerupuk Satu | Teteh Kasir (tokoh baru); Ibu cameo 1 kalimat | minimarket (set baru) + teras rumah (penutup singkat) |
 | 6 Des | Asep Naik Mobil Terbang | Mang Wahana (tokoh baru) + bocah antre | pasar malam (set baru) |
@@ -35,4 +36,4 @@ Permintaan pengguna: setiap episode ganti tokoh pendamping dan latar, jangan cum
 | 3 Des | Sendal Jumatan | Pak Darman | teras masjid |
 | 3 Des | Malam Jumat Antre Kamar Mandi | Kunti & Tuyul | rumah (lorong mimpi) |
 
-**Status sekarang:** 6 episode terakhir keluar rumah (kantor, kereta, gym, pasar malam, minimarket, futsal) dengan pendamping berbeda. Episode berikutnya **disarankan di rumah dengan Pak Darman** (sudah lama nggak muncul), atau lokasi baru (warung kopi, bengkel, kampus).
+**Status sekarang:** episode terakhir di rumah dengan Pak Darman. 2 episode berikutnya **wajib di luar rumah** dan **bukan Ibu/Pak Darman** sebagai pendamping utama. Ide: warung kopi, bengkel motor, kampus, studio foto, kos-kosan (tokoh baru: Bang Ojol filosofis, Kang bengkel, Mbak barista).

@@ -2707,6 +2707,8 @@ export const OUTFITS = {
   ibuDasterKerupuk: { tunic: "#2aa8a0", skin: "#f0c49c", hair: "#2b211c", arms: "#f0c49c", dress: "#2aa8a0", floral: "#ffffff", bun: true, glasses: true, rollers: "#ffd84a" },
   asepKiper: { tunic: "#9be22a", skin: "#d9a07a", hair: "#1a120c", arms: "#9be22a", legs: "#d9a07a", pants: "#1d1d22", stripes: "#2a8a3a", hairStyle: "mohawk", headband: "#ff4aa0" },
   kaptenFutsal: { tunic: "#d8322f", skin: "#c99067", hair: "#1a120c", arms: "#c99067", legs: "#c99067", pants: "#f4f1ea", stripes: "#ffffff", hairStyle: "cepak", headband: "#f2c232" },
+  asepBasahKuyup: { tunic: "#5ac8d8", skin: "#d9a07a", hair: "#1a120c", arms: "#d9a07a", legs: "#d9a07a", pants: "#e8742c", hairStyle: "keriting", wet: true, sandalL: "#2f6ac8", sandalR: "#2f6ac8" },
+  darmanTukangLakban: { tunic: "#e8dcc0", skin: "#dca27a", hair: "#4e4844", arms: "#e8dcc0", legs: "#5a4a3a", pants: "#5a4a3a", vest: "#2f4a8a", hardhat: "#ffd84a", moustache: "#3a2a20", glasses: true },
   strikerLawan: { tunic: "#2f6ac8", skin: "#e0aa82", hair: "#2a1d18", arms: "#e0aa82", legs: "#e0aa82", pants: "#22242a", stripes: "#f2c232", hairStyle: "spiky" },
   mangWahana: { tunic: "#3a8a5a", skin: "#b97a50", hair: "#2a1d18", arms: "#b97a50", legs: "#3a3f52", pants: "#3a3f52", cap: "#d8322f", moustache: "#2a1d18", neckTowel: "#f2c232" },
   bocahAntre1: { tunic: "#e86aa6", skin: "#e0aa82", hair: "#2a1d18", arms: "#e0aa82", legs: "#3a5a8a", pants: "#3a5a8a", stripes: "#ffffff", bedhead: true },
