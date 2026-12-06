@@ -1022,6 +1022,40 @@ plane(2.6, 0.6, gymSign('PT MAJU TERUS', 'KANTOR PUSAT • LANTAI 1', '#2f6ab8',
 add(tbox(0.06, 1.0, 0.06, 1), MWK.dark, WKX + 2.7, 1.0, -1.0, world);
 plane(1.2, 0.55, gymSign('INTERVIEW', 'HARI INI • 09.00', '#f4f1ea', '#2f6ab8', 1.2, 0.55), WKX + 2.7, 1.55, -0.96);
 for (const lx of [3.0, 4.4]) { cyl(0.22, 0.18, 0.4, MWK.dark, WKX + lx, 0.7, -1.4, world, 14); add(new THREE.SphereGeometry(0.32, 12, 10), toon({ color: '#4a9a4a' }), WKX + lx, 1.1, -1.4, world); }
+// ===== KOS-KOSAN "KOS PUTRA BERKAH" (x=1700), lorong teras kamar + halaman, fiktif: dinding krem + lis coklat, pintu kamar 2/3/4 bernomor, jendela kecil bergorden,
+// lampu neon plafon, rak sandal, dispenser galon, papan peraturan, jemuran lipat berisi baju di halaman, pagar rendah. Zona (relatif KSX): pintu kamar 3 (Asep) x -1.6, kamar 4 (Togar) x +1.4 (dinding z -1.6),
+// lantai lorong z -1.6..+0.7 (y 0.5), halaman paving z>0.7 (sedikit lebih rendah, y 0.44), jemuran x +3.8 z 1.4.
+const KSX = 1700;
+const MKS = { floor: texM(P.checker(701, '#e8e0cc', '#cfc4aa'), 10, 10), yard: texM(P.plaster(702, 0), 1, 1, '#9a948a'), wall: toon({ color: '#f0e0a8' }), band: toon({ color: '#b88a58' }),
+  door: toon({ color: '#8a5a32' }), doorD: toon({ color: '#5a3a20' }), win: toon({ color: '#2a3a4a' }), cur: toon({ color: '#d86a6a' }), ceil: toon({ color: '#e8e4dc' }), dark: toon({ color: '#26242a' }),
+  steel: toon({ color: '#aab2ba' }), blue: toon({ color: '#3a8fd5' }), white: toon({ color: '#f4f1ea' }), green: toon({ color: '#4a9a4a' }), fence: toon({ color: '#4a6a5a' }) };
+add(tbox(12, 1.0, 2.3, 1.0), MKS.floor, KSX, 0, -0.45, world, { cast: false });
+add(tbox(14, 1.0, 6, 1.0), MKS.yard, KSX, -0.06, 3.7, world, { cast: false });
+add(tbox(12, 0.06, 0.12, 1), MKS.band, KSX, 0.47, 0.72, world, { cast: false });
+add(tbox(12, 5, 0.3, 1.5), MKS.wall, KSX, 3.0, -1.75, world);
+add(tbox(12, 0.7, 0.04, 1), MKS.band, KSX, 0.85, -1.58, world);
+for (const sd of [-1, 1]) add(tbox(0.3, 5, 2.4, 1.5), MKS.wall, KSX + sd * 6.0, 3.0, -0.5, world);
+add(tbox(12.2, 0.1, 2.6, 1), MKS.ceil, KSX, 3.25, -0.45, world, { cast: false });
+add(tbox(12.2, 0.25, 0.12, 1), MKS.band, KSX, 3.15, 0.85, world);
+for (const lx of [-3.0, 0, 3.0]) { add(tbox(1.0, 0.05, 0.08, 1), glow('#f4fbff'), KSX + lx, 3.17, -0.6, world, { cast: false }); add(tbox(1.1, 0.03, 0.12, 1), MKS.steel, KSX + lx, 3.2, -0.6, world, { cast: false }); }
+for (const lx of [-5.4, -3.4, 3.4, 5.4]) add(tbox(0.18, 2.75, 0.18, 1), MKS.white, KSX + lx, 1.88, 0.75, world);
+// pintu kamar + nomor + jendela bergorden
+for (const [lx, no] of [[-4.4, '2'], [-1.6, '3'], [1.4, '4']]) {
+  add(tbox(0.98, 2.15, 0.06, 1), MKS.doorD, KSX + lx, 1.58, -1.58, world); add(tbox(0.86, 2.05, 0.06, 1), MKS.door, KSX + lx, 1.55, -1.55, world);
+  cyl(0.04, 0.04, 0.05, MKS.steel, KSX + lx + 0.3, 1.5, -1.5, world, 8).rotation.x = Math.PI / 2;
+  plane(0.32, 0.3, gymSign(no, null, '#f4f1ea', '#2a2630', 0.32, 0.3), KSX + lx, 2.3, -1.51);
+  add(tbox(0.9, 0.7, 0.04, 1), MKS.win, KSX + lx + 1.05, 2.0, -1.57, world); for (const sx of [-0.22, 0.22]) add(tbox(0.4, 0.66, 0.02, 1), MKS.cur, KSX + lx + 1.05 + sx, 2.0, -1.54, world); }
+plane(1.9, 0.62, gymSign('KOS PUTRA BERKAH', 'JAM MALAM 22.00 • TAMU LAPOR', '#2f6a4a', '#fff8e0', 1.9, 0.62), KSX + 3.6, 2.45, -1.58);
+// rak sandal + sandal warna-warni, dispenser galon
+add(tbox(0.8, 0.06, 0.3, 1), MKS.door, KSX - 0.35, 0.75, -1.35, world); add(tbox(0.8, 0.06, 0.3, 1), MKS.door, KSX - 0.35, 0.98, -1.35, world);
+for (const sd of [-0.38, 0.38]) add(tbox(0.04, 0.55, 0.3, 1), MKS.doorD, KSX - 0.35 + sd, 0.78, -1.35, world);
+for (let k = 0; k < 5; k++) add(tbox(0.12, 0.04, 0.26, 1), toon({ color: ['#d8322f', '#3a8fd5', '#f2c232', '#2a2630', '#5aa84a'][k] }), KSX - 0.62 + k * 0.14, 0.8 + (k % 2) * 0.23, -1.35, world);
+add(tbox(0.36, 0.9, 0.36, 1), MKS.white, KSX - 3.2, 0.95, -1.35, world); cyl(0.17, 0.17, 0.42, toon({ color: '#9ad0f0' }), KSX - 3.2, 1.62, -1.35, world, 16);
+// jemuran lipat di halaman
+{ const jx = KSX + 3.8, jz = 1.4; for (const sd of [-0.8, 0.8]) add(tbox(0.05, 1.3, 0.05, 1), MKS.steel, jx + sd, 1.1, jz, world); add(tbox(1.7, 0.04, 0.04, 1), MKS.steel, jx, 1.72, jz, world);
+  const cl = ['#d8322f', '#f4f1ea', '#3a8fd5', '#f2c232', '#6a3fa0']; for (let k = 0; k < 5; k++) add(tbox(0.28, 0.42 + (k % 2) * 0.12, 0.02, 1), toon({ color: cl[k] }), jx - 0.64 + k * 0.32, 1.48 - (k % 2) * 0.06, jz, world); }
+// pagar rendah + tanaman pot
+add(tbox(14, 0.9, 0.08, 1), MKS.fence, KSX, 0.85, 4.4, world); for (const lx of [-4.6, -2.2, 2.3]) { cyl(0.2, 0.16, 0.35, toon({ color: '#b8603a' }), KSX + lx, 0.62, 1.2, world, 12); add(new THREE.SphereGeometry(0.3, 12, 10), MKS.green, KSX + lx, 0.98, 1.2, world); }
 // genangan habis hujan di depan rumah No.17 (worldAt wet: 1)
 const wetG = new THREE.Group(); world.add(wetG); wetG.visible = false;
 { const pm = new THREE.MeshBasicMaterial({ color: '#2a3a5a', transparent: true, opacity: 0.55, depthWrite: false });

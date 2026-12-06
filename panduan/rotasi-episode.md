@@ -15,12 +15,13 @@ Permintaan pengguna: setiap episode ganti tokoh pendamping dan latar, jangan cum
 - **Ide latar baru:** kampus/kelas, rumah sakit (lucu, bukan tragedi), studio foto, kos-kosan.
 
 ## Bank tokoh
-- **Sudah ada:** Bos `bosMilenial` (suara Orus, bos sok milenial), Coach Bang Otot `coachOtot` (suara Alnilam, pelatih gym yang selalu teriak), Mang Wahana `mangWahana` (suara Iapetus, operator wahana koin yang datar & ngantuk), Teteh Kasir `tehKasir` (suara Laomedeia, kasir minimarket yang senyum terus & nawarin tanpa napas), Bang Kapten `kaptenFutsal` (suara Sadachbia, kapten futsal RT yang makin capek), Kang Oli `kangOli` (suara Rasalgethi, montir yang bicara seperti dokter spesialis), Bang Ojol `bangOjol` (suara Enceladus, ojol filosofis yang santai banget), Ibu, Pak Darman, Ucup, Pocong, Mang Ujang, adik bayi, Kunti, Tuyul, Nona Ambon, Neng.
-- **Ide tokoh baru (fiktif):** Bos kantor yang sok milenial, Teteh kasir minimarket, Pak RT tukang pengumuman, Dosen killer, Mbak barista, teman kos dari Medan.
+- **Sudah ada:** Bos `bosMilenial` (suara Orus, bos sok milenial), Coach Bang Otot `coachOtot` (suara Alnilam, pelatih gym yang selalu teriak), Mang Wahana `mangWahana` (suara Iapetus, operator wahana koin yang datar & ngantuk), Teteh Kasir `tehKasir` (suara Laomedeia, kasir minimarket yang senyum terus & nawarin tanpa napas), Bang Kapten `kaptenFutsal` (suara Sadachbia, kapten futsal RT yang makin capek), Kang Oli `kangOli` (suara Rasalgethi, montir yang bicara seperti dokter spesialis), Bang Ojol `bangOjol` (suara Enceladus, ojol filosofis yang santai banget), Bang Togar `bangTogar` (suara Algieba, anak kos dari Medan yang ngomong biasa tapi kedengaran marah), Ibu, Pak Darman, Ucup, Pocong, Mang Ujang, adik bayi, Kunti, Tuyul, Nona Ambon, Neng.
+- **Ide tokoh baru (fiktif):** Bos kantor yang sok milenial, Teteh kasir minimarket, Pak RT tukang pengumuman, Dosen killer, Mbak barista.
 
 ## Riwayat (terbaru di atas)
 | Tanggal | Video | Pendamping utama | Lokasi utama |
 |---|---|---|---|
+| 6 Des | Kos Bareng Anak Medan | Bang Togar (tokoh baru); Ucup cameo 1 kalimat | kos-kosan malam (set baru) + kos-kosan pagi |
 | 6 Des | Ojol Filosofis | Bang Ojol (tokoh baru) | warung kopi pagi (set baru) + depan kantor sebelah + warkop sore |
 | 6 Des | Cuma Tambal Ban, Kang | Kang Oli (tokoh baru); Ucup di babak kedua | bengkel motor (set baru) + jalan depan No.17 magrib (penutup) |
 | 6 Des | Bapak Bisa Benerin Sendiri | Pak Darman | rumah: dapur pagi + halaman No.17 sore |
@@ -38,4 +39,4 @@ Permintaan pengguna: setiap episode ganti tokoh pendamping dan latar, jangan cum
 | 3 Des | Sendal Jumatan | Pak Darman | teras masjid |
 | 3 Des | Malam Jumat Antre Kamar Mandi | Kunti & Tuyul | rumah (lorong mimpi) |
 
-**Status sekarang:** 2 episode terakhir di luar rumah (bengkel, warung kopi) dengan tokoh baru. Episode berikutnya **boleh** kembali ke rumah dengan Ibu/Pak Darman (sudah 2 episode tanpa mereka), atau tetap di luar. Lokasi jangan mengulang bengkel/warkop/dapur. Ide luar rumah: kampus, studio foto, kos-kosan (tokoh baru: Mbak barista, Dosen killer, teman kos dari Medan).
+**Status sekarang:** 3 episode terakhir di luar rumah (bengkel, warung kopi, kos-kosan) dengan tokoh baru. Episode berikutnya **disarankan** kembali ke rumah dengan Ibu/Pak Darman (mis. "Ibu Checkout Promo 12.12"). Lokasi jangan mengulang warkop/kos/bengkel. Ide luar rumah berikutnya: kampus (Dosen killer), studio foto, kafe (Mbak barista).
