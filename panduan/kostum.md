@@ -22,6 +22,7 @@
 
 | Video | Asep | Pak Darman | Ibu | Lainnya |
 |---|---|---|---|---|
+| Asep Naik Mobil Terbang (6 Des) | `asepVlogger` (jaket zip oranye, celana biru tua, kacamata di atas kepala, rambut spiky, pegang HP live) **baru** | | | tokoh baru **Mang Wahana** `mangWahana` (kaos hijau, topi merah, kumis, handuk kuning di leher; suara Iapetus) **baru**; bocah antre `bocahAntre1/2/3` (skala 0,62) **baru**; set baru pasar malam (x=1200) |
 | Asep Pertama Kali Nge-Gym (5 Des) | `asepGymPemula` (kaos tanpa lengan kuning, celana pendek gelap, ikat kepala biru, handuk leher, keringetan) **baru** | | | tokoh baru **Coach** `coachOtot` (kaos tanpa lengan merah, celana hitam, peluit kuning, cepak; skala 1,1; suara Alnilam) **baru**; set baru gym (x=1100) |
 | Asep Ketiduran di KRL (5 Des) | `asepCommuter` (jaket zip biru, celana abu gelap, ransel oranye, earphone kabel, rambut acak-acakan bangun tidur) **baru** | | | Ucup `ucupBatikPagi` (batik hijau tua motif krem, celana hitam, rambut klimis) **baru**; set baru gerbong kereta komuter (x=1000) |
 | Setahun Ngapain Aja? (5 Des) | `asepMagang` (kemeja mint, dasi kuning, celana navy, rambut klimis, ID card lanyard merah) **baru** | | | tokoh baru **Bos** `bosMilenial` (kemeja putih + rompi puffer abu, kacamata, belah tengah, kumis tipis, ID card biru; suara Orus) **baru**; opsi baru `puffer` (rompi puffer) & `idCard` (lanyard + kartu) |

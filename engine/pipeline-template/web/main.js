@@ -800,6 +800,66 @@ for (const bx of [4.0, 4.9]) { add(tbox(0.12, 0.08, 1.0, 1), MGY.black, GX + bx,
   add(tbox(0.2, 0.06, 0.3, 1), MGY.black, GX + bx, 1.45, -1.6, world); const q_ = add(tbox(0.06, 1.0, 0.06, 1), MGY.steel, GX + bx, 1.1, -2.25, world); q_.rotation.x = 0.25;
   add(tbox(0.4, 0.05, 0.08, 1), MGY.black, GX + bx, 1.62, -2.35, world); const fw = cyl(0.22, 0.22, 0.08, MGY.black, GX + bx, 0.8, -2.2, world, 18); fw.rotation.z = Math.PI / 2; }
 
+// ===== PASAR MALAM (x=1200), fiktif tanpa merek: tanah, lampu untai, bianglala berputar (latar), 2 tenda bergaris (sate kiri, mainan kanan),
+// pagar rendah wahana koin di tengah, papan "WAHANA KOIN Rp5.000", bangku plastik Mang. Zona (relatif PMX): wahana 0, antrean bocah +1.4..+4, sate -3.2
+const PMX = 1200;
+const MPM = { dirt: texM(P.plaster(301, 30), 1, 1, '#6a5440'), red: toon({ color: '#d8322f' }), wht: toon({ color: '#f4f1ea' }), blu: toon({ color: '#2f6ac8' }),
+  yel: toon({ color: '#f2c232' }), wood: toon({ color: '#8a5a32' }), dark: toon({ color: '#2a2630' }), steel: toon({ color: '#c8ccd4' }), grn: toon({ color: '#3aa86a' }),
+  tree: toon({ color: '#1e3a34' }), pink: toon({ color: '#e86aa6' }) };
+add(tbox(26, 1.0, 22, 1.4), MPM.dirt, PMX, 0, -3, world, { cast: false });
+// tenda bergaris (atap miring dari tekstur garis)
+const stripeM = (a, b) => { const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
+  for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? b : a; g.fillRect(i * 32, 0, 32, 64); } return toon({ map: P.tex(c, 1, 1) }); };
+const tenda = (x, z, w, a, b, label, lfg, lbg) => {
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(0.04, 0.04, 2.3, MPM.steel, x + sx * w / 2, 1.65, z + sz * 0.8, world, 6);
+  const r = add(tbox(w + 0.3, 0.06, 2.0, 1), stripeM(a, b), x, 2.85, z, world); r.rotation.x = 0.18;
+  for (let i = 0; i < 7; i++) { const fl = add(new THREE.ConeGeometry(0.12, 0.22, 3), i % 2 ? stripeM(a, a) : stripeM(b, b), x - w / 2 + (i + 0.5) * w / 7, 2.6, z + 1.0, world); fl.rotation.x = Math.PI; }
+  add(tbox(w, 0.9, 0.7, 1), MPM.wood, x, 0.95, z + 0.4, world);
+  if (label) plane(w * 0.8, 0.4, gymSign(label, '', lbg, lfg, w * 0.8, 0.4), x, 2.4, z + 1.05);
+  return r; };
+tenda(PMX - 3.4, -1.6, 2.2, '#d8322f', '#f4f1ea', 'SATE MANG ODING', '#ffffff', '#d8322f');
+tenda(PMX + 4.2, -2.4, 2.4, '#2f6ac8', '#f2c232', 'MAINAN & BALON', '#22242a', '#f2c232');
+// panggangan sate (bara menyala) di depan tenda kiri
+add(tbox(1.2, 0.18, 0.35, 1), MPM.dark, PMX - 3.4, 1.48, -1.05, world); add(tbox(1.1, 0.04, 0.28, 1), glow('#ff7a2a'), PMX - 3.4, 1.58, -1.05, world, { cast: false });
+for (let i = 0; i < 8; i++) add(tbox(0.03, 0.03, 0.5, 1), MPM.wood, PMX - 3.85 + i * 0.13, 1.63, -1.05, world);
+// pagar rendah wahana (lingkaran, rel atas FL+0.9)
+for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; if (Math.abs(a - Math.PI / 2) < 0.3) continue;   // celah pintu depan
+  cyl(0.035, 0.035, 0.9, MPM.yel, PMX + Math.cos(a) * 1.5, 0.95, Math.sin(a) * 1.5, world, 6); }
+{ const rail = add(new THREE.TorusGeometry(1.5, 0.035, 6, 48, Math.PI * 2 - 0.55), MPM.red, PMX, 1.4, 0, world); rail.rotation.x = Math.PI / 2; rail.rotation.z = Math.PI / 2 + 0.275; }
+{ const base = cyl(1.35, 1.4, 0.12, MPM.blu, PMX, 0.56, 0, world, 32); base.castShadow = false; }
+// papan wahana di tiang
+cyl(0.05, 0.05, 2.9, MPM.steel, PMX - 2.3, 1.95, -1.6, world, 8);
+plane(1.4, 0.7, gymSign('WAHANA KOIN', 'Rp5.000 • 3 MENIT', '#f2c232', '#d8322f', 1.4, 0.7), PMX - 2.3, 3.2, -1.58);
+// bangku plastik Mang (merah) di kiri depan pagar
+add(tbox(0.4, 0.04, 0.4, 1), MPM.red, PMX - 1.75, 0.95, 2.05, world); for (const [dx, dz] of [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]]) cyl(0.025, 0.03, 0.45, MPM.red, PMX - 1.75 + dx, 0.72, 2.05 + dz, world, 6);
+// lampu untai (bohlam berpijar) zigzag di atas
+const pmBulbs = [];
+const bulbCols = ['#ffd84a', '#ff6a5a', '#7ad8ff', '#8aff8a', '#ff9ae0'];
+const strand = (x0, y0, z0, x1, y1, z1, n, sag) => { for (let i = 0; i <= n; i++) { const t = i / n, x = x0 + (x1 - x0) * t, z = z0 + (z1 - z0) * t, y = y0 + (y1 - y0) * t - sag * Math.sin(Math.PI * t);
+  const b = add(new THREE.SphereGeometry(0.05, 8, 6), glow(bulbCols[i % 5]), x, y, z, world, { cast: false }); b.userData.ndSkip = true; pmBulbs.push(b);
+  if (i < n) { const t2 = (i + 1) / n, x2 = x0 + (x1 - x0) * t2, z2 = z0 + (z1 - z0) * t2, y2 = y0 + (y1 - y0) * t2 - sag * Math.sin(Math.PI * t2);
+    const w = add(new THREE.CylinderGeometry(0.006, 0.006, Math.hypot(x2 - x, y2 - y, z2 - z), 4), MPM.dark, (x + x2) / 2, (y + y2) / 2, (z + z2) / 2, world, { cast: false });
+    w.lookAt(x2, y2, z2); w.rotateX(Math.PI / 2); w.userData.ndSkip = true; } } };
+for (const [x, z] of [[-6, -5], [6, -5], [-6, 3], [6, 3]]) cyl(0.06, 0.06, 4.5, MPM.dark, PMX + x, 2.75, z, world, 6);
+strand(PMX - 6, 4.9, -5, PMX + 6, 4.9, -5, 24, 0.5); strand(PMX - 6, 4.9, 3, PMX + 6, 4.9, 3, 24, 0.5);
+strand(PMX - 6, 4.9, -5, PMX + 6, 4.9, 3, 28, 0.7); strand(PMX + 6, 4.9, -5, PMX - 6, 4.9, 3, 28, 0.7);
+// lampu di atas wahana (mati saat wahana berhenti)
+const rideLights = [];
+for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2; const b = add(new THREE.SphereGeometry(0.045, 8, 6), glow(bulbCols[k % 5]), PMX + Math.cos(a) * 1.5, 1.45, Math.sin(a) * 1.5, world, { cast: false }); b.userData.ndSkip = true; rideLights.push(b); }
+// bianglala besar di latar (berputar)
+const wheelG = new THREE.Group(); wheelG.position.set(PMX + 2.5, 7.4, -14); world.add(wheelG);
+{ const rim = add(new THREE.TorusGeometry(6, 0.09, 8, 64), MPM.steel, 0, 0, 0, wheelG, { cast: false });
+  const rim2 = add(new THREE.TorusGeometry(5.6, 0.05, 6, 64), MPM.steel, 0, 0, 0, wheelG, { cast: false });
+  for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; const sp = add(new THREE.CylinderGeometry(0.035, 0.035, 6, 4), MPM.steel, Math.cos(a) * 3, Math.sin(a) * 3, 0, wheelG, { cast: false }); sp.rotation.z = a - Math.PI / 2;
+    const cab = add(tbox(0.7, 0.6, 0.6, 1), [MPM.red, MPM.yel, MPM.blu, MPM.grn, MPM.pink][k % 5], Math.cos(a) * 6, Math.sin(a) * 6 - 0.4, 0, wheelG, { cast: false }); cab.userData.cab = true;
+    for (let j = 0; j < 4; j++) { const aa = a + j / 4 * Math.PI / 6; const b = add(new THREE.SphereGeometry(0.09, 6, 5), glow(bulbCols[(k + j) % 5]), Math.cos(aa) * 6.12, Math.sin(aa) * 6.12, 0.1, wheelG, { cast: false }); b.userData.ndSkip = true; } }
+  add(new THREE.SphereGeometry(0.4, 12, 8), MPM.yel, 0, 0, 0, wheelG, { cast: false }); }
+for (const sx of [-1, 1]) { const l = add(tbox(0.18, 8.2, 0.18, 1), MPM.steel, PMX + 2.5 + sx * 2.1, 3.5, -14.2, world, { cast: false }); l.rotation.z = sx * 0.27; }
+// tenda-tenda kecil & pepohonan gelap di kejauhan
+for (const [x, z, a, b] of [[-8, -9, '#e86aa6', '#f4f1ea'], [-4, -10, '#3aa86a', '#f2c232'], [8, -9, '#d8322f', '#f2c232'], [11, -12, '#2f6ac8', '#f4f1ea']]) {
+  const c = add(new THREE.ConeGeometry(1.4, 1.3, 4), stripeM(a, b), PMX + x, 2.4, z, world, { cast: false }); c.rotation.y = 0.78; add(tbox(1.9, 1.3, 1.9, 1), MPM.wht, PMX + x, 1.15, z, world, { cast: false }); }
+for (let k = 0; k < 9; k++) { const tx = -12 + k * 3.1, tz = -17 - (k % 3); add(new THREE.SphereGeometry(1.6 + (k % 2) * 0.5, 10, 8), MPM.tree, PMX + tx, 2.6 + (k % 2), tz, world, { cast: false }); }
+
 // genangan habis hujan di depan rumah No.17 (worldAt wet: 1)
 const wetG = new THREE.Group(); world.add(wetG); wetG.visible = false;
 { const pm = new THREE.MeshBasicMaterial({ color: '#2a3a5a', transparent: true, opacity: 0.55, depthWrite: false });
@@ -885,6 +945,8 @@ function worldState(S, f) {
   gangG.visible = !!S.gang; if (S.gang) { const on = (S.led ?? 0) && f % 30 < 15; gangG.userData.led.visible = gangG.userData.ledHalo.visible = !!on; }
   MRm.glass.color.set(S.gang ? '#1c2440' : '#9fd4ee'); if (deskGlow) deskGlow.visible = !S.blackout;
   dayWin.visible = !!S.dayWin;
+  wheelG.rotation.z = f * 0.004; wheelG.children.forEach((o) => { if (o.userData.cab) o.rotation.z = -wheelG.rotation.z; });
+  rideLights.forEach((b, i) => { b.visible = (S.rideOn ?? 1) > 0 && ((i + Math.floor(f / 6)) % 3 !== 0 || !(S.rideOn ?? 1)); });
   krlTex.offset.x = (f * 0.006 * (S.krlMove ?? 1)) % 1; krlWinMat.color.set(S.krlSky || '#ffffff');
   starsG.visible = !!S.night; starsG.userData.big.visible = !S.noBig; starsG.userData.big.rotation.y = f * 0.05; starsG.userData.big.scale.setScalar(1 + 0.15 * Math.sin(f * 0.3));
 }
