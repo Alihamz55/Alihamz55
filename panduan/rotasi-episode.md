@@ -11,16 +11,17 @@ Permintaan pengguna: setiap episode ganti tokoh pendamping dan latar, jangan cum
 6. Sebelum mengusulkan naskah, cek tabel di bawah, lalu tulis rencana **tokoh + latar** di brief. Setelah video jadi, tambah satu baris di sini.
 
 ## Bank latar
-- **Sudah ada:** kantor coworking 920 (open space, ruang meeting, pojok colokan + AC), panggung 0, kamar -40, gedung nikah 40, pos ronda 120, pantai 200, rumah No.17 240, gunung 320, pasar 400, dapur 480, bandara 560, gang malam (rumah), teras masjid 760, pangkas rambut 840, gerbong kereta komuter 1000, gym 1100, pasar malam 1200, minimarket 1300, lapangan futsal 1400.
-- **Ide latar baru:** warung kopi, kampus/kelas, lapangan futsal, bengkel motor, rumah sakit (lucu, bukan tragedi), studio foto, kos-kosan.
+- **Sudah ada:** kantor coworking 920 (open space, ruang meeting, pojok colokan + AC), panggung 0, kamar -40, gedung nikah 40, pos ronda 120, pantai 200, rumah No.17 240, gunung 320, pasar 400, dapur 480, bandara 560, gang malam (rumah), teras masjid 760, pangkas rambut 840, gerbong kereta komuter 1000, gym 1100, pasar malam 1200, minimarket 1300, lapangan futsal 1400, bengkel motor 1500.
+- **Ide latar baru:** warung kopi, kampus/kelas, rumah sakit (lucu, bukan tragedi), studio foto, kos-kosan.
 
 ## Bank tokoh
-- **Sudah ada:** Bos `bosMilenial` (suara Orus, bos sok milenial), Coach Bang Otot `coachOtot` (suara Alnilam, pelatih gym yang selalu teriak), Mang Wahana `mangWahana` (suara Iapetus, operator wahana koin yang datar & ngantuk), Teteh Kasir `tehKasir` (suara Laomedeia, kasir minimarket yang senyum terus & nawarin tanpa napas), Bang Kapten `kaptenFutsal` (suara Sadachbia, kapten futsal RT yang makin capek), Ibu, Pak Darman, Ucup, Pocong, Mang Ujang, adik bayi, Kunti, Tuyul, Nona Ambon, Neng.
-- **Ide tokoh baru (fiktif):** Bos kantor yang sok milenial, Bang Ojol yang filosofis, Teteh kasir minimarket, Pak RT tukang pengumuman, Dosen killer, Mbak barista, Kang bengkel, teman kos dari Medan.
+- **Sudah ada:** Bos `bosMilenial` (suara Orus, bos sok milenial), Coach Bang Otot `coachOtot` (suara Alnilam, pelatih gym yang selalu teriak), Mang Wahana `mangWahana` (suara Iapetus, operator wahana koin yang datar & ngantuk), Teteh Kasir `tehKasir` (suara Laomedeia, kasir minimarket yang senyum terus & nawarin tanpa napas), Bang Kapten `kaptenFutsal` (suara Sadachbia, kapten futsal RT yang makin capek), Kang Oli `kangOli` (suara Rasalgethi, montir yang bicara seperti dokter spesialis), Ibu, Pak Darman, Ucup, Pocong, Mang Ujang, adik bayi, Kunti, Tuyul, Nona Ambon, Neng.
+- **Ide tokoh baru (fiktif):** Bos kantor yang sok milenial, Bang Ojol yang filosofis, Teteh kasir minimarket, Pak RT tukang pengumuman, Dosen killer, Mbak barista, teman kos dari Medan.
 
 ## Riwayat (terbaru di atas)
 | Tanggal | Video | Pendamping utama | Lokasi utama |
 |---|---|---|---|
+| 6 Des | Cuma Tambal Ban, Kang | Kang Oli (tokoh baru); Ucup di babak kedua | bengkel motor (set baru) + jalan depan No.17 magrib (penutup) |
 | 6 Des | Bapak Bisa Benerin Sendiri | Pak Darman | rumah: dapur pagi + halaman No.17 sore |
 | 6 Des | Kiper Paling Sakti Se-RT | Bang Kapten (tokoh baru) + striker lawan | lapangan futsal indoor (set baru) |
 | 6 Des | Teh, Kerupuk Satu | Teteh Kasir (tokoh baru); Ibu cameo 1 kalimat | minimarket (set baru) + teras rumah (penutup singkat) |
@@ -36,4 +37,4 @@ Permintaan pengguna: setiap episode ganti tokoh pendamping dan latar, jangan cum
 | 3 Des | Sendal Jumatan | Pak Darman | teras masjid |
 | 3 Des | Malam Jumat Antre Kamar Mandi | Kunti & Tuyul | rumah (lorong mimpi) |
 
-**Status sekarang:** episode terakhir di rumah dengan Pak Darman. 2 episode berikutnya **wajib di luar rumah** dan **bukan Ibu/Pak Darman** sebagai pendamping utama. Ide: warung kopi, bengkel motor, kampus, studio foto, kos-kosan (tokoh baru: Bang Ojol filosofis, Kang bengkel, Mbak barista).
+**Status sekarang:** episode terakhir di bengkel dengan Kang Oli (luar rumah). 1 episode berikutnya masih **wajib di luar rumah** dan **bukan Ibu/Pak Darman** sebagai pendamping utama. Ide: warung kopi, kampus, studio foto, kos-kosan (tokoh baru: Bang Ojol filosofis, Mbak barista, Dosen killer).

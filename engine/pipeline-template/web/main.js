@@ -939,6 +939,42 @@ add(tbox(2.4, 0.08, 0.5, 1), MFS.wood, FSX - 4.3, 0.95, -1.0, world); for (const
 add(tbox(15, 0.12, 10, 1), MFS.dark, FSX, 6.3, 0.5, world, { cast: false });
 for (const lx of [-4.5, -1.5, 1.5, 4.5]) for (const lz of [-2.0, 2.0]) { add(tbox(0.9, 0.18, 0.5, 1), MFS.dark, FSX + lx, 6.1, lz, world); add(tbox(0.8, 0.03, 0.4, 1), glow('#f8fbff'), FSX + lx, 6.0, lz, world, { cast: false }); }
 
+// ===== BENGKEL MOTOR "OLI JAYA" (x=1500), sore hangat, fiktif tanpa merek: lantai semen bernoda oli, dinding krem kusam, papan alat (siluet kunci), tumpukan ban kiri,
+// drum oli + kompresor kanan, meja kerja + ragum, kanopi seng, jalan aspal di depan (z>2.6). Zona (relatif BX): motor Asep x -1.3 z -0.4, motor Ucup x +0.9 z -1.0, Kang z -0.6
+const BKX = 1500;
+const MBK = { floor: texM(P.plaster(501, 0), 1, 1, '#8c8a82'), wall: toon({ color: '#efe4c8' }), dark: toon({ color: '#26242a' }), tire: toon({ color: '#1e1c20' }),
+  board: toon({ color: '#a8845a' }), tool: toon({ color: '#9aa2ac' }), red: toon({ color: '#c8382c' }), blue: toon({ color: '#2f5aa8' }), wood: toon({ color: '#8a5a32' }),
+  asph: texM(P.plaster(503, 0), 1, 1, '#4a4a50'), curb: toon({ color: '#b8b4aa' }), roof: toon({ color: '#8a9298' }), yel: toon({ color: '#f2c232' }) };
+add(tbox(12, 1.0, 6.4, 1.0), MBK.floor, BKX, 0, -0.5, world, { cast: false });
+add(tbox(30, 1.0, 10, 1.0), MBK.asph, BKX, -0.02, 7.6, world, { cast: false });
+add(tbox(30, 0.12, 0.3, 1), MBK.curb, BKX, 0.52, 2.7, world, { cast: false });
+for (let k = -6; k <= 6; k += 3) add(tbox(1.4, 0.004, 0.12, 1), toon({ color: '#e8e4d8' }), BKX + k, 0.485, 5.0, world, { cast: false });
+{ let sd = 21; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };   // noda oli
+  for (let i = 0; i < 9; i++) { const m = add(new THREE.CircleGeometry(0.2 + rnd() * 0.35, 18), new THREE.MeshBasicMaterial({ color: '#3a3832', transparent: true, opacity: 0.35 + rnd() * 0.2, depthWrite: false }), BKX - 3.5 + rnd() * 7, 0.504 + i * 0.0005, -2.2 + rnd() * 3.6, world, { cast: false }); m.rotation.x = -Math.PI / 2; m.scale.y = 0.6 + rnd() * 0.6; } }
+add(tbox(12, 5, 0.3, 1.5), MBK.wall, BKX, 3.0, -3.2, world);
+for (const sd of [-1, 1]) add(tbox(0.3, 5, 6, 1.5), MBK.wall, BKX + sd * 5.0, 3.0, -0.4, world);
+add(tbox(10.6, 0.08, 6.6, 1), MBK.roof, BKX, 4.6, -0.2, world, { cast: false });
+for (let k = -5; k <= 5; k += 0.5) add(tbox(0.06, 0.06, 6.6, 1), toon({ color: '#6a7278' }), BKX + k, 4.55, -0.2, world, { cast: false });
+add(tbox(10.6, 0.5, 0.1, 1), MBK.yel, BKX, 4.35, 3.05, world);
+plane(4.4, 0.8, gymSign('BENGKEL OLI JAYA', 'TAMBAL BAN • SERVIS • GANTI OLI', '#2f5aa8', '#ffffff', 4.4, 0.8), BKX - 0.4, 3.75, -3.03);
+// papan alat dengan siluet kunci-kunci
+add(tbox(2.6, 1.3, 0.05, 1), MBK.board, BKX - 1.4, 2.35, -3.03, world);
+for (let k = 0; k < 7; k++) { const x = BKX - 2.5 + k * 0.36, h = 0.45 + (k % 3) * 0.12; add(tbox(0.06, h, 0.03, 1), MBK.tool, x, 2.55 - h / 2 + 0.25, -2.99, world);
+  cyl(0.07, 0.07, 0.03, MBK.tool, x, 2.8, -2.99, world, 10).rotation.x = Math.PI / 2; }
+for (let k = 0; k < 4; k++) add(tbox(0.4, 0.07, 0.03, 1), MBK.red, BKX - 2.2 + k * 0.55, 1.95, -2.99, world);
+// tumpukan ban kiri
+for (let k = 0; k < 5; k++) { const tr = add(new THREE.TorusGeometry(0.34, 0.13, 10, 24), MBK.tire, BKX - 3.9 + (k % 2) * 0.05, 0.63 + k * 0.25, -2.4, world); tr.rotation.x = Math.PI / 2; }
+{ const tr = add(new THREE.TorusGeometry(0.34, 0.13, 10, 24), MBK.tire, BKX - 3.2, 0.97, -2.75, world); tr.rotation.y = 0.3; }
+// meja kerja + ragum (kanan belakang)
+add(tbox(2.0, 0.1, 0.7, 1), MBK.wood, BKX + 1.4, 1.35, -2.7, world); for (const lx of [-0.9, 0.9]) add(tbox(0.08, 0.85, 0.6, 1), MBK.dark, BKX + 1.4 + lx, 0.9, -2.7, world);
+add(tbox(0.3, 0.22, 0.3, 1), MBK.blue, BKX + 0.7, 1.52, -2.6, world); add(tbox(0.5, 0.3, 0.35, 1), MBK.red, BKX + 1.8, 1.55, -2.7, world);
+for (let k = 0; k < 4; k++) cyl(0.05, 0.05, 0.22, [MBK.yel, MBK.red, MBK.blue, MBK.tool][k], BKX + 2.15 + k * 0.12, 1.51, -2.55, world, 10);
+// drum oli + kompresor
+cyl(0.32, 0.32, 0.95, MBK.blue, BKX + 3.9, 0.98, -2.4, world, 20); cyl(0.33, 0.33, 0.05, MBK.dark, BKX + 3.9, 1.2, -2.4, world, 20); cyl(0.33, 0.33, 0.05, MBK.dark, BKX + 3.9, 0.75, -2.4, world, 20);
+{ const tk = cyl(0.25, 0.25, 0.9, MBK.red, BKX + 3.1, 0.85, -2.6, world, 18); tk.rotation.z = Math.PI / 2; add(tbox(0.4, 0.3, 0.3, 1), MBK.dark, BKX + 3.1, 1.25, -2.6, world); }
+// lampu bohlam gantung
+for (const lx of [-1.5, 1.5]) { add(tbox(0.02, 0.6, 0.02, 1), MBK.dark, BKX + lx, 4.25, -0.8, world); add(new THREE.SphereGeometry(0.1, 12, 10), glow('#fff0c0'), BKX + lx, 3.9, -0.8, world, { cast: false }); }
+// rumah seberang (latar jalan, terlihat dari dalam bengkel tidak; dari jalan: tiang)
 // genangan habis hujan di depan rumah No.17 (worldAt wet: 1)
 const wetG = new THREE.Group(); world.add(wetG); wetG.visible = false;
 { const pm = new THREE.MeshBasicMaterial({ color: '#2a3a5a', transparent: true, opacity: 0.55, depthWrite: false });
