@@ -975,6 +975,53 @@ cyl(0.32, 0.32, 0.95, MBK.blue, BKX + 3.9, 0.98, -2.4, world, 20); cyl(0.33, 0.3
 // lampu bohlam gantung
 for (const lx of [-1.5, 1.5]) { add(tbox(0.02, 0.6, 0.02, 1), MBK.dark, BKX + lx, 4.25, -0.8, world); add(new THREE.SphereGeometry(0.1, 12, 10), glow('#fff0c0'), BKX + lx, 3.9, -0.8, world, { cast: false }); }
 // rumah seberang (latar jalan, terlihat dari dalam bengkel tidak; dari jalan: tiang)
+// ===== WARUNG KOPI "WARKOP SINGGAH" (x=1600), pagi cerah, fiktif tanpa merek: lantai tegel, dinding papan toska, etalase kaca + toples + gorengan, rak + renceng sachet polos,
+// kompor + ceret, papan menu kapur, bangku panjang (ada papan depan untuk tokoh duduk), terpal belang; SEBELAH KANAN: kantor fiktif "PT MAJU TERUS" (pintu kaca x≈+3.7, papan INTERVIEW), jalan aspal z>2.6.
+// Zona (relatif WKX): etalase x -1.3 z -1.75, Ojol berdiri x -0.2 z -0.8, bangku x -3.0 z -0.05, sekat warkop|kantor x +1.75, pintu kantor x +3.7 z -1.55.
+const WKX = 1600;
+const MWK = { floor: texM(P.checker(601, '#ece4d2', '#d4c8ae'), 10, 10), wall: texM(P.planks(602), 1, 1, '#5fb0a8'), wood: toon({ color: '#9a6a3e' }), woodD: toon({ color: '#6a4426' }), dark: toon({ color: '#26242a' }),
+  glass: new THREE.MeshBasicMaterial({ color: '#cfeaf4', transparent: true, opacity: 0.35, depthWrite: false }), jar: new THREE.MeshBasicMaterial({ color: '#f4f8f4', transparent: true, opacity: 0.55, depthWrite: false }),
+  asph: texM(P.plaster(603, 0), 1, 1, '#4a4a50'), curb: toon({ color: '#c8c4ba' }), ofc: toon({ color: '#eef1f4' }), ofcD: toon({ color: '#5a6a7a' }), blue: toon({ color: '#2f6ab8' }), red: toon({ color: '#d8322f' }),
+  yel: toon({ color: '#f2c232' }), tarpB: toon({ color: '#2f7ac8' }), tarpW: toon({ color: '#f4f1ea' }), steel: toon({ color: '#aab2ba' }) };
+add(tbox(14, 1.0, 6.4, 1.0), MWK.floor, WKX, 0, -0.5, world, { cast: false });
+add(tbox(30, 1.0, 10, 1.0), MWK.asph, WKX, -0.02, 7.6, world, { cast: false });
+add(tbox(30, 0.12, 0.3, 1), MWK.curb, WKX, 0.52, 2.7, world, { cast: false });
+for (let k = -6; k <= 6; k += 3) add(tbox(1.4, 0.004, 0.12, 1), toon({ color: '#e8e4d8' }), WKX + k, 0.485, 5.0, world, { cast: false });
+// dinding warkop (papan toska) + lambris bawah
+add(tbox(7.0, 5, 0.3, 1.5), MWK.wall, WKX - 1.75, 3.0, -3.2, world);
+add(tbox(7.0, 0.9, 0.05, 1), MWK.woodD, WKX - 1.75, 0.95, -3.03, world);
+add(tbox(0.3, 5, 6, 1.5), MWK.wall, WKX - 5.2, 3.0, -0.4, world);
+plane(3.4, 0.72, gymSign('WARKOP SINGGAH', 'KOPI • TEH • MI REBUS • GORENGAN', '#7a3a1e', '#ffe8b0', 3.4, 0.72), WKX - 1.6, 3.55, -3.03);
+plane(1.1, 0.8, gymSign('MENU', 'KOPI 4RB • SUSU 5RB', '#2a3a30', '#f4f1ea', 1.1, 0.8), WKX - 4.0, 2.4, -3.03);
+// rak + toples + renceng sachet polos
+add(tbox(2.8, 0.06, 0.35, 1), MWK.wood, WKX - 1.3, 2.35, -2.9, world); add(tbox(2.8, 0.06, 0.35, 1), MWK.wood, WKX - 1.3, 1.85, -2.9, world);
+for (let k = 0; k < 7; k++) { cyl(0.1, 0.1, 0.26, MWK.jar, WKX - 2.5 + k * 0.4, 2.51, -2.88, world, 12); cyl(0.11, 0.11, 0.04, [MWK.red, MWK.yel, MWK.blue][k % 3], WKX - 2.5 + k * 0.4, 2.66, -2.88, world, 12); }
+{ const cols = ['#e8423a', '#f2c232', '#7a4a2a', '#3a8fd5', '#f4f1ea', '#5aa84a'];
+  for (let s = 0; s < 6; s++) for (let k = 0; k < 7; k++) add(tbox(0.2, 0.15, 0.02, 1), toon({ color: cols[(s + k) % cols.length] }), WKX + 0.05 + (s % 3) * 0.26 - (s > 2 ? 3.9 : 0), 3.05 - k * 0.17, -2.98, world, { cast: false }); }
+// etalase kaca + gorengan + ceret di kompor
+add(tbox(2.8, 0.6, 0.7, 1), MWK.wood, WKX - 1.3, 0.8, -1.75, world);
+add(tbox(2.8, 0.36, 0.7, 1), MWK.glass, WKX - 1.3, 1.28, -1.75, world, { cast: false });
+add(tbox(2.86, 0.05, 0.76, 1), MWK.woodD, WKX - 1.3, 1.485, -1.75, world);
+for (let k = 0; k < 3; k++) { cyl(0.16, 0.16, 0.03, MWK.tarpW, WKX - 2.3 + k * 0.7, 1.12, -1.75, world, 16); for (let j = 0; j < 4; j++) add(tbox(0.12, 0.06, 0.07, 1), toon({ color: ['#d89a3a', '#c8842a', '#e0aa4a'][j % 3] }), WKX - 2.36 + k * 0.7 + (j % 2) * 0.1, 1.17 + Math.floor(j / 2) * 0.05, -1.75 + (j % 2 ? 0.05 : -0.05), world); }
+add(tbox(0.5, 0.2, 0.4, 1), MWK.dark, WKX - 3.3, 2.06, -2.75, world); cyl(0.17, 0.2, 0.26, MWK.steel, WKX - 3.3, 2.3, -2.75, world, 16);
+// bangku panjang (papan depan menutupi kaki tokoh duduk)
+add(tbox(2.2, 0.07, 0.42, 1), MWK.wood, WKX - 3.0, 0.98, -0.05, world); add(tbox(2.2, 0.45, 0.04, 1), MWK.woodD, WKX - 3.0, 0.74, 0.17, world);
+for (const lx of [-1.0, 1.0]) add(tbox(0.07, 0.45, 0.38, 1), MWK.woodD, WKX - 3.0 + lx, 0.73, -0.05, world);
+// terpal belang biru-putih + tiang
+for (let k = 0; k < 14; k++) { const t = add(tbox(0.5, 0.05, 5.0, 1), k % 2 ? MWK.tarpW : MWK.tarpB, WKX - 5.0 + k * 0.5 + 0.25, 3.75, 0.0, world, { cast: false }); t.rotation.x = -0.08; }
+for (const lx of [-4.9]) cyl(0.05, 0.05, 3.3, MWK.steel, WKX + lx, 2.15, 2.35, world, 8);
+// sekat warkop | kantor
+add(tbox(0.25, 5, 3.2, 1.5), MWK.ofcD, WKX + 1.75, 3.0, -1.7, world);
+// kantor fiktif PT MAJU TERUS (sebelah kanan)
+add(tbox(5.0, 5, 0.3, 1.5), MWK.ofc, WKX + 4.35, 3.0, -1.9, world);
+add(tbox(1.5, 2.3, 0.06, 1), MWK.glass, WKX + 3.7, 1.65, -1.72, world, { cast: false });
+add(tbox(1.6, 2.4, 0.04, 1), MWK.ofcD, WKX + 3.7, 1.7, -1.76, world);
+add(tbox(0.04, 2.3, 0.08, 1), MWK.steel, WKX + 3.7, 1.65, -1.7, world);
+for (const lx of [2.45, 5.3]) add(tbox(1.0, 1.4, 0.06, 1), MWK.glass, WKX + lx, 2.0, -1.72, world, { cast: false });
+plane(2.6, 0.6, gymSign('PT MAJU TERUS', 'KANTOR PUSAT • LANTAI 1', '#2f6ab8', '#ffffff', 2.6, 0.6), WKX + 3.7, 3.35, -1.72);
+add(tbox(0.06, 1.0, 0.06, 1), MWK.dark, WKX + 2.7, 1.0, -1.0, world);
+plane(1.2, 0.55, gymSign('INTERVIEW', 'HARI INI • 09.00', '#f4f1ea', '#2f6ab8', 1.2, 0.55), WKX + 2.7, 1.55, -0.96);
+for (const lx of [3.0, 4.4]) { cyl(0.22, 0.18, 0.4, MWK.dark, WKX + lx, 0.7, -1.4, world, 14); add(new THREE.SphereGeometry(0.32, 12, 10), toon({ color: '#4a9a4a' }), WKX + lx, 1.1, -1.4, world); }
 // genangan habis hujan di depan rumah No.17 (worldAt wet: 1)
 const wetG = new THREE.Group(); world.add(wetG); wetG.visible = false;
 { const pm = new THREE.MeshBasicMaterial({ color: '#2a3a5a', transparent: true, opacity: 0.55, depthWrite: false });

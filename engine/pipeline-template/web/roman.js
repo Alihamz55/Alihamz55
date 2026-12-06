@@ -227,6 +227,8 @@ export const OUTFITS = {
   darmanTukangLakban: { tunic: "#e8dcc0", skin: "#dca27a", hair: "#4e4844", arms: "#e8dcc0", legs: "#5a4a3a", pants: "#5a4a3a", vest: "#2f4a8a", hardhat: "#ffd84a", moustache: "#3a2a20", glasses: true },
   asepNgapelDorong: { tunic: "#f49ab8", skin: "#d9a07a", hair: "#1a120c", arms: "#f49ab8", legs: "#3a5a8a", pants: "#3a5a8a", hairStyle: "belahTengah", sweat: true, sandalL: "#2b2b30", sandalR: "#2b2b30" },
   kangOli: { tunic: "#3a4e6e", skin: "#c48a5e", hair: "#1e1714", arms: "#3a4e6e", legs: "#3a4e6e", pants: "#3a4e6e", hairStyle: "cepak", glassesUp: true, moustache: "#1e1714", neckTowel: "#d8322f" },
+  asepInterview: { tunic: "#f6f6f2", skin: "#d9a07a", hair: "#1a120c", arms: "#f6f6f2", legs: "#2a2c34", pants: "#2a2c34", tie: "#2f5aa8", slick: true, sandalL: "#1d1d22", sandalR: "#1d1d22" },
+  bangOjol: { tunic: "#6a3fa0", skin: "#c08a62", hair: "#1e1714", arms: "#6a3fa0", legs: "#3a3a40", pants: "#3a3a40", zipJacket: true, motoHelm: "#2a2c34", moustache: "#1e1714", neckTowel: "#f2c232" },
   ucupKaosOranye: { tunic: "#f2a03a", skin: "#d9a07a", hair: "#3a2418", arms: "#d9a07a", legs: "#2f4a6a", pants: "#2f4a6a", bedhead: true },
   strikerLawan: { tunic: "#2f6ac8", skin: "#e0aa82", hair: "#2a1d18", arms: "#e0aa82", legs: "#e0aa82", pants: "#22242a", stripes: "#f2c232", hairStyle: "spiky" },
   mangWahana: { tunic: "#3a8a5a", skin: "#b97a50", hair: "#2a1d18", arms: "#b97a50", legs: "#3a3f52", pants: "#3a3f52", cap: "#d8322f", moustache: "#2a1d18", neckTowel: "#f2c232" },
